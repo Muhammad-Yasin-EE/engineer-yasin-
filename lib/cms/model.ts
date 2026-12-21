@@ -3,17 +3,24 @@ import { studyQuestions, studySubjects, type StudySubject, type StudyQuestion } 
 
 export const CMS_ID = 'cms:v3'
 export type Block = { id: string; kind: 'heading' | 'text' | 'image' | 'button'; text: string; url: string }
-export type CmsPage = { id: string; slug: string; title: string; description: string; blocks: Block[] }
+export type SeoEntry = { title:string; description:string; noIndex:boolean }
+export const seoRoutes=['learn','ebooks','study-practice'] as const
+export type SeoRoute=(typeof seoRoutes)[number]
+export type SeoSettings=Record<SeoRoute,SeoEntry>
+export const defaultSeo=():SeoSettings=>({learn:{title:'Learning pages',description:'Independent academic learning pages and resources',noIndex:false},ebooks:{title:'Free E-Books & Study Resources',description:'Browse open textbooks and learning guides for mathematics, science, English, programming and engineering.',noIndex:false},'study-practice':{title:'Free Academic Study Practice',description:'Practice original English, mathematics, science and logical reasoning questions with explanations and instant feedback.',noIndex:false}})
+export type CmsPage = { id: string; slug: string; title: string; description: string; blocks: Block[]; seoTitle?:string; noIndex?:boolean }
 export type CmsSettings = {
   brandName: string; tagline: string; logo: string; accent: string; footerText: string;
   announcement: string; announcementLink: string; showAnnouncement: boolean;
   libraryLabel: string; practiceLabel: string; scholarshipLabel: string; learnLabel: string;
   showEducationHome: boolean; homeTitle: string; homeText: string; homeBlocks: Block[];
   ebookTitle: string; ebookIntro: string; practiceTitle: string; practiceIntro: string;
+  seo?:SeoSettings;
   pages: CmsPage[]; ebooks: EbookResource[]; questions: Record<StudySubject, StudyQuestion[]>;
 }
 export type Revision = { at: string; snapshot: CmsSettings }
-export type CmsDocument = { version: number; draft: CmsSettings; published: CmsSettings | null; revisions: Revision[]; publishedAt: string | null }
+export type ContentBackup = { at:string; version:number; snapshot:CmsSettings }
+export type CmsDocument = { backups?:ContentBackup[]; version: number; draft: CmsSettings; published: CmsSettings | null; revisions: Revision[]; publishedAt: string | null }
 
 export function defaultSettings(): CmsSettings {
   return {
@@ -25,7 +32,7 @@ export function defaultSettings(): CmsSettings {
     ebookTitle: 'Free E-Books & Study Resources',
     ebookIntro: 'Find open textbooks, lecture notes and programming guides for school, college and university study. Every resource links to its original publisher.',
     practiceTitle: 'Free academic study practice', practiceIntro: 'Choose a subject, answer each question and learn from the explanations. No account required.',
-    pages: [], ebooks: ebookResources.map(e=>({...e})),
+    seo:defaultSeo(),pages: [], ebooks: ebookResources.map(e=>({...e})),
     questions: Object.fromEntries(studySubjects.map(s=>[s, studyQuestions[s].map(q=>({...q,options:[...q.options]}))])) as unknown as CmsSettings['questions'],
   }
 }
@@ -69,7 +76,7 @@ export function validateSettings(v:unknown):CmsSettings {
     if(!isObject(p))throw new Error('Invalid page')
     const slug=string(p.slug,'page slug',80)
     if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))throw new Error('Page URLs use lowercase letters, digits and hyphens.')
-    return {id:identifier(p.id,'page ID'),slug,title:string(p.title,'page title',140),description:string(p.description,'page description',300,true),blocks:blocks(p.blocks)}
+    return {id:identifier(p.id,'page ID'),slug,title:string(p.title,'page title',140),description:string(p.description,'page description',300,true),blocks:blocks(p.blocks),...(p.seoTitle!==undefined?{seoTitle:string(p.seoTitle,'SEO title',100,true)}:{}),...(p.noIndex!==undefined?{noIndex:bool(p.noIndex,'index setting')}:{})}
   }),x=>x.slug,'page URLs')
   unique(pages,x=>x.id,'page IDs')
   const ebooks=unique(list(v.ebooks,100,'resources').map(e=>{
@@ -86,6 +93,11 @@ export function validateSettings(v:unknown):CmsSettings {
     if(!items.length)throw new Error('Keep at least one question per subject.')
     return [s,items]
   })) as unknown as CmsSettings['questions']
+  const seo=defaultSeo()
+  if(v.seo!==undefined){
+    if(!isObject(v.seo))throw new Error('Invalid SEO settings')
+    for(const route of seoRoutes){const entry=v.seo[route];if(!isObject(entry))throw new Error('Missing SEO setting');seo[route]={title:string(entry.title,'SEO title',100),description:string(entry.description,'SEO description',300),noIndex:bool(entry.noIndex,'SEO indexing')}}
+  }
   const s = {
     brandName:string(v.brandName,'brand name',45),tagline:string(v.tagline,'tagline',48,true),logo:url(v.logo,'logo'),accent:v.accent,
     footerText:string(v.footerText,'footer text',1000,true),announcement:string(v.announcement,'announcement',240,true),
@@ -95,19 +107,21 @@ export function validateSettings(v:unknown):CmsSettings {
     showEducationHome:bool(v.showEducationHome,'home section'),homeTitle:string(v.homeTitle,'home title',140),homeText:string(v.homeText,'home text',2000,true),
     homeBlocks:blocks(v.homeBlocks),ebookTitle:string(v.ebookTitle,'E-books title',140),ebookIntro:string(v.ebookIntro,'E-books introduction',2000,true),
     practiceTitle:string(v.practiceTitle,'study practice title',140),practiceIntro:string(v.practiceIntro,'study practice intro',2000,true),
-    pages,ebooks,questions,
+    ...(v.seo!==undefined?{seo}:{}),pages,ebooks,questions,
   }
   if(JSON.stringify(s).length>180000)throw new Error('Content is too large. Split long lessons into shorter pages.')
   return s
 }
 export function nextDocument(current:CmsDocument,action:'save'|'publish'|'restore',input:unknown,index?:number):CmsDocument {
+  const prior=current.backups||[]
+  const snapshot=current.version>0&&(!prior[0]||JSON.stringify(prior[0].snapshot)!==JSON.stringify(current.draft))?[{at:new Date().toISOString(),version:current.version,snapshot:current.draft},...prior].slice(0,5):prior
   if(action==='restore'){
     if(!Number.isInteger(index)||index===undefined||!current.revisions[index])throw new Error('Revision not found.')
-    return {...current,version:current.version+1,draft:current.revisions[index].snapshot}
+    return {...current,backups:snapshot,version:current.version+1,draft:current.revisions[index].snapshot}
   }
   const draft=validateSettings(input)
-  if(action==='save')return {...current,draft,version:current.version+1}
+  if(action==='save')return {...current,backups:snapshot,draft,version:current.version+1}
   const at=new Date().toISOString()
   const revisions=current.published&&current.publishedAt?[{at:current.publishedAt,snapshot:current.published},...current.revisions].slice(0,8):current.revisions
-  return {version:current.version+1,draft,published:draft,publishedAt:at,revisions}
+  return {version:current.version+1,draft,published:draft,publishedAt:at,revisions,backups:snapshot}
 }

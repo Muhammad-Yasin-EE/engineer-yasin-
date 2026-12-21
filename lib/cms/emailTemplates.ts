@@ -1,0 +1,7 @@
+export const authEmailTemplates=[
+ {id:'confirm',name:'Confirm signup',subject:'Confirm your Engineer Yasin account',heading:'Confirm your email address',message:'You requested an account. Confirm your email address to finish setting up your account.',button:'Confirm email'},
+ {id:'recovery',name:'Reset password',subject:'Reset your Engineer Yasin password',heading:'Reset your password',message:'A password reset was requested. Follow the secure link to choose a new password.',button:'Reset password'},
+] as const
+export function authEmailHtml(template:typeof authEmailTemplates[number]){
+ return '<!doctype html><html lang="en"><body style="font-family:Arial,sans-serif;background:#f1f5f9;padding:24px;color:#0a192f"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;margin:auto;background:#fff;border-radius:12px"><tr><td style="padding:28px"><p style="font-weight:bold;color:#B8212E">Engineer Yasin</p><h2>'+template.heading+'</h2><p style="line-height:1.6">'+template.message+'</p><p><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 22px;background:#B8212E;color:white;text-decoration:none;border-radius:8px;font-weight:bold">'+template.button+'</a></p><p style="font-size:13px;color:#475569">If you did not request this, you can ignore this email. Never share your link or password.</p></td></tr></table></body></html>'
+}

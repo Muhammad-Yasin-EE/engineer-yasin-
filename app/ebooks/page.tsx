@@ -1,21 +1,13 @@
-import type { Metadata } from 'next'
+import {learningMetadata} from '@/lib/cms/seo'
+import {readPublishedCms} from '@/lib/cms/store'
 import Link from 'next/link'
 import { ArrowLeft, BookOpen } from 'lucide-react'
 import EbookLibrary from '@/components/EbookLibrary'
 import {EbookHeading} from '@/components/cms/AcademicHeadings'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = {
-  title: 'Free E-Books & Study Resources',
-  description: 'Browse free textbooks, lecture notes and learning guides for mathematics, science, English, programming and engineering, with links to their original publishers.',
-  alternates: { canonical: '/ebooks' },
-  openGraph: {
-    title: 'Free E-Books & Study Resources | Engineer Yasin',
-    description: 'A curated directory of open academic textbooks and study guides.',
-    url: '/ebooks',
-  },
-}
+export async function generateMetadata(){return learningMetadata(await readPublishedCms(),'ebooks')}
 
 export default function EbooksPage() {
   return (

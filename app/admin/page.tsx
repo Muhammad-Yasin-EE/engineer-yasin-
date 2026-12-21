@@ -953,7 +953,7 @@ export default function AdminDashboard() {
           </p>
         </div>
 
-        <Link href="/admin/cms" className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#0A192F] px-5 py-3 text-sm font-bold text-white"><Edit className="h-4 w-4"/> Open Website Editor (CMS V3)</Link>
+        <Link href="/admin/cms" className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#0A192F] px-5 py-3 text-sm font-bold text-white"><Edit className="h-4 w-4"/> Open Website Editor (CMS V4)</Link>
         {/* Multi-line Wrapping Tab Selector */}
         <div className="flex flex-wrap items-center gap-2.5 bg-slate-50 border-2 border-gray-200 rounded-3xl p-3 shadow-inner w-full">
           <button

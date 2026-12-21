@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, Target, ArrowRight } from 'lucide-react'
-import { categoryData } from '@/app/prep/[category]/page'
+import { categoryData } from '@/lib/data/prepCategories'
 import { notFound } from 'next/navigation'
 
 export const dynamic = 'force-dynamic'

@@ -954,9 +954,14 @@ export function getUniqueAcademicQuestions(
         { q: `According to Newton's Second Law of Motion, the rate of change of momentum is proportional to:`, a: `Net Applied Force`, w: [`Applied Torque`, `Kinetic Energy`, `Velocity`], exp: `Newton's 2nd Law states F = dp/dt = ma.` },
         { q: `The dimensional formula for Work and Kinetic Energy is:`, a: `[ML²T⁻²]`, w: [`[MLT⁻²]`, `[ML²T⁻¹]`, `[M⁻¹L²T⁻²]`], exp: `Work = Force × Distance = [MLT⁻²][L] = [ML²T⁻²].` },
         { q: `Which electromagnetic radiation has the highest energy and shortest wavelength?`, a: `Gamma Rays`, w: [`X-Rays`, `Ultraviolet`, `Radio Waves`], exp: `Gamma rays carry the highest frequency and energy in the EM spectrum.` },
-        { q: `The SI unit of Electrical Capacitance is:`, a: `Farad`, w: [`Henry`, `Weber`, `Tesla`], exp: `Capacitance C = Q/V is measured in Farads (F).` }
+        { q: `The SI unit of Electrical Capacitance is:`, a: `Farad`, w: [`Henry`, `Weber`, `Tesla`], exp: `Capacitance C = Q/V is measured in Farads (F).` },
+        { q: "Which quantity is the rate of doing work?", a: "Power", w: ["Energy", "Force", "Momentum"], exp: "Power = work / time." },
+        { q: "A resistor carries 2 A with 6 V across it. What is its resistance?", a: "3 Ω", w: ["12 Ω", "4 Ω", "8 Ω"], exp: "R = V / I = 6 / 2 = 3 Ω." },
+        { q: "Which quantity is measured in newtons?", a: "Force", w: ["Energy", "Power", "Electric charge"], exp: "The newton is the SI unit of force." },
+        { q: "What happens to kinetic energy when speed doubles at constant mass?", a: "It becomes four times larger", w: ["It doubles", "It stays the same", "It halves"], exp: "Kinetic energy is proportional to the square of speed." },
+        { q: "Which device converts mechanical energy into electrical energy?", a: "Generator", w: ["Transformer", "Resistor", "Capacitor"], exp: "A generator uses mechanical motion to produce electrical energy." }
       ]
-      const item = physicsPool[(questionSeed + i) % physicsPool.length]
+      const item = physicsPool[(courseSalt + testNumber + Math.floor(i / 5)) % physicsPool.length]
       const rawOptions = [item.a, item.w[0], item.w[1], item.w[2]]
       const { shuffled, newCorrectIdx } = shuffleWithCorrectIndex(rawOptions, 0, questionSeed)
 
@@ -973,9 +978,14 @@ export function getUniqueAcademicQuestions(
         { q: `If the determinant of a square matrix A is zero (|A| = 0), the matrix is termed:`, a: `Singular Matrix`, w: [`Non-Singular Matrix`, `Identity Matrix`, `Diagonal Matrix`], exp: `A matrix whose determinant is 0 has no inverse and is called a singular matrix.` },
         { q: `The fundamental identity sin²(θ) + cos²(θ) is identically equal to:`, a: `1`, w: [`0`, `tan(θ)`, `2`], exp: `This is the fundamental Pythagorean identity of trigonometry.` },
         { q: `The slope of any horizontal line parallel to the X-axis is:`, a: `0`, w: [`1`, `Undefined (∞)`, `-1`], exp: `Horizontal lines have zero vertical change (Δy = 0), so slope m = 0.` },
-        { q: `The solution set of the algebraic equation x² - 25 = 0 is:`, a: `{±5}`, w: [`{5}`, `{±10}`, `{±25}`], exp: `x² = 25 ⇒ x = ±√25 = ±5.` }
+        { q: `The solution set of the algebraic equation x² - 25 = 0 is:`, a: `{±5}`, w: [`{5}`, `{±10}`, `{±25}`], exp: `x² = 25 ⇒ x = ±√25 = ±5.` },
+        { q: "What is 15% of 200?", a: "30", w: ["15", "20", "35"], exp: "0.15 × 200 = 30." },
+        { q: "If 3x + 4 = 19, what is x?", a: "5", w: ["4", "6", "7"], exp: "3x = 15, so x = 5." },
+        { q: "What is the area of a triangle with base 8 and height 5?", a: "20", w: ["40", "13", "26"], exp: "Area = (1/2) × base × height." },
+        { q: "What is 2 to the fifth power?", a: "32", w: ["10", "16", "64"], exp: "2 × 2 × 2 × 2 × 2 = 32." },
+        { q: "What is the mean of 4, 6, 8 and 10?", a: "7", w: ["6", "8", "9"], exp: "The sum is 28 and there are four numbers." }
       ]
-      const item = mathPool[(questionSeed + i) % mathPool.length]
+      const item = mathPool[(courseSalt + testNumber + Math.floor(i / 5)) % mathPool.length]
       const rawOptions = [item.a, item.w[0], item.w[1], item.w[2]]
       const { shuffled, newCorrectIdx } = shuffleWithCorrectIndex(rawOptions, 0, questionSeed)
 
@@ -992,9 +1002,14 @@ export function getUniqueAcademicQuestions(
         { q: `Choose the correct passive voice: 'The cadets raised the national flag.'`, a: `The national flag was raised by the cadets.`, w: [`The national flag is raised by the cadets.`, `The national flag had been raised.`, `The cadets were raising the flag.`], exp: `Past simple active ('raised') becomes 'was raised' in the passive voice.` },
         { q: `Select the correct synonym for 'METICULOUS':`, a: `Extremely careful and precise`, w: [`Careless`, `Aggressive`, `Sluggish`], exp: `Meticulous means showing great attention to detail; very careful and precise.` },
         { q: `Complete with the correct preposition: 'She has been serving here ______ 2021.'`, a: `since`, w: [`for`, `from`, `during`], exp: `'Since' is used to denote a specific starting point in past time (2021).` },
-        { q: `Identify the correctly spelled military rank:`, a: `Lieutenant`, w: [`Leutenant`, `Lieutenent`, `Leftenant`], exp: `'Lieutenant' is the correct standard spelling.` }
+        { q: `Identify the correctly spelled military rank:`, a: `Lieutenant`, w: [`Leutenant`, `Lieutenent`, `Leftenant`], exp: `'Lieutenant' is the correct standard spelling.` },
+        { q: "Choose the grammatically correct sentence.", a: "She goes to school every day.", w: ["She go to school every day.", "She going to school every day.", "She gone to school every day."], exp: "Third-person singular present simple takes -s." },
+        { q: "Choose the antonym of temporary.", a: "Permanent", w: ["Brief", "Momentary", "Short-lived"], exp: "Permanent means lasting, the opposite of temporary." },
+        { q: "Fill in the blank: They have _____ the task.", a: "completed", w: ["complete", "completing", "completes"], exp: "Present perfect uses have + past participle." },
+        { q: "Choose the correct article: _____ hour had passed.", a: "An", w: ["A", "Thee", "No article"], exp: "Hour starts with a vowel sound." },
+        { q: "Choose the plural form of child.", a: "Children", w: ["Childs", "Childes", "Childrens"], exp: "Children is the irregular plural of child." }
       ]
-      const item = engPool[(questionSeed + i) % engPool.length]
+      const item = engPool[(courseSalt + testNumber + Math.floor(i / 5)) % engPool.length]
       const rawOptions = [item.a, item.w[0], item.w[1], item.w[2]]
       const { shuffled, newCorrectIdx } = shuffleWithCorrectIndex(rawOptions, 0, questionSeed)
 
@@ -1010,9 +1025,15 @@ export function getUniqueAcademicQuestions(
         { q: `The pH value of pure neutral water at 25°C is:`, a: `7.0`, w: [`5.5`, `8.5`, `0.0`], exp: `Pure neutral water has equal concentrations of H+ and OH- ions, yielding pH = 7.0.` },
         { q: `Avogadro's constant (particles per mole) is approximately equal to:`, a: `6.022 × 10²³`, w: [`6.022 × 10²²`, `3.00 × 10⁸`, `1.602 × 10⁻¹⁹`], exp: `Avogadro's number NA ≈ 6.022 × 10²³ mol⁻¹.` },
         { q: `Which of the following is chemically classified as an inert (noble) gas?`, a: `Helium`, w: [`Nitrogen`, `Oxygen`, `Chlorine`], exp: `Helium (He) has a fully stable valence shell and is chemically unreactive.` },
-        { q: `The typical oxidation number of Oxygen in standard water (H₂O) is:`, a: `-2`, w: [`+2`, `-1`, `0`], exp: `Oxygen gains two electrons from hydrogen atoms, exhibiting an oxidation state of -2.` }
+        { q: `The typical oxidation number of Oxygen in standard water (H₂O) is:`, a: `-2`, w: [`+2`, `-1`, `0`], exp: `Oxygen gains two electrons from hydrogen atoms, exhibiting an oxidation state of -2.` },
+        { q: "What is the chemical symbol for sodium?", a: "Na", w: ["S", "So", "N"], exp: "Na is the symbol for sodium." },
+        { q: "What is the atomic number equal to?", a: "Number of protons", w: ["Number of neutrons", "Number of nucleons", "Mass in grams"], exp: "Atomic number counts protons." },
+        { q: "Which process separates a dissolved solid from water by removing the solvent?", a: "Evaporation", w: ["Filtration", "Magnetism", "Decantation"], exp: "Evaporation removes solvent and leaves dissolved solids." },
+        { q: "Which particle has a negative electric charge?", a: "Electron", w: ["Proton", "Neutron", "Alpha particle"], exp: "Electrons carry negative charge." },
+        { q: "What is a substance that speeds a reaction without being consumed called?", a: "Catalyst", w: ["Solvent", "Product", "Indicator"], exp: "A catalyst increases reaction rate without net consumption." },
+        { q: "Which formula represents carbon dioxide?", a: "CO₂", w: ["CO", "C₂O", "O₂"], exp: "Each carbon dioxide molecule contains one carbon and two oxygen atoms." }
       ]
-      const item = chemPool[(questionSeed + i) % chemPool.length]
+      const item = chemPool[(courseSalt + testNumber + Math.floor(i / 5)) % chemPool.length]
       const rawOptions = [item.a, item.w[0], item.w[1], item.w[2]]
       const { shuffled, newCorrectIdx } = shuffleWithCorrectIndex(rawOptions, 0, questionSeed)
 
@@ -1029,9 +1050,14 @@ export function getUniqueAcademicQuestions(
         { q: `In which year did Pakistan conduct its historic nuclear tests (Youm-e-Takbeer)?`, a: `1998`, w: [`1974`, `1988`, `2002`], exp: `Pakistan became a declared nuclear power following tests in Chagai on May 28, 1998.` },
         { q: `The Pakistan Military Academy (PMA) is situated at:`, a: `Kakul, Abbottabad`, w: [`Risalpur`, `Rawalpindi`, `Nowshera`], exp: `PMA Kakul was established in October 1947 in Abbottabad.` },
         { q: `The PAF College of Aeronautical Engineering (CAE) is located at:`, a: `Risalpur`, w: [`Kamra`, `Chaklala`, `Sargodha`], exp: `CAE is part of the Pakistan Air Force Academy at Risalpur.` },
-        { q: `What is the height of Mount K2 (Godwin-Austen), Pakistan's highest peak?`, a: `8,611 meters`, w: [`8,126 meters`, `8,047 meters`, `8,848 meters`], exp: `K2 is the world's 2nd highest peak at 8,611 meters (28,251 ft).` }
+        { q: `What is the height of Mount K2 (Godwin-Austen), Pakistan's highest peak?`, a: `8,611 meters`, w: [`8,126 meters`, `8,047 meters`, `8,848 meters`], exp: `K2 is the world's 2nd highest peak at 8,611 meters (28,251 ft).` },
+        { q: "What is the capital of Pakistan?", a: "Islamabad", w: ["Lahore", "Karachi", "Peshawar"], exp: "Islamabad is the national capital." },
+        { q: "What is the largest ocean on Earth?", a: "Pacific Ocean", w: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean"], exp: "The Pacific is the largest ocean." },
+        { q: "How many minutes are in two hours?", a: "120", w: ["60", "100", "180"], exp: "Two hours contain 2 × 60 minutes." },
+        { q: "Which planet is closest to the Sun?", a: "Mercury", w: ["Venus", "Earth", "Mars"], exp: "Mercury is the innermost planet." },
+        { q: "Which direction is opposite to east?", a: "West", w: ["North", "South", "Northeast"], exp: "West is opposite east." }
       ]
-      const item = gkPool[(questionSeed + i) % gkPool.length]
+      const item = gkPool[(courseSalt + testNumber + Math.floor(i / 5)) % gkPool.length]
       const rawOptions = [item.a, item.w[0], item.w[1], item.w[2]]
       const { shuffled, newCorrectIdx } = shuffleWithCorrectIndex(rawOptions, 0, questionSeed)
 

@@ -21,9 +21,19 @@ export default function TATPage() {
   const [showFreemiumModal, setShowFreemiumModal] = useState(false)
 
   const timerRef = useRef<NodeJS.Timeout | null>(null)
+  const storyRef = useRef('')
+  const busyRef = useRef(false)
+  const [starting, setStarting] = useState(false)
 
   const handleStart = async () => {
-    const res = await deductCreditForTest()
+    if (busyRef.current) return
+    busyRef.current = true
+    setStarting(true)
+    setError('')
+    const res = await deductCreditForTest().catch(() => null)
+    busyRef.current = false
+    setStarting(false)
+    if (!res) { setError('Unable to check access. Try again.'); return }
     if (!res.allowed) {
       if (res.reason === 'not_logged_in') setError('Please sign in to start the test.')
       else setShowFreemiumModal(true)
@@ -40,14 +50,7 @@ export default function TATPage() {
   useEffect(() => {
     if (testState === 'VIEWING' || testState === 'WRITING') {
       timerRef.current = setInterval(() => {
-        setTimeLeft((prev) => {
-          if (prev <= 1) {
-            clearInterval(timerRef.current!)
-            handleTimeUp()
-            return 0
-          }
-          return prev - 1
-        })
+        setTimeLeft(prev => Math.max(0, prev - 1))
       }, 1000)
     }
 
@@ -56,16 +59,23 @@ export default function TATPage() {
     }
   }, [testState])
 
+  useEffect(() => {
+    if (timeLeft !== 0 || (testState !== 'VIEWING' && testState !== 'WRITING')) return
+    if (timerRef.current) clearInterval(timerRef.current)
+    handleTimeUp()
+  }, [timeLeft, testState])
+
   const handleTimeUp = () => {
     if (testState === 'VIEWING') {
       setTestState('WRITING')
       setTimeLeft(210) // 3.5 minutes
     } else if (testState === 'WRITING') {
-      handleSubmitStory(story)
+      void handleSubmitStory(storyRef.current)
     }
   }
 
   const handleSubmitStory = async (submittedStory: string) => {
+    if (busyRef.current) return
     if (!submittedStory.trim()) {
       setError('You must write a story to be evaluated.')
       return
@@ -73,17 +83,21 @@ export default function TATPage() {
     
     if (timerRef.current) clearInterval(timerRef.current)
     
+    busyRef.current = true
     setTestState('EVALUATING')
     setError('')
     
-    const res = await evaluateTATStory(submittedStory, imageNumber)
+    const res = await evaluateTATStory(submittedStory, imageNumber).catch(() => ({error: 'Evaluation failed. Please try again.', success: false as const, data: undefined}))
+    busyRef.current = false
     
     if (res.error) {
       if (res.error === 'insufficient_credits') {
         setShowFreemiumModal(true)
+        setTimeLeft(210)
         setTestState('WRITING')
       } else {
         setError(res.error)
+        setTimeLeft(210)
         setTestState('WRITING')
       }
     } else if (res.success) {
@@ -131,10 +145,13 @@ export default function TATPage() {
 
           <AuthGateButton 
             onClick={handleStart}
+            disabled={starting}
             className="w-full py-4 bg-[#0A192F] hover:bg-[#112644] text-white rounded-xl font-black uppercase text-sm tracking-widest shadow-md transition-all active:scale-95"
           >
-            Start Test ➔
+            {starting ? 'Checking access…' : 'Start Test ➔'}
           </AuthGateButton>
+          {error && <p role="alert" className="mt-4 text-rose-700 font-semibold">{error}</p>}
+          <FreemiumModal isOpen={showFreemiumModal} onClose={() => setShowFreemiumModal(false)} />
         </div>
       </div>
     )
@@ -214,7 +231,7 @@ export default function TATPage() {
 
             <textarea
               value={story}
-              onChange={(e) => setStory(e.target.value)}
+              onChange={(e) => { storyRef.current = e.target.value; setStory(e.target.value) }}
               placeholder="Start your story here..."
               className="flex-1 w-full p-6 focus:outline-none resize-none font-medium text-gray-800 leading-relaxed placeholder-gray-300 text-base md:text-lg"
               autoFocus
@@ -323,6 +340,7 @@ export default function TATPage() {
             <div className="pt-8 border-t border-gray-100 flex justify-center">
               <button 
                 onClick={() => {
+                  storyRef.current = ''
                   setStory('')
                   setEvaluation(null)
                   setTestState('INTRO')

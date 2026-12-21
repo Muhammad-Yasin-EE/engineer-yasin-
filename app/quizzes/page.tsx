@@ -1,11 +1,21 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { createPublicClient } from '@/lib/supabase/public'
 import { ArrowLeft, ArrowRight, Shield, Anchor, Plane, Brain, GraduationCap, Briefcase } from 'lucide-react'
 
-export const dynamic = 'force-static'
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 
-export default function QuizzesHubPage() {
+export default async function QuizzesHubPage({searchParams}: {searchParams:Promise<{q?:string}>}) {
+  const rawQuery = (await searchParams).q
+  const query = typeof rawQuery === 'string' ? rawQuery.trim().slice(0,100) : ''
+  let results: {id:string;title:string;category?:string;is_paid?:boolean;price?:number}[] = []
+  let searchFailed = false
+  if (query) {
+    const {data,error} = await createPublicClient().from('quizzes').select('id,title,category,is_paid,price')
+      .ilike('title', `%${query.replace(/[\%_]/g,'')}%`).limit(50)
+    searchFailed = !!error
+    results = data || []
+  }
   const categories = [
     {
       id: 'army',
@@ -103,6 +113,15 @@ export default function QuizzesHubPage() {
           </p>
         </div>
 
+        <form action="/quizzes" className="flex gap-2 flex-wrap">
+          <label className="sr-only" htmlFor="quiz-search">Search quizzes</label>
+          <input id="quiz-search" name="q" defaultValue={query} placeholder="Search quiz titles" className="flex-1 min-w-[12rem] border border-slate-300 px-4 py-3 rounded-xl bg-white text-slate-900" />
+          <button type="submit" className="px-5 py-3 bg-[#B8212E] text-white rounded-xl font-bold">Search</button>
+        </form>
+        {query && <section className="rounded-2xl bg-white border border-slate-200 p-5 space-y-4">
+          <h2 className="text-xl font-bold">Results for “{query}”</h2>
+          {searchFailed ? <p role="alert" className="text-slate-600">Search is temporarily unavailable. Browse a category below.</p> : results.length ? <ul className="divide-y divide-slate-100">{results.map(item=><li key={item.id}><Link href={`/prep/quiz/${item.id}`} className="flex justify-between items-center gap-3 py-3 font-semibold text-[#0A192F] hover:text-[#B8212E]"><span>{item.title}<small className="block text-slate-500 font-normal">{item.category} · {item.is_paid ? (Number(item.price)>0 ? `Paid · Rs. ${item.price}` : 'Premium') : 'Free'}</small></span><ArrowRight size={18}/></Link></li>)}</ul> : <p className="text-slate-600">No matching quizzes. Try a shorter keyword or browse the categories.</p>}
+        </section>}
         {/* Categories Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {categories.map(cat => {

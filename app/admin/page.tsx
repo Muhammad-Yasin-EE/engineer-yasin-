@@ -41,6 +41,8 @@ export default function AdminDashboard() {
   const [quizTitle, setQuizTitle] = useState('')
   const [quizDescription, setQuizDescription] = useState('')
   const [quizCategory, setQuizCategory] = useState('MDCAT')
+  const [quizPaid,setQuizPaid]=useState(false)
+  const [quizPrice,setQuizPrice]=useState('0')
   const [editingQuizId, setEditingQuizId] = useState<string | null>(null)
   const [quizFormError, setQuizFormError] = useState<string | null>(null)
   const [quizSubmitting, setQuizSubmitting] = useState(false)
@@ -419,12 +421,16 @@ export default function AdminDashboard() {
       return
     }
 
+    if(quizPaid&&(!Number.isFinite(Number(quizPrice))||Number(quizPrice)<=0)){
+      setQuizFormError('Please enter a positive quiz price.');return
+    }
     setQuizSubmitting(true)
     try {
       const quizData = {
         title: quizTitle.trim(),
         description: quizDescription.trim(),
-        category: quizCategory.trim()
+        category: quizCategory.trim(),
+        is_paid:quizPaid, price:quizPaid?Number(quizPrice):0
       }
 
       if (editingQuizId) {
@@ -444,7 +450,7 @@ export default function AdminDashboard() {
           await supabase.from('notifications').insert({
             title: `New ${quizCategory} Quiz Available!`,
             message: `Practice questions on "${quizTitle}" now.`,
-            link: `/prep/${data[0].id}`
+            link: `/prep/quiz/${data[0].id}`
           })
         }
         fetchQuizzes()
@@ -453,7 +459,7 @@ export default function AdminDashboard() {
       setShowQuizModal(false)
       setQuizTitle('')
       setQuizDescription('')
-      setQuizCategory('MDCAT')
+      setQuizCategory('MDCAT'); setQuizPaid(false); setQuizPrice('0')
       setEditingQuizId(null)
     } catch (err: any) {
       setQuizFormError(err.message || 'Failed to save quiz.')
@@ -925,9 +931,7 @@ export default function AdminDashboard() {
     }
   }
 
-  const getProofUrl = (path: string) => {
-    return `${supabase.storage.from('payment-proofs').getPublicUrl(path).data.publicUrl}`
-  }
+  const getProofUrl = (orderId: string) => `/api/admin/orders/proof?orderId=${encodeURIComponent(orderId)}`
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow bg-white text-[#222222] space-y-8 animate-fade-in">
@@ -1073,8 +1077,8 @@ export default function AdminDashboard() {
                   <div className="shrink-0 w-full lg:w-44 aspect-[3/4] bg-gray-50 border border-gray-200 relative group overflow-hidden">
                     {order.proof_image_url ? (
                       <>
-                        <img src={getProofUrl(order.proof_image_url)} alt="Invoice scan" className="w-full h-full object-cover" />
-                        <a href={getProofUrl(order.proof_image_url)} target="_blank" rel="noreferrer" className="absolute inset-0 bg-[#B8212E]/90 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-[10px] text-white font-bold gap-1">
+                        <img src={getProofUrl(order.id)} alt="Invoice scan" className="w-full h-full object-cover" />
+                        <a href={getProofUrl(order.id)} target="_blank" rel="noreferrer" className="absolute inset-0 bg-[#B8212E]/90 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-[10px] text-white font-bold gap-1">
                           <ExternalLink className="w-4 h-4 text-white" /> View Full Receipt
                         </a>
                       </>
@@ -1507,7 +1511,7 @@ export default function AdminDashboard() {
                   setEditingQuizId(null)
                   setQuizTitle('')
                   setQuizDescription('')
-                  setQuizCategory('MDCAT')
+                  setQuizCategory('MDCAT'); setQuizPaid(false); setQuizPrice('0')
                   setQuizFormError(null)
                   setShowQuizModal(true)
                 }}
@@ -1563,6 +1567,7 @@ export default function AdminDashboard() {
                           setEditingQuizId(quiz.id)
                           setQuizTitle(quiz.title)
                           setQuizDescription(quiz.description)
+                          setQuizCategory(quiz.category||'General Knowledge'); setQuizPaid(quiz.is_paid===true); setQuizPrice(String(quiz.price||0))
                           setQuizFormError(null)
                           setShowQuizModal(true)
                         }}
@@ -1884,7 +1889,7 @@ export default function AdminDashboard() {
                   onChange={(e) => setQuizCategory(e.target.value)}
                   className="w-full bg-white border border-gray-200 rounded-full py-2.5 px-4 text-gray-800 focus:outline-none focus:border-[#B8212E] text-xs font-semibold cursor-pointer"
                 >
-                  {["MDCAT", "ECAT", "NTS", "CSS", "FPSC", "Engineering", "General Knowledge", "USAT", "HAT", "LAT"].map(c => (
+                  {Array.from(new Set([quizCategory,"MDCAT","ECAT","NTS","CSS","FPSC","Engineering","General Knowledge","USAT","HAT","LAT"])).map(c => (
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>
@@ -1902,6 +1907,10 @@ export default function AdminDashboard() {
                 />
               </div>
 
+              <div className="space-y-2">
+                <label className="flex items-center gap-2"><input type="checkbox" checked={quizPaid} onChange={e=>setQuizPaid(e.target.checked)}/> Paid quiz</label>
+                {quizPaid&&<label className="block">Price (PKR)<input type="number" required min="1" step="0.01" value={quizPrice} onChange={e=>setQuizPrice(e.target.value)} className="mt-1 w-full border rounded-lg p-2" /></label>}
+              </div>
               <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
                 <button type="button" onClick={() => setShowQuizModal(false)} className="px-5 py-2 border border-gray-250 hover:bg-gray-50 text-gray-655 font-bold rounded-full text-xs cursor-pointer">Cancel</button>
                 <button type="submit" disabled={quizSubmitting} className="inline-flex items-center px-6 py-2 bg-[#B8212E] hover:bg-[#D62636] text-white font-bold rounded-full text-xs shadow-sm transition-all disabled:opacity-50 cursor-pointer">{quizSubmitting ? 'Saving...' : 'Save Quiz'}</button>

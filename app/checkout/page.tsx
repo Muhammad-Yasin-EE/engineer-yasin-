@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { submitManualPayment } from '@/app/actions/manual-payment'
 import { useCart } from '@/lib/context/CartContext'
 import { createClient } from '@/lib/supabase/client'
 import { Clipboard, Check, ShieldAlert, Upload, CreditCard, Sparkles, CheckCircle2, ChevronRight } from 'lucide-react'
@@ -39,7 +40,7 @@ export default function CheckoutPage() {
     const checkSession = async () => {
       const { data: { session } } = await supabase.auth.getSession()
       if (!session?.user) {
-        router.push(`/login?redirectTo=/checkout`)
+        router.push(`/login?return_to=/checkout`)
       } else {
         setUser(session.user)
       }
@@ -67,17 +68,22 @@ export default function CheckoutPage() {
       setErrorMsg('Please provide your transaction reference ID.')
       return
     }
+    if (!user) { setErrorMsg('Please sign in before submitting a payment.'); return }
     if (!screenshotFile) {
       setErrorMsg('Please upload a proof of payment screenshot.')
       return
     }
 
+    if (!['image/png','image/jpeg','image/webp'].includes(screenshotFile.type) || screenshotFile.size > 4*1024*1024) {
+      setErrorMsg('Choose a JPEG, PNG or WebP receipt under 4 MB.')
+      return
+    }
     setLoading(true)
     setErrorMsg(null)
 
     try {
       const fileExt = screenshotFile.name.split('.').pop()
-      const cleanFileName = `${Date.now()}.${fileExt}`
+      const cleanFileName = `${crypto.randomUUID()}.${fileExt?.replace(/[^a-z0-9]/gi,'') || 'jpg'}`
       const storagePath = `${user.id}/${cleanFileName}`
 
       const { error: uploadError } = await supabase.storage
@@ -91,38 +97,12 @@ export default function CheckoutPage() {
         throw new Error(`Failed to upload screenshot: ${uploadError.message}`)
       }
 
-      const { data: orderData, error: orderError } = await supabase
-        .from('orders')
-        .insert({
-          user_id: user.id,
-          total_price: subtotal,
-          status: 'payment_submitted',
-          payment_method: selectedWallet,
-          transaction_ref: transactionRef.trim(),
-          proof_image_url: storagePath
-        })
-        .select('id')
-        .single()
-
-      if (orderError || !orderData) {
-        throw new Error(`Order insertion failed: ${orderError?.message}`)
-      }
-
-      const orderItems = cart.map(item => ({
-        order_id: orderData.id,
-        item_id: item.id,
-        price: item.price
-      }))
-
-      const { error: itemsError } = await supabase
-        .from('order_items')
-        .insert(orderItems)
-
-      if (itemsError) {
-        throw new Error(`Failed to record order items: ${itemsError.message}`)
-      }
-
-      setConfirmedOrderId(orderData.id)
+      const result = await submitManualPayment({
+        items:cart.map(item=>item.id), quotedTotal:subtotal, method:selectedWallet,
+        reference:transactionRef.trim(), proofPath:storagePath,
+      })
+      if (!result.orderId) throw new Error(result.error || 'Payment could not be recorded.')
+      setConfirmedOrderId(result.orderId)
       setOrderConfirmed(true)
       clearCart()
     } catch (err: any) {

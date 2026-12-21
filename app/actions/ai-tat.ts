@@ -44,6 +44,9 @@ function getRandomItem(arr: string[]) {
 }
 
 export async function evaluateTATStory(story: string, imageNumber: number, timeTakenMs?: number) {
+  if (typeof story !== 'string' || !story.trim() || story.length > 10000 || !Number.isInteger(imageNumber) || imageNumber < 1 || imageNumber > 9) {
+    return { error: 'Write a story for a valid picture before submitting.' }
+  }
   const creditCheck = await checkAndDeductAICredits('submit')
   if (!creditCheck.allowed) {
     if (creditCheck.reason === 'not_logged_in') return { error: 'Please sign in to evaluate tests.' }

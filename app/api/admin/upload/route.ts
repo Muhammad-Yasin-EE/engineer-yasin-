@@ -1,38 +1,34 @@
 import { NextResponse } from 'next/server'
-import path from 'path'
-import { promises as fs } from 'fs'
+import { createAdminClient } from '@/lib/supabase/admin'
+import { requireAdmin } from '@/lib/supabase/require-admin'
+
+const extensions: Record<string, string> = {
+  'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp',
+}
+const MAX_BYTES = 4 * 1024 * 1024
 
 export async function POST(request: Request) {
   try {
-    const formData = await request.formData()
-    const file = formData.get('file') as File | null
-    const customPrefix = (formData.get('prefix') as string) || 'portal'
-
-    if (!file) {
-      return NextResponse.json({ error: 'No image file uploaded' }, { status: 400 })
+    const denied = await requireAdmin()
+    if (denied) return denied
+    const field = (await request.formData()).get('file')
+    if (!(field instanceof File) || field.size === 0 || field.size > MAX_BYTES || !extensions[field.type]) {
+      return NextResponse.json({ error: 'Choose a JPEG, PNG or WebP image under 4 MB.' }, { status: 400 })
     }
-
-    const bytes = await file.arrayBuffer()
-    const buffer = Buffer.from(bytes)
-
-    // Sanitize and create a unique filename
-    const originalName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_').toLowerCase()
-    const timestamp = Date.now()
-    const filename = `${customPrefix}-${timestamp}-${originalName}`
-
-    // Ensure target directory exists
-    const uploadDir = path.join(process.cwd(), 'public/images/uploads')
-    await fs.mkdir(uploadDir, { recursive: true })
-
-    const filePath = path.join(uploadDir, filename)
-    await fs.writeFile(filePath, buffer)
-
-    // Return relative public image URL
-    const imageUrl = `/images/uploads/${filename}`
-
-    return NextResponse.json({ success: true, url: imageUrl, filename })
-  } catch (error: any) {
-    console.error('Image Upload Error:', error)
-    return NextResponse.json({ error: error.message || 'Failed to save image file' }, { status: 500 })
+    const data = new Uint8Array(await field.arrayBuffer())
+    const valid = field.type === 'image/jpeg'
+      ? data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff
+      : field.type === 'image/png'
+      ? [137,80,78,71,13,10,26,10].every((b,i) => data[i] === b)
+      : String.fromCharCode(...data.slice(0,4)) === 'RIFF' && String.fromCharCode(...data.slice(8,12)) === 'WEBP'
+    if (!valid) return NextResponse.json({ error: 'The uploaded file is not a supported image.' }, { status: 400 })
+    const filename = `${crypto.randomUUID()}.${extensions[field.type]}`
+    const bucket = createAdminClient().storage.from('portal-images')
+    const { error } = await bucket.upload(filename, data, { contentType: field.type, upsert: false })
+    if (error) throw error
+    return NextResponse.json({ success: true, url: bucket.getPublicUrl(filename).data.publicUrl, filename })
+  } catch (error) {
+    console.error('Portal image upload failed', error)
+    return NextResponse.json({ error: 'Could not upload image. Check the portal-images storage configuration.' }, { status: 500 })
   }
 }

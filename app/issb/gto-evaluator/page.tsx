@@ -5,11 +5,9 @@ import { ArrowLeft, BrainCircuit, Image as ImageIcon, Send, ShieldAlert, Sparkle
 import Link from 'next/link'
 import AuthGateButton from '@/components/AuthGateButton'
 import { FreemiumModal } from '@/components/FreemiumModal'
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from '@/lib/supabase/client'
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-const supabase = createClient(supabaseUrl, supabaseAnonKey)
+const supabase = createClient()
 
 type GTOScenario = {
   id: string

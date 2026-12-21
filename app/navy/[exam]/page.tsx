@@ -1,5 +1,5 @@
 import ExamPage, { generateMetadata as baseMeta } from '@/app/prep/[category]/[exam]/page'
-import { categoryData } from '@/app/prep/[category]/page'
+import { categoryData } from '@/lib/data/prepCategories'
 
 export const revalidate = 3600
 

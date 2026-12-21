@@ -11,12 +11,7 @@ export default async function LeaderboardPage() {
   let errorMsg = null
 
   try {
-    const { data, error } = await supabase
-      .from('user_scores')
-      .select('*, profiles(name, avatar_url), quizzes!fk_user_scores_quizzes(title)')
-      .order('percentage', { ascending: false })
-      .order('time_taken_seconds', { ascending: true })
-      .limit(50)
+    const { data, error } = await supabase.rpc('portal_leaderboard')
 
     if (error) throw error
     topScores = data || []
@@ -33,13 +28,13 @@ export default async function LeaderboardPage() {
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-600 text-[10px] font-bold uppercase tracking-wider mb-2">
             <Trophy className="w-3.5 h-3.5" />
-            Global Rankings
+            Practice rankings
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-800 tracking-tight flex items-center gap-2">
             Quiz Leaderboard
           </h1>
           <p className="text-xs sm:text-sm text-gray-400 mt-1">
-            Top performing candidates across all mock exams and tests.
+            Top practice results. These are not official selection results.
           </p>
         </div>
         <Link 
@@ -101,21 +96,15 @@ export default async function LeaderboardPage() {
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-full bg-gray-200 flex-shrink-0 overflow-hidden">
-                              {score.profiles?.avatar_url ? (
-                                <img src={score.profiles.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
-                              ) : (
-                                <div className="w-full h-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-xs uppercase">
-                                  {(score.profiles?.name?.[0] || 'A')}
-                                </div>
-                              )}
+                              <div className="w-full h-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-xs uppercase">{score.candidate?.[0] || 'A'}</div>
                             </div>
                             <span className={`text-xs font-bold ${isTop3 ? 'text-gray-900' : 'text-gray-700'}`}>
-                              {score.profiles?.name || 'Anonymous Candidate'}
+                              {score.candidate || 'Anonymous Candidate'}
                             </span>
                           </div>
                         </td>
                         <td className="px-6 py-4 text-xs font-semibold text-gray-600">
-                          {score.quizzes?.title || 'Unknown Exam'}
+                          {score.quiz_title || 'Practice test'}
                         </td>
                         <td className="px-6 py-4 text-center">
                           <span className={`inline-flex items-center justify-center px-2.5 py-1 rounded-full text-[10px] font-black ${

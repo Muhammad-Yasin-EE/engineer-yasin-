@@ -32,7 +32,7 @@ export default function NavyPage() {
           className="group block bg-white border border-gray-200 p-6 rounded-md hover:border-[#B8212E] hover:shadow-lg transition"
         >
           <Image
-            src="/images/navy_general.jpg"
+            src="/images/exam-navy-bg.jpg"
             alt="Pakistan Navy"
             width={400}
             height={250}
@@ -47,11 +47,11 @@ export default function NavyPage() {
 
         {/* PN Cadet */}
         <Link
-          href="/p/navy/pn-cadet"
+          href="/navy/pn-cadet"
           className="group block bg-white border border-gray-200 p-6 rounded-md hover:border-[#B8212E] hover:shadow-lg transition"
         >
           <Image
-            src="/images/navy_cadet.jpg"
+            src="/images/card-pn-cadet.jpg"
             alt="PN Cadet"
             width={400}
             height={250}
@@ -66,11 +66,11 @@ export default function NavyPage() {
 
         {/* Marines */}
         <Link
-          href="/p/navy/marines"
+          href="/navy/marines"
           className="group block bg-white border border-gray-200 p-6 rounded-md hover:border-[#B8212E] hover:shadow-lg transition"
         >
           <Image
-            src="/images/navy_marines.jpg"
+            src="/images/card-marines.jpg"
             alt="Navy Marines"
             width={400}
             height={250}
@@ -85,11 +85,11 @@ export default function NavyPage() {
 
         {/* Sailor */}
         <Link
-          href="/p/navy/sailor"
+          href="/navy/sailor"
           className="group block bg-white border border-gray-200 p-6 rounded-md hover:border-[#B8212E] hover:shadow-lg transition"
         >
           <Image
-            src="/images/navy_sailor.jpg"
+            src="/images/card-sailor.jpg"
             alt="Navy Sailor"
             width={400}
             height={250}
@@ -104,11 +104,11 @@ export default function NavyPage() {
 
         {/* Civilian */}
         <Link
-          href="/p/navy/civilian"
+          href="/navy/civilian"
           className="group block bg-white border border-gray-200 p-6 rounded-md hover:border-[#B8212E] hover:shadow-lg transition"
         >
           <Image
-            src="/images/navy_civilian.jpg"
+            src="/images/card-civilian.jpg"
             alt="Navy Civilian"
             width={400}
             height={250}

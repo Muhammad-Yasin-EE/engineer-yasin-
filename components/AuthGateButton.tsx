@@ -30,7 +30,7 @@ export default function AuthGateButton({ href, label, className, children, onCli
   }
 
   return (
-    <button onClick={handleClick} className={className} disabled={disabled} aria-label={label || 'Action'}>
+    <button onClick={handleClick} className={className} disabled={disabled} aria-label={label} type="button">
       {children || label}
     </button>
   )

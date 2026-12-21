@@ -22,7 +22,7 @@ export async function generateMetadata(
   const description = data.description || `Attempt this timed interactive multiple-choice question challenge for ${data.category?.toUpperCase() || 'armed forces'} selection with real timer, instant scoring and anti-cheat protection.`
   const url = `https://www.engineeryasin.xyz/prep/quiz/${quizId}`
   
-  let image = '/images/hero-illustration.jpg'
+  let image = '/images/hero-armed-forces.jpg'
   const cat = (data.category || '').toLowerCase()
   const tit = (data.title || '').toLowerCase()
   if (cat.includes('paf') || tit.includes('paf')) image = '/images/exam-paf-bg.jpg'
@@ -62,5 +62,6 @@ export async function generateMetadata(
 }
 
 export default async function QuizPage({ params }: { params: Promise<{ quizId: string }> }) {
-  return <QuizClient params={params} />
+  const { quizId } = await params
+  return <QuizClient key={quizId} params={params} />
 }

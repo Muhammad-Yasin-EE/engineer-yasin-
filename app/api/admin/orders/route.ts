@@ -45,16 +45,13 @@ export async function POST(request: Request) {
 
     const buyerEmail = order.profiles?.email
     const buyerName = order.profiles?.name || 'Customer'
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.engineeryasin.xyz'
 
     if (action === 'verify') {
-      // 4. Update order status to verified
-      const { error: updateErr } = await adminSupabase
-        .from('orders')
-        .update({ status: 'verified', updated_at: new Date().toISOString() })
-        .eq('id', orderId)
-
-      if (updateErr) throw updateErr
+      // A database transaction updates purchases and order together.
+      const { data: verified, error: verifyError } = await adminSupabase.rpc('verify_portal_order', {target_order: orderId})
+      if (verifyError) throw verifyError
+      if (!verified) return NextResponse.json({success:true, message:'Order already verified'})
 
       // 5. Fetch order items (items purchased)
       const { data: rawItems, error: itemsErr } = await adminSupabase
@@ -66,42 +63,23 @@ export async function POST(request: Request) {
       
       const itemIds = rawItems.map(i => i.item_id)
       let titleMap: any = {}
+      const quizIds = new Set<string>()
       if (itemIds.length > 0) {
         const { data: catItems } = await adminSupabase.from('items').select('id, title').in('id', itemIds)
         const { data: quizItems } = await adminSupabase.from('quizzes').select('id, title').in('id', itemIds)
         catItems?.forEach(i => titleMap[i.id] = i.title)
-        quizItems?.forEach(i => titleMap[i.id] = i.title)
+        quizItems?.forEach(i => {titleMap[i.id] = i.title;quizIds.add(i.id)})
       }
       
       const items = rawItems.map(i => ({ ...i, items: { title: titleMap[i.item_id] || 'Premium Resource' } }))
-
-      // 6. Insert purchases linking user and items
-      const purchasesToInsert = items.map((item) => ({
-        user_id: order.user_id,
-        item_id: item.item_id,
-        order_id: orderId,
-      }))
-
-      const { error: purchaseErr } = await adminSupabase
-        .from('purchases')
-        .insert(purchasesToInsert)
-        .select()
-
-      if (purchaseErr) {
-        // Handle unique constraint conflict (user already owns the item)
-        // Also ignore foreign key constraint since quizzes won't be in the items table
-        if (!purchaseErr.message.includes('unique constraint') && !purchaseErr.message.includes('foreign key constraint')) {
-          console.error("Purchase Insert Error:", purchaseErr);
-          // Don't throw, just proceed. The order is already verified, which serves as proof of purchase.
-        }
-      }
 
       // 7. Generate email content and trigger Resend
       if (resend && buyerEmail) {
         const itemLinks = items
           .map((item: any) => {
             const title = Array.isArray(item.items) ? item.items[0]?.title : item.items?.title;
-            return `<li><strong>${title || 'Premium Resource'}</strong>: <a href="${appUrl}/api/download?itemId=${item.item_id}" style="color: #B8212E; font-weight: bold; text-decoration: underline;">Access / Download Link</a></li>`;
+            const accessPath=quizIds.has(item.item_id)?`/prep/quiz/${item.item_id}`:`/api/download?itemId=${item.item_id}`;
+            return `<li><strong>${title || 'Premium Resource'}</strong>: <a href="${appUrl}${accessPath}" style="color: #B8212E; font-weight: bold; text-decoration: underline;">Access / Download Link</a></li>`;
           })
           .join('')
 
@@ -135,6 +113,7 @@ export async function POST(request: Request) {
     }
 
     if (action === 'reject') {
+      if(order.status==='verified') return NextResponse.json({error:'Verified orders cannot be rejected; contact support for a refund review.'},{status:409})
       // 8. Update order status to rejected
       const reasonStr = rejectionReason || 'The transaction reference number or receipt screenshot could not be matched with our bank statements.'
       
@@ -182,6 +161,7 @@ export async function POST(request: Request) {
     }
 
     if (action === 'delete') {
+      if(order.status==='verified') return NextResponse.json({error:'Verified orders must be retained to preserve access and transaction history.'},{status:409})
       const { error: deleteErr } = await adminSupabase
         .from('orders')
         .delete()

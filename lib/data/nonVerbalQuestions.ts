@@ -131,7 +131,7 @@ while (NON_VERBAL_QUESTION_BANK.length < 64) {
     question_text: base.question_text,
     diagram: {
       type: base.diagram.type,
-      problemFigures: [...base.diagram.problemFigures],
+      problemFigures: [...(base.diagram.problemFigures || [])],
       optionFigures: [...base.diagram.optionFigures]
     },
     correct_option_index: base.correct_option_index,

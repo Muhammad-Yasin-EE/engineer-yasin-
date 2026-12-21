@@ -40,6 +40,7 @@ export default function ProfileEditor({ profile, userEmail }: { profile: any, us
       }
 
       const file = e.target.files[0]
+      if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 4*1024*1024) throw new Error('Choose a JPEG, PNG, or WebP image under 4 MB.')
       const fileExt = file.name.split('.').pop()
       const fileName = `${profile.id}-${Math.random()}.${fileExt}`
       const filePath = `${fileName}`
@@ -57,11 +58,12 @@ export default function ProfileEditor({ profile, userEmail }: { profile: any, us
       setAvatarUrl(data.publicUrl)
       
       // Auto save avatar to profile
-      await supabase
+      const { error: profileError } = await supabase
         .from('profiles')
         .update({ avatar_url: data.publicUrl })
         .eq('id', profile.id)
 
+      if (profileError) throw profileError
       setSuccessMsg('Profile picture updated successfully!')
     } catch (error: any) {
       setErrorMsg(error.message)

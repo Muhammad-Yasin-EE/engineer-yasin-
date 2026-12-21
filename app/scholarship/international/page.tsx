@@ -5,8 +5,9 @@ export const dynamic = 'force-static'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'INTERNATIONAL SCHOLARSHIPS (STUDY ABROAD) 2026 - FULLY FUNDED | ENGINEER YASIN',
+  title: 'INTERNATIONAL SCHOLARSHIPS (STUDY ABROAD) 2026 - FULLY FUNDED',
   description: 'Complete individual scholarship cards for Chevening UK, Fulbright USA, DAAD Germany EPOS (20 courses), Turkiye Burslari, MEXT Japan, HEC foreign nominations and women grants.',
+  alternates: { canonical: '/scholarship/international' },
   openGraph: {
     title: 'INTERNATIONAL SCHOLARSHIPS (STUDY ABROAD) 2026 - FULLY FUNDED | ENGINEER YASIN',
     description: 'Complete individual scholarship cards for Chevening UK, Fulbright USA, DAAD Germany EPOS (20 courses), Turkiye Burslari, MEXT Japan, HEC foreign nominations and women grants.',

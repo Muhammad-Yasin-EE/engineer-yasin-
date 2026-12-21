@@ -5,8 +5,9 @@ export const dynamic = 'force-static'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'NATIONAL SCHOLARSHIPS (PAKISTANI UNIVERSITIES AID & MERIT) | ENGINEER YASIN',
+  title: 'NATIONAL SCHOLARSHIPS (PAKISTANI UNIVERSITIES AID & MERIT)',
   description: 'Complete guide to up to 100% merit tuition waivers and need-based financial aid at LUMS, NUST, IBA, UMT, UCP, FAST, religious minority grants and required document checklists.',
+  alternates: { canonical: '/scholarship/national' },
   openGraph: {
     title: 'NATIONAL SCHOLARSHIPS (PAKISTANI UNIVERSITIES AID & MERIT) | ENGINEER YASIN',
     description: 'Complete guide to up to 100% merit tuition waivers and need-based financial aid at LUMS, NUST, IBA, UMT, UCP, FAST, religious minority grants and required document checklists.',

@@ -1,0 +1,61 @@
+'use client'
+
+import { useState } from 'react'
+import { BookOpen, ExternalLink, Search } from 'lucide-react'
+import { ebookSubjects, filterEbookResources, type EbookSubject } from '@/lib/data/ebookResources'
+
+export default function EbookLibrary() {
+  const [query, setQuery] = useState('')
+  const [subject, setSubject] = useState<EbookSubject | 'All'>('All')
+  const resources = filterEbookResources(query, subject)
+  const clear = () => { setQuery(''); setSubject('All') }
+
+  return (
+    <section aria-labelledby="library-heading" className="space-y-5">
+      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <h2 id="library-heading" className="text-2xl font-black text-[#0A192F]">Browse the library</h2>
+        <p className="text-sm font-medium text-slate-600" role="status">{resources.length} {resources.length === 1 ? 'resource' : 'resources'}</p>
+      </div>
+      <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)]">
+        <div className="min-w-0 space-y-2">
+          <label htmlFor="ebook-search" className="text-sm font-semibold text-slate-700">Search textbooks &amp; guides</label>
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-3.5 h-5 w-5 text-slate-400" aria-hidden="true" />
+            <input id="ebook-search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="e.g. physics or Python" className="w-full rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-3 text-base text-slate-900" />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <label htmlFor="ebook-subject" className="text-sm font-semibold text-slate-700">Subject</label>
+          <select id="ebook-subject" value={subject} onChange={e => setSubject(e.target.value as EbookSubject | 'All')} className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-3 text-base text-slate-900">
+            <option value="All">All subjects</option>
+            {ebookSubjects.map(item => <option key={item} value={item}>{item}</option>)}
+          </select>
+        </div>
+      </div>
+      {resources.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+          <p className="font-bold text-[#0A192F]">No matching resources</p>
+          <p className="mt-2 text-sm text-slate-600">Try a different search or subject.</p>
+          <button type="button" onClick={clear} className="mt-4 rounded-xl bg-[#0A192F] px-4 py-2.5 text-sm font-bold text-white">Clear filters</button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {resources.map(resource => (
+            <article key={resource.id} className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-[#B8212E]"><BookOpen className="h-5 w-5" aria-hidden="true" /></span>
+                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">{resource.subject}</span>
+              </div>
+              <p className="text-xs font-semibold text-slate-500">{resource.publisher} · {resource.level}</p>
+              <h3 className="mt-2 text-lg font-black leading-snug text-[#0A192F]">{resource.title}</h3>
+              <p className="mb-5 mt-3 text-sm leading-relaxed text-slate-600">{resource.description}</p>
+              <a href={resource.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center justify-between gap-2 rounded-xl bg-[#0A192F] px-4 py-3 text-sm font-bold text-white hover:bg-[#B8212E]" aria-label={`Open ${resource.title} at ${resource.publisher} (new tab)`}>
+                Open resource <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}

@@ -5,8 +5,9 @@ export const dynamic = 'force-static'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'INTERMEDIATE & FSC SCHOLARSHIPS (MATRIC & COLLEGES) | ENGINEER YASIN',
+  title: 'INTERMEDIATE & FSC SCHOLARSHIPS (MATRIC & COLLEGES)',
   description: 'Verified educational scholarships, tuition waivers, and monthly stipends for Matric, FA, FSc, Intermediate students, Cadet Colleges and pre-university programs across Pakistan.',
+  alternates: { canonical: '/scholarship/intermediate' },
   openGraph: {
     title: 'INTERMEDIATE & FSC SCHOLARSHIPS (MATRIC & COLLEGES) | ENGINEER YASIN',
     description: 'Verified educational scholarships, tuition waivers, and monthly stipends for Matric, FA, FSc, Intermediate students, Cadet Colleges and pre-university programs across Pakistan.',

@@ -6,11 +6,12 @@ import type { Metadata } from 'next'
 export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
-  title: 'PUBLIC SERVICE COMMISSIONS & JOBS PORTAL - FPSC, PPSC, BPSC, SPSC, KPPSC | Engineer Yasin',
-  description: 'Explore official job advertisements, syllabus downloads, previous solved test papers & online mock quizzes for provincial and federal Civil Service Commissions across Pakistan.',
+  title: 'PUBLIC SERVICE COMMISSIONS & JOBS PORTAL - FPSC, PPSC, BPSC, SPSC, KPPSC',
+  description: 'A directory of Pakistan’s public service commissions, with links to official announcements, syllabi and available practice resources.',
+  alternates: { canonical: '/jobs' },
   openGraph: {
     title: 'PUBLIC SERVICE COMMISSIONS & JOBS PORTAL - FPSC, PPSC, BPSC, SPSC, KPPSC | Engineer Yasin',
-    description: 'Explore official job advertisements, syllabus downloads, previous solved test papers & online mock quizzes for provincial and federal Civil Service Commissions across Pakistan.',
+    description: 'A directory of Pakistan’s public service commissions, with links to official announcements, syllabi and available practice resources.',
     url: 'https://www.engineeryasin.xyz/jobs',
     type: 'website',
     images: [{ url: '/images/public-service-header.jpg', width: 1200, height: 630, alt: 'Pakistan Public Service Commissions Portal' }],
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'PUBLIC SERVICE COMMISSIONS & JOBS PORTAL - FPSC, PPSC, BPSC, SPSC, KPPSC | Engineer Yasin',
-    description: 'Explore official job advertisements, syllabus downloads, previous solved test papers & online mock quizzes for provincial and federal Civil Service Commissions across Pakistan.',
+    description: 'A directory of Pakistan’s public service commissions, with links to official announcements, syllabi and available practice resources.',
     images: ['/images/public-service-header.jpg'],
   }
 }
@@ -29,7 +30,7 @@ export default function JobsPage() {
     { id: 'ppsc', name: 'Punjab Public Service Commission', shortName: 'PPSC PUNJAB', desc: 'PMS Punjab, Provincial Administration & Departmental Posts', cardBgUrl: '/images/card-ppsc.jpg', href: '/prep/public-service/ppsc', officialUrl: 'https://www.ppsc.gop.pk' },
     { id: 'spsc', name: 'Sindh Public Service Commission', shortName: 'SPSC SINDH', desc: 'Combined Competitive Examination & Provincial Civil Services', cardBgUrl: '/images/card-spsc.jpg', href: '/prep/public-service/spsc', officialUrl: 'https://spsc.gov.pk' },
     { id: 'kppsc', name: 'Khyber Pakhtunkhwa PSC', shortName: 'KPPSC PESHAWAR', desc: 'PMS KP, Civil Executive Cadre & Administrative Services', cardBgUrl: '/images/card-kppsc.jpg', href: '/prep/public-service/kppsc', officialUrl: 'https://www.kppsc.gov.pk' },
-    { id: 'bpsc', name: 'Balochistan Public Service Commission', shortName: 'BPSC QUETTA', desc: 'PMS Balochistan, Section Officers & Assistant Commissioners', cardBgUrl: '/images/card-bpsc.jpg', href: '/bpsc', officialUrl: 'http://www.bpsc.gob.pk' },
+    { id: 'bpsc', name: 'Balochistan Public Service Commission', shortName: 'BPSC QUETTA', desc: 'PMS Balochistan, Section Officers & Assistant Commissioners', cardBgUrl: '/images/card-bpsc.jpg', href: '/bpsc', officialUrl: 'https://www.bpsc.gob.pk/' },
     { id: 'ajkpsc', name: 'Azad Jammu & Kashmir PSC', shortName: 'AJKPSC MUZAFFARABAD', desc: 'AJK State Civil Service & Regional Administrative Exams', cardBgUrl: '/images/card-ajkpsc.jpg', href: '/prep/public-service/ajkpsc', officialUrl: 'https://www.ajkpsc.gov.pk' },
     { id: 'gbpsc', name: 'Gilgit-Baltistan PSC', shortName: 'GBPSC GILGIT', desc: 'Gilgit-Baltistan Executive Services & Tehsildar Competitions', cardBgUrl: '/images/card-gbpsc.jpg', href: '/prep/public-service/gbpsc', officialUrl: 'https://gb.gov.pk' },
   ]
@@ -58,7 +59,7 @@ export default function JobsPage() {
             Public Service Commissions
           </h1>
           <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-medium text-gray-200 drop-shadow-md">
-            Browse official examination syllabi, previous solved papers, and interactive online mock quizzes for all provincial and federal Public Service Commissions across Pakistan.
+            Find the official websites of public service commissions across Pakistan, and browse available on-site practice resources. Check the official commission portals for current advertisements and syllabi.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -120,9 +121,9 @@ export default function JobsPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-2.5 py-1 rounded-xl bg-white/20 hover:bg-white/40 text-white text-[10px] font-black uppercase tracking-wider backdrop-blur-md transition-colors flex items-center gap-1"
-                    title="Visit Official Website"
+                    title="Visit Official Website for Jobs and Announcements"
                   >
-                    <Globe className="w-3 h-3" /> Portal
+                    <Globe className="w-3 h-3" /> Official portal
                   </a>
                 </div>
 
@@ -136,7 +137,7 @@ export default function JobsPage() {
 
                   <div className="mt-5 pt-3 border-t border-white/20 flex items-center justify-between text-xs font-black uppercase tracking-wider text-amber-400 group-hover:text-white transition-colors">
                     <Link href={item.href} className="flex items-center gap-1 hover:underline w-full justify-between">
-                      <span>View Jobs &amp; Announcements</span>
+                      <span>View practice resources</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>

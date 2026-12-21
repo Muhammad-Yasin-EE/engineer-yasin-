@@ -12,17 +12,21 @@ export default function NationalScholarshipsPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [customItems, setCustomItems] = useState<any[]>([])
   const [deletedIds, setDeletedIds] = useState<string[]>([])
+  const [updatesUnavailable, setUpdatesUnavailable] = useState(false)
 
   useEffect(() => {
     fetch('/api/admin/portal-manager')
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error('Scholarship updates unavailable')
+        return res.json()
+      })
       .then(data => {
         if (data) {
           setCustomItems((data.customItems || []).filter((i: any) => i.type === 'scholarship' && i.category === 'national'))
           setDeletedIds(data.deletedIds || [])
         }
       })
-      .catch(err => console.error('Error fetching dynamic admin national scholarships:', err))
+      .catch(() => setUpdatesUnavailable(true))
   }, [])
 
   const combinedUnis = [
@@ -31,13 +35,15 @@ export default function NationalScholarshipsPage() {
       name: c.title,
       city: c.organization || 'Pakistan Merit Scheme',
       image: c.imageUrl || '/images/uni-lums-lahore.jpg',
-      funding: c.badgeOrFunding,
-      deadline: c.closingDate || 'See Official Portal',
+      meritAid: c.badgeOrFunding || 'Check official portal',
+      needAid: 'Check provider for need-based aid',
+      opening: c.openingDate || 'Check official portal',
+      closing: c.closingDate || 'Check official portal',
       fields: c.eligibility || 'Undergraduate, BS & Honors Disciplines',
       notes: c.description || 'Verified university financial assistance scheme added via Admin Panel.',
       applyUrl: c.applyUrl
     })),
-    ...pakistaniUniversities.filter(u => !deletedIds.includes(u.id))
+    ...pakistaniUniversities.filter(u => !deletedIds.includes(String(u.id)))
   ]
 
   const filteredUnis = combinedUnis.filter(u =>
@@ -48,9 +54,14 @@ export default function NationalScholarshipsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow flex flex-col gap-10 bg-white text-gray-800">
-      <Link href="/scholarship" className="inline-flex items-center gap-2 text-xs font-extrabold text-gray-500 hover:text-[#B8212E] w-fit transition-colors uppercase tracking-wider">
+      <Link href="/scholarships" className="inline-flex items-center gap-2 text-xs font-extrabold text-gray-500 hover:text-[#B8212E] w-fit transition-colors uppercase tracking-wider">
         <ArrowLeft className="w-4 h-4" /> Back to Scholarship Categories
       </Link>
+
+      <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-slate-700" role="status">
+        Application windows and eligibility can change. Confirm the current details on the official provider’s website before applying.
+        {updatesUnavailable && <p className="mt-1 font-semibold">The latest portal updates are temporarily unavailable; the directory below may be incomplete.</p>}
+      </div>
 
       {/* ── HERO BANNER WITH IMAGE ─────────────────────────────────────── */}
       <div className="relative rounded-3xl overflow-hidden shadow-xl border-2 border-gray-200 min-h-[280px] sm:min-h-[350px] flex items-center justify-center">
@@ -92,14 +103,16 @@ export default function NationalScholarshipsPage() {
       </div>
 
       {/* ── SEARCH & FILTER INPUT ──────────────────────────────────────── */}
+      {activeTab === 'universities' && (
       <div className="bg-[#0A192F] rounded-2xl p-4 shadow-lg border border-slate-700 flex items-center gap-3">
         <Search className="w-5 h-5 text-amber-400 shrink-0" />
         <input
-          type="text"
+          type="search"
+          aria-label="Search scholarship directory"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search Pakistani university (LUMS, IBA, NUST, UMT, FAST) or city (Lahore, Islamabad, Karachi)..."
-          className="w-full bg-transparent text-white font-medium text-sm placeholder-gray-400 focus:outline-none"
+          className="min-w-0 w-full bg-transparent text-white font-medium text-sm placeholder-gray-400 focus:outline-none"
         />
         {searchQuery && (
           <button onClick={() => setSearchQuery('')} className="text-xs font-black text-amber-400 hover:underline shrink-0">
@@ -107,6 +120,7 @@ export default function NationalScholarshipsPage() {
           </button>
         )}
       </div>
+      )}
 
       {/* ── TABS BAR ───────────────────────────────────────────────────── */}
       <div className="flex flex-wrap gap-3 pb-4 border-b-2 border-gray-200">
@@ -116,7 +130,7 @@ export default function NationalScholarshipsPage() {
             activeTab === 'universities' ? 'bg-[#0A192F] text-amber-400 border-2 border-[#0A192F]' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-2 border-slate-200'
           }`}
         >
-          🏫 University Merit &amp; Need Aid Cards (25+)
+          🏫 University Merit &amp; Need Aid
         </button>
         <button
           onClick={() => setActiveTab('minorities')}
@@ -150,6 +164,7 @@ export default function NationalScholarshipsPage() {
             </span>
           </div>
 
+          {filteredUnis.length === 0 && <p className="rounded-xl border border-slate-200 bg-white p-6 text-center text-slate-600" role="status">No matching results. Try another search.</p>}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredUnis.map((u) => (
               <div
@@ -161,11 +176,6 @@ export default function NationalScholarshipsPage() {
                   <div className="absolute top-3 left-3 z-10">
                     <span className="text-xs font-black uppercase text-[#0A192F] bg-amber-400 px-3 py-1 rounded-full shadow">
                       {u.city}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-2 right-3 z-20">
-                    <span className="text-[10px] font-mono text-white bg-black/70 px-2 py-0.5 rounded">
-                      FILE: {u.image.split('/').pop()}
                     </span>
                   </div>
                 </div>
@@ -242,11 +252,6 @@ export default function NationalScholarshipsPage() {
                   <div className="absolute top-3 left-3 z-10">
                     <span className="text-xs font-black uppercase text-white bg-cyan-700 px-3 py-1 rounded-full shadow">
                       Minority Scheme &bull; {m.level}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-2 right-3 z-20">
-                    <span className="text-[10px] font-mono text-white bg-black/70 px-2 py-0.5 rounded">
-                      FILE: {m.image.split('/').pop()}
                     </span>
                   </div>
                 </div>

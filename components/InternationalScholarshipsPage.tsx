@@ -39,7 +39,7 @@ export default function InternationalScholarshipsPage() {
       openingDate: c.openingDate || 'Check official portal',
       closingDate: c.closingDate || 'Check Official Link',
       fields: c.eligibility || 'All Master, PhD and Special Research Degree Programs',
-      notes: c.description || 'Verified official scholarship added via Admin Management Engine.',
+      notes: c.description || 'Portal-listed scholarship; confirm details with the provider.',
       applyUrl: c.applyUrl
     })),
     ...internationalScholarships.filter(s => !deletedIds.includes(String(s.id)))
@@ -58,7 +58,7 @@ export default function InternationalScholarshipsPage() {
       </Link>
 
       <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-slate-700" role="status">
-        Application windows and eligibility can change. Confirm the current details on the official provider’s website before applying.
+        Application dates checked where official announcements were available on 22 December 2026. Other dates are marked unconfirmed; portal-added entries must also be checked with the provider.
         {updatesUnavailable && <p className="mt-1 font-semibold">The latest portal updates are temporarily unavailable; the directory below may be incomplete.</p>}
       </div>
 
@@ -72,15 +72,15 @@ export default function InternationalScholarshipsPage() {
           priority 
           className="absolute inset-0 object-cover object-center" 
         />
-        <div className="relative z-20 flex flex-col items-center text-center p-8 sm:p-14 text-white w-full max-w-4xl">
+        <div className="relative z-20 flex flex-col items-center text-center px-4 py-8 sm:p-14 text-white w-full min-w-0 max-w-4xl">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 text-[11px] font-black uppercase tracking-widest mb-4 shadow-sm">
-            <Globe className="w-3.5 h-3.5" /> 🌐 2026–2027 STUDY ABROAD GRANTS &amp; FELLOWSHIPS
+            <Globe className="w-3.5 h-3.5" /> 🌐 STUDY ABROAD GRANTS &amp; FELLOWSHIPS
           </span>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-4 drop-shadow-lg text-white uppercase leading-none">
+          <h1 className="text-2xl sm:text-5xl md:text-6xl font-black break-words max-w-full tracking-tight mb-4 drop-shadow-lg text-white uppercase leading-none">
             INTERNATIONAL SCHOLARSHIPS
           </h1>
           <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-medium text-gray-200 drop-shadow-md leading-relaxed">
-            Explore scholarship programs, indicative application windows, fields of study and links to official providers.
+            Explore scholarship programs, application windows, fields of study and links to official providers.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
             <a
@@ -125,7 +125,7 @@ export default function InternationalScholarshipsPage() {
       <div className="flex flex-wrap gap-3 pb-4 border-b-2 border-gray-200">
         <button
           onClick={() => setActiveTab('global')}
-          className={`px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
+          className={`max-w-full break-words px-4 sm:px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
             activeTab === 'global' ? 'bg-[#0A192F] text-amber-400 border-2 border-[#0A192F]' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-2 border-slate-200'
           }`}
         >
@@ -133,7 +133,7 @@ export default function InternationalScholarshipsPage() {
         </button>
         <button
           onClick={() => setActiveTab('hec')}
-          className={`px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
+          className={`max-w-full break-words px-4 sm:px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
             activeTab === 'hec' ? 'bg-[#0A192F] text-cyan-300 border-2 border-[#0A192F]' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-2 border-slate-200'
           }`}
         >
@@ -141,7 +141,7 @@ export default function InternationalScholarshipsPage() {
         </button>
         <button
           onClick={() => setActiveTab('germany')}
-          className={`px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
+          className={`max-w-full break-words px-4 sm:px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
             activeTab === 'germany' ? 'bg-[#0A192F] text-emerald-400 border-2 border-[#0A192F]' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-2 border-slate-200'
           }`}
         >
@@ -149,7 +149,7 @@ export default function InternationalScholarshipsPage() {
         </button>
         <button
           onClick={() => setActiveTab('women')}
-          className={`px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
+          className={`max-w-full break-words px-4 sm:px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
             activeTab === 'women' ? 'bg-[#0A192F] text-pink-400 border-2 border-[#0A192F]' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-2 border-slate-200'
           }`}
         >
@@ -168,7 +168,7 @@ export default function InternationalScholarshipsPage() {
                 WORLDWIDE FULLY FUNDED SCHOLARSHIP CARDS
               </h2>
               <p className="text-xs font-extrabold text-gray-500 uppercase tracking-widest">
-                Each Card Contains Verified Picture, Eligibility Criteria &amp; Direct Official Apply Portal
+                Eligibility information and provider links
               </p>
             </div>
             <span className="px-3.5 py-1.5 bg-slate-100 text-[#0A192F] font-black text-xs rounded-xl border border-slate-300 self-start sm:self-auto">
@@ -220,11 +220,11 @@ export default function InternationalScholarshipsPage() {
 
                     <div className="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-gray-200">
                       <div className="bg-slate-50 p-2.5 rounded-xl border border-gray-200">
-                        <span className="text-gray-500 block font-medium">Opening Date:</span>
+                        <span className="text-gray-500 block font-medium">Application window:</span>
                         <strong className="text-slate-900 font-extrabold block mt-0.5">{item.openingDate}</strong>
                       </div>
                       <div className="bg-slate-50 p-2.5 rounded-xl border border-gray-200">
-                        <span className="text-gray-500 block font-medium">Typical Deadline:</span>
+                        <span className="text-gray-500 block font-medium">Deadline / status:</span>
                         <strong className="text-[#B8212E] font-extrabold block mt-0.5">{item.closingDate}</strong>
                       </div>
                     </div>
@@ -429,7 +429,7 @@ export default function InternationalScholarshipsPage() {
                     <p className="text-xs font-extrabold text-emerald-800 bg-emerald-50 p-2 rounded-lg border border-emerald-300">{c.funding}</p>
                     <div className="bg-slate-50 p-2.5 rounded-lg text-xs text-gray-600 border border-gray-200">
                       <div>Opening: <strong className="text-slate-900">{c.opening}</strong></div>
-                      <div>Closing Deadline: <strong className="text-[#B8212E]">{c.closing}</strong></div>
+                      <div>Deadline / status: <strong className="text-[#B8212E]">{c.closing}</strong></div>
                     </div>
                   </div>
                   <div className="pt-3 border-t border-gray-150">
@@ -481,8 +481,8 @@ export default function InternationalScholarshipsPage() {
                     <div className="text-xs font-extrabold text-emerald-800 bg-emerald-50 p-2.5 rounded-xl border border-emerald-300">{w.funding}</div>
                     <p className="text-xs text-gray-600"><strong>Eligible Fields:</strong> {w.fields}</p>
                     <div className="bg-slate-50 border border-gray-200 p-3 rounded-xl text-xs text-gray-600">
-                      <span className="block font-medium">Typical Opening: <strong className="text-slate-900">{w.openingDate}</strong></span>
-                      <span className="block mt-1 font-medium">Closing Deadline: <strong className="text-[#B8212E]">{w.closingDate}</strong></span>
+                      <span className="block font-medium">Application window: <strong className="text-slate-900">{w.openingDate}</strong></span>
+                      <span className="block mt-1 font-medium">Deadline / status: <strong className="text-[#B8212E]">{w.closingDate}</strong></span>
                     </div>
                     <p className="text-xs text-slate-700 font-medium italic bg-amber-50 p-3 rounded-xl border-l-4 border-pink-500">
                       ✨ <strong>Requirement Details:</strong> {w.notes}
@@ -515,7 +515,7 @@ export default function InternationalScholarshipsPage() {
             JOIN VIP WHATSAPP ALERTS &amp; DAILY UPDATES
           </h3>
           <p className="text-xs sm:text-sm text-gray-300 font-medium leading-relaxed">
-            Receive verified real-time deadline notices, motivational statement tips, application processing updates, and free interactive practice sets right on your phone!
+            Receive scholarship updates, motivational statement tips, application processing updates, and free interactive practice sets right on your phone!
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3.5 shrink-0 w-full md:w-auto">

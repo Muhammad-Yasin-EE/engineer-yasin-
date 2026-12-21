@@ -64,11 +64,11 @@ export default function IntermediateScholarshipsPage() {
           priority 
           className="absolute inset-0 object-cover object-center" 
         />
-        <div className="relative z-20 flex flex-col items-center text-center p-8 sm:p-14 text-white w-full max-w-4xl">
+        <div className="relative z-20 flex flex-col items-center text-center px-4 py-8 sm:p-14 text-white w-full min-w-0 max-w-4xl">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-black uppercase tracking-widest mb-4 shadow-sm">
             <Award className="w-3.5 h-3.5" /> 🎓 MATRIC, FSC, ICS &amp; CADET COLLEGES MERIT SCHEMES
           </span>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-4 drop-shadow-lg text-white uppercase leading-none">
+          <h1 className="text-2xl sm:text-5xl md:text-6xl font-black break-words max-w-full tracking-tight mb-4 drop-shadow-lg text-white uppercase leading-none">
             12TH/FSC & COLLEGES SCHOLARSHIPS
           </h1>
           <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-medium text-gray-200 drop-shadow-md leading-relaxed">

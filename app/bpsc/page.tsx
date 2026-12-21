@@ -1,6 +1,7 @@
 import ExamPage from '@/app/prep/[category]/[exam]/page'
 
 import { ExternalLink } from 'lucide-react'
+import Link from 'next/link'
 
 export const revalidate = 3600
 
@@ -40,6 +41,7 @@ export default function DirectBpscPage() {
           <div className="mt-4 flex flex-wrap gap-3">
             <a href="https://bpsc.gob.pk/BPSC/pages?jobs=" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#0A192F] px-4 py-3 text-sm font-bold text-white">Official announcements <ExternalLink className="h-4 w-4" aria-hidden="true" /></a>
             <a href="https://bpsc.gob.pk/BPSC/pages?Syllabi=" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-[#0A192F]">Official syllabi <ExternalLink className="h-4 w-4" aria-hidden="true" /></a>
+            <Link href="/study-practice" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold text-[#0A192F]">Free general academic practice</Link>
           </div>
         </div>
       </section>

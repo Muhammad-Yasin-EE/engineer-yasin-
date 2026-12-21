@@ -40,7 +40,7 @@ export default function NationalScholarshipsPage() {
       opening: c.openingDate || 'Check official portal',
       closing: c.closingDate || 'Check official portal',
       fields: c.eligibility || 'Undergraduate, BS & Honors Disciplines',
-      notes: c.description || 'Verified university financial assistance scheme added via Admin Panel.',
+      notes: c.description || 'Portal-listed financial aid; confirm details with the provider.',
       applyUrl: c.applyUrl
     })),
     ...pakistaniUniversities.filter(u => !deletedIds.includes(String(u.id)))
@@ -59,7 +59,7 @@ export default function NationalScholarshipsPage() {
       </Link>
 
       <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-slate-700" role="status">
-        Application windows and eligibility can change. Confirm the current details on the official provider’s website before applying.
+        Provider links and available published dates checked on 22 December 2026. Confirm current program eligibility and deadlines with the provider; portal-added dates are not independently verified.
         {updatesUnavailable && <p className="mt-1 font-semibold">The latest portal updates are temporarily unavailable; the directory below may be incomplete.</p>}
       </div>
 
@@ -73,15 +73,15 @@ export default function NationalScholarshipsPage() {
           priority 
           className="absolute inset-0 object-cover object-center" 
         />
-        <div className="relative z-20 flex flex-col items-center text-center p-8 sm:p-14 text-white w-full max-w-4xl">
+        <div className="relative z-20 flex flex-col items-center text-center px-4 py-8 sm:p-14 text-white w-full min-w-0 max-w-4xl">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[11px] font-black uppercase tracking-widest mb-4 shadow-sm">
             <MapPin className="w-3.5 h-3.5" /> 🇵🇰 HEC &amp; PAKISTANI UNIVERSITY FINANCIAL AID PORTAL
           </span>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-4 drop-shadow-lg text-white uppercase leading-none">
+          <h1 className="text-2xl sm:text-5xl md:text-6xl font-black break-words max-w-full tracking-tight mb-4 drop-shadow-lg text-white uppercase leading-none">
             NATIONAL SCHOLARSHIPS
           </h1>
           <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-medium text-gray-200 drop-shadow-md leading-relaxed">
-            Explore up to 100% merit tuition waivers and need-based financial support at premier Pakistani universities (LUMS, NUST, IBA, UMT, UCP), minority educational grants, and hardship verification document checklists.
+            Explore university and government financial assistance, minority education grants, and application document checklists. Eligibility, award amounts and deadlines vary by provider.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
             <a
@@ -111,7 +111,7 @@ export default function NationalScholarshipsPage() {
           aria-label="Search scholarship directory"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search Pakistani university (LUMS, IBA, NUST, UMT, FAST) or city (Lahore, Islamabad, Karachi)..."
+          placeholder="Search institutions, cities, or fields..."
           className="min-w-0 w-full bg-transparent text-white font-medium text-sm placeholder-gray-400 focus:outline-none"
         />
         {searchQuery && (
@@ -126,15 +126,15 @@ export default function NationalScholarshipsPage() {
       <div className="flex flex-wrap gap-3 pb-4 border-b-2 border-gray-200">
         <button
           onClick={() => setActiveTab('universities')}
-          className={`px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
+          className={`max-w-full break-words px-4 sm:px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
             activeTab === 'universities' ? 'bg-[#0A192F] text-amber-400 border-2 border-[#0A192F]' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-2 border-slate-200'
           }`}
         >
-          🏫 University Merit &amp; Need Aid
+          🏫 University &amp; Government Aid
         </button>
         <button
           onClick={() => setActiveTab('minorities')}
-          className={`px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
+          className={`max-w-full break-words px-4 sm:px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
             activeTab === 'minorities' ? 'bg-[#0A192F] text-cyan-300 border-2 border-[#0A192F]' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-2 border-slate-200'
           }`}
         >
@@ -142,7 +142,7 @@ export default function NationalScholarshipsPage() {
         </button>
         <button
           onClick={() => setActiveTab('checklist')}
-          className={`px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
+          className={`max-w-full break-words px-4 sm:px-6 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md ${
             activeTab === 'checklist' ? 'bg-[#0A192F] text-emerald-400 border-2 border-[#0A192F]' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-2 border-slate-200'
           }`}
         >
@@ -157,7 +157,7 @@ export default function NationalScholarshipsPage() {
         <div className="space-y-6 animate-in fade-in duration-300">
           <div className="flex items-center justify-between">
             <h2 className="text-xl sm:text-2xl font-black uppercase text-[#0A192F] tracking-tight">
-              PAKISTANI UNIVERSITIES MERIT &amp; HARDSHIP AID CARDS
+              UNIVERSITY &amp; GOVERNMENT FINANCIAL AID
             </h2>
             <span className="text-xs font-black px-3 py-1 bg-amber-100 text-[#0A192F] rounded-lg border border-amber-300">
               {filteredUnis.length} Premier Universities
@@ -203,7 +203,7 @@ export default function NationalScholarshipsPage() {
                     </div>
 
                     <div className="text-[11px] text-slate-700 bg-amber-50 p-2.5 rounded-xl border-l-4 border-amber-500 font-medium">
-                      📅 <strong>Admission Window:</strong> Opens {u.opening} &bull; Deadline: <strong className="text-[#B8212E]">{u.closing}</strong>
+                      📅 <strong>Application window:</strong> {u.opening} &bull; Deadline: <strong className="text-[#B8212E]">{u.closing}</strong>
                     </div>
                   </div>
 

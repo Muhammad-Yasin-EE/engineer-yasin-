@@ -10,7 +10,7 @@ export default function ScholarshipCardsHome() {
       id: 'international',
       title: 'INTERNATIONAL SCHOLARSHIPS (STUDY ABROAD)',
       badge: '🌐 STUDY ABROAD',
-      desc: 'Complete authentic details of Chevening UK, Fulbright USA, DAAD Germany EPOS, Turkiye Burslari, MEXT Japan, Erasmus Mundus, HEC Foreign nominations and women study grants.',
+      desc: 'Explore program information and official links for Chevening UK, Fulbright USA, DAAD Germany EPOS, Turkiye Burslari, MEXT Japan, Erasmus Mundus, HEC Foreign nominations and women study grants.',
       cardBgUrl: '/images/scholarship-portal-international.jpg',
       href: '/scholarship/international',
       icon: Globe,
@@ -20,7 +20,7 @@ export default function ScholarshipCardsHome() {
       id: 'national',
       title: 'NATIONAL SCHOLARSHIPS (MERIT & UNIVERSITY AID)',
       badge: '🇵🇰 PAKISTANI UNIVERSITIES AID',
-      desc: 'Explore comprehensive financial assistance, up to 100% merit tuition waivers at LUMS, NUST, IBA, UMT, UCP, FAST, religious minority grants and required hardship documents checklist.',
+      desc: 'Explore university and government financial aid, minority education grants and application document checklists.',
       cardBgUrl: '/images/scholarship-portal-national.jpg',
       href: '/scholarship/national',
       icon: MapPin,
@@ -54,11 +54,11 @@ export default function ScholarshipCardsHome() {
           priority 
           className="absolute inset-0 object-cover object-center" 
         />
-        <div className="relative z-20 flex flex-col items-center text-center p-8 sm:p-14 text-white w-full max-w-4xl">
+        <div className="relative z-20 flex flex-col items-center text-center px-4 py-8 sm:p-14 text-white w-full min-w-0 max-w-4xl">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[11px] font-black uppercase tracking-widest mb-4 shadow-sm">
             <Sparkles className="w-3.5 h-3.5" /> SCHOLARSHIP AND FINANCIAL AID DIRECTORY
           </span>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-4 drop-shadow-lg text-white uppercase leading-none">
+          <h1 className="text-2xl sm:text-5xl md:text-6xl font-black break-words max-w-full tracking-tight mb-4 drop-shadow-lg text-white uppercase leading-none">
             SCHOLARSHIPS DIRECTORY
           </h1>
           <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-medium text-gray-200 drop-shadow-md">

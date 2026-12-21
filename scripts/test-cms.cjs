@@ -45,3 +45,26 @@ const invalidColor=structuredClone(edit);invalidColor.accent='red;display:none';
 assert.equal(defaultSettings().ebooks.length,8)
 assert.equal(Object.values(defaultSettings().questions).reduce((s,q)=>s+q.length,0),40)
 console.log('PASS: CMS default content, validation, safe links, draft/published separation, revision and rollback, question answers, and duplicate URL prevention')
+const old=structuredClone(defaultSettings());delete old.seo
+assert.equal(validateSettings(old).seo,undefined)
+const seoEdit=structuredClone(defaultSettings())
+seoEdit.seo.learn.title='New learning directory'
+seoEdit.seo.learn.noIndex=true
+const seoDraft=nextDocument(initial,'save',seoEdit)
+assert.equal(seoDraft.published,null)
+const seoLive=nextDocument(seoDraft,'publish',seoEdit)
+assert.equal(seoLive.published.seo.learn.title,'New learning directory')
+assert.equal(seoLive.published.seo.learn.noIndex,true)
+let backup=seoLive
+for(let i=0;i<10;i++){const next=structuredClone(backup.draft);next.brandName='Backup '+i;backup=nextDocument(backup,'save',next)}
+assert.equal(backup.backups.length,5)
+assert.equal(backup.backups[0].snapshot.brandName,'Backup 8')
+assert.equal(backup.published.seo.learn.title,'New learning directory')
+assert.throws(()=>validateSettings({...seoEdit,seo:{...seoEdit.seo,learn:{title:'',description:'text',noIndex:false}}}))
+const analytics=load('lib/cms/analytics.ts')
+assert.equal(analytics.learningSection('/learn/my-lesson'),'learn')
+assert.equal(analytics.learningSection('/admin'),null)
+assert.equal(analytics.learningSection('/account'),null)
+const emails=load('lib/cms/emailTemplates.ts')
+for(const template of emails.authEmailTemplates){assert.match(emails.authEmailHtml(template),/\{\{ \.ConfirmationURL \}\}/)}
+console.log('PASS: SEO backward compatibility, private drafts, five automatic draft backups, limited anonymous traffic scope, secure email placeholders')

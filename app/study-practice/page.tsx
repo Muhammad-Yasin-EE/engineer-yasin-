@@ -1,14 +1,11 @@
-import type { Metadata } from 'next'
+import {learningMetadata} from '@/lib/cms/seo'
+import {readPublishedCms} from '@/lib/cms/store'
 import Link from 'next/link'
 import GeneralStudyPractice from '@/components/GeneralStudyPractice'
 import {PracticeHeading} from '@/components/cms/AcademicHeadings'
 import { studyQuestions, studySubjects } from '@/lib/data/generalStudyPractice'
 
-export const metadata: Metadata = {
-  title: 'Free Academic Study Practice',
-  description: 'Practice original English, mathematics, science and logical reasoning questions with explanations and instant feedback.',
-  alternates: { canonical: '/study-practice' },
-}
+export async function generateMetadata(){return learningMetadata(await readPublishedCms(),'study-practice')}
 
 export default function StudyPracticePage() {
   const count = studySubjects.reduce((sum, subject) => sum + studyQuestions[subject].length, 0)

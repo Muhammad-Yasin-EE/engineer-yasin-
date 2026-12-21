@@ -1,5 +1,7 @@
 import { MetadataRoute } from 'next'
+import {readPublishedCms} from '@/lib/cms/store'
 import { createPublicClient } from '@/lib/supabase/public'
+export const dynamic='force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.engineeryasin.xyz'
@@ -183,8 +185,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.warn('Sitemap dynamic data fetch error (fallback to static):', err)
   }
 
+  const cms=await readPublishedCms()
+  const academicRoutes=['learn','ebooks','study-practice'] as const
+  const sitemapRoutes=staticRoutes.filter(r=>!['/login','/signup'].some(p=>r.url===baseUrl+p)&&!academicRoutes.some(p=>r.url===baseUrl+'/'+p&&cms?.seo?.[p]?.noIndex))
+  if(!cms?.seo?.learn?.noIndex)sitemapRoutes.push({url:baseUrl+'/learn',changeFrequency:'weekly',priority:0.7})
+  const publishedLearningPages=(cms?.pages||[]).filter(p=>!p.noIndex).map(p=>({url:baseUrl+'/learn/'+p.slug,changeFrequency:'monthly' as const,priority:0.7}))
   return [
-    ...staticRoutes,
+    ...sitemapRoutes,
+    ...publishedLearningPages,
     ...dynamicQuizRoutes,
     ...dynamicCustomPageRoutes,
   ]

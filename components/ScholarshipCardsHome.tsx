@@ -9,7 +9,7 @@ export default function ScholarshipCardsHome() {
     {
       id: 'international',
       title: 'INTERNATIONAL SCHOLARSHIPS (STUDY ABROAD)',
-      badge: '🌐 80+ FULLY FUNDED ABROAD',
+      badge: '🌐 STUDY ABROAD',
       desc: 'Complete authentic details of Chevening UK, Fulbright USA, DAAD Germany EPOS, Turkiye Burslari, MEXT Japan, Erasmus Mundus, HEC Foreign nominations and women study grants.',
       cardBgUrl: '/images/scholarship-portal-international.jpg',
       href: '/scholarship/international',
@@ -56,13 +56,13 @@ export default function ScholarshipCardsHome() {
         />
         <div className="relative z-20 flex flex-col items-center text-center p-8 sm:p-14 text-white w-full max-w-4xl">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[11px] font-black uppercase tracking-widest mb-4 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5" /> OFFICIAL MONETIZED SCHOLARSHIP PORTAL 2026–2027
+            <Sparkles className="w-3.5 h-3.5" /> SCHOLARSHIP AND FINANCIAL AID DIRECTORY
           </span>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-4 drop-shadow-lg text-white uppercase leading-none">
             SCHOLARSHIPS DIRECTORY
           </h1>
           <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-medium text-gray-200 drop-shadow-md">
-            Choose your academic category below to view distinct verified scholarship cards, exact application deadlines, eligibility criteria, required documents, and official application portals.
+            Choose your academic category below to view scholarship opportunities, typical application windows, eligibility information, and links to official providers. Confirm current requirements and dates with each provider.
           </p>
         </div>
       </div>
@@ -108,8 +108,8 @@ export default function ScholarshipCardsHome() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-10 pointer-events-none" />
                   
                   {/* Floating Badge */}
-                  <div className="absolute top-4 right-4 z-20">
-                    <span className={`text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-full shadow-md ${card.tagColor}`}>
+                  <div className="absolute top-4 right-4 left-4 z-20 flex justify-end">
+                    <span className={`text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-full shadow-md text-right ${card.tagColor}`}>
                       {card.badge}
                     </span>
                   </div>
@@ -118,9 +118,6 @@ export default function ScholarshipCardsHome() {
                     <div className="w-10 h-10 rounded-xl bg-white/90 backdrop-blur-md text-[#0A192F] flex items-center justify-center shadow-lg font-bold">
                       <IconComponent className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-mono text-white bg-black/70 px-2 py-1 rounded shadow">
-                      FILE: {card.cardBgUrl.split('/').pop()}
-                    </span>
                   </div>
                 </div>
                 

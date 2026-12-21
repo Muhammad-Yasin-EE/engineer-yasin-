@@ -12,17 +12,21 @@ export default function InternationalScholarshipsPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [customItems, setCustomItems] = useState<any[]>([])
   const [deletedIds, setDeletedIds] = useState<string[]>([])
+  const [updatesUnavailable, setUpdatesUnavailable] = useState(false)
 
   useEffect(() => {
     fetch('/api/admin/portal-manager')
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error('Scholarship updates unavailable')
+        return res.json()
+      })
       .then(data => {
         if (data) {
           setCustomItems((data.customItems || []).filter((i: any) => i.type === 'scholarship' && (i.category === 'international' || !i.category)))
           setDeletedIds(data.deletedIds || [])
         }
       })
-      .catch(err => console.error('Error fetching dynamic admin scholarships:', err))
+      .catch(() => setUpdatesUnavailable(true))
   }, [])
 
   const combinedGlobal = [
@@ -32,13 +36,13 @@ export default function InternationalScholarshipsPage() {
       country: c.organization || 'GLOBAL / INTERNATIONAL',
       image: c.imageUrl || '/images/scholarship-chevening-uk.jpg',
       funding: c.badgeOrFunding,
-      openingDate: c.openingDate || 'Currently Active',
+      openingDate: c.openingDate || 'Check official portal',
       closingDate: c.closingDate || 'Check Official Link',
       fields: c.eligibility || 'All Master, PhD and Special Research Degree Programs',
       notes: c.description || 'Verified official scholarship added via Admin Management Engine.',
-      officialUrl: c.applyUrl
+      applyUrl: c.applyUrl
     })),
-    ...internationalScholarships.filter(s => !deletedIds.includes(s.id))
+    ...internationalScholarships.filter(s => !deletedIds.includes(String(s.id)))
   ]
 
   const filteredGlobal = combinedGlobal.filter(s =>
@@ -49,9 +53,14 @@ export default function InternationalScholarshipsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow flex flex-col gap-10 bg-white text-gray-800">
-      <Link href="/scholarship" className="inline-flex items-center gap-2 text-xs font-extrabold text-gray-500 hover:text-[#B8212E] w-fit transition-colors uppercase tracking-wider">
+      <Link href="/scholarships" className="inline-flex items-center gap-2 text-xs font-extrabold text-gray-500 hover:text-[#B8212E] w-fit transition-colors uppercase tracking-wider">
         <ArrowLeft className="w-4 h-4" /> Back to Scholarship Categories
       </Link>
+
+      <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-slate-700" role="status">
+        Application windows and eligibility can change. Confirm the current details on the official provider’s website before applying.
+        {updatesUnavailable && <p className="mt-1 font-semibold">The latest portal updates are temporarily unavailable; the directory below may be incomplete.</p>}
+      </div>
 
       {/* ── HERO BANNER WITH IMAGE ─────────────────────────────────────── */}
       <div className="relative rounded-3xl overflow-hidden shadow-xl border-2 border-gray-200 min-h-[300px] sm:min-h-[360px] flex items-center justify-center">
@@ -71,7 +80,7 @@ export default function InternationalScholarshipsPage() {
             INTERNATIONAL SCHOLARSHIPS
           </h1>
           <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-medium text-gray-200 drop-shadow-md leading-relaxed">
-            Every scholarship is presented in a verified light card below with an authentic image, exact opening windows, closing deadlines, required documents, HEC nomination rules, and official apply portals.
+            Explore scholarship programs, indicative application windows, fields of study and links to official providers.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
             <a
@@ -93,14 +102,16 @@ export default function InternationalScholarshipsPage() {
       </div>
 
       {/* ── SEARCH & FILTER INPUT ──────────────────────────────────────── */}
+      {activeTab === 'global' && (
       <div className="bg-[#0A192F] rounded-2xl p-4 shadow-lg border border-slate-700 flex items-center gap-3">
         <Search className="w-5 h-5 text-cyan-400 shrink-0" />
         <input
-          type="text"
+          type="search"
+          aria-label="Search scholarship directory"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search by country (UK, USA, Germany, Turkiye) or scholarship name (Chevening, Fulbright, DAAD)..."
-          className="w-full bg-transparent text-white font-medium text-sm placeholder-gray-400 focus:outline-none"
+          className="min-w-0 w-full bg-transparent text-white font-medium text-sm placeholder-gray-400 focus:outline-none"
         />
         {searchQuery && (
           <button onClick={() => setSearchQuery('')} className="text-xs font-black text-amber-400 hover:underline shrink-0">
@@ -108,6 +119,7 @@ export default function InternationalScholarshipsPage() {
           </button>
         )}
       </div>
+      )}
 
       {/* ── TAB SWITCHER BAR ───────────────────────────────────────────── */}
       <div className="flex flex-wrap gap-3 pb-4 border-b-2 border-gray-200">
@@ -117,7 +129,7 @@ export default function InternationalScholarshipsPage() {
             activeTab === 'global' ? 'bg-[#0A192F] text-amber-400 border-2 border-[#0A192F]' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-2 border-slate-200'
           }`}
         >
-          🌟 Global Fully Funded Cards (15+)
+          🌟 Global scholarship programs
         </button>
         <button
           onClick={() => setActiveTab('hec')}
@@ -160,10 +172,11 @@ export default function InternationalScholarshipsPage() {
               </p>
             </div>
             <span className="px-3.5 py-1.5 bg-slate-100 text-[#0A192F] font-black text-xs rounded-xl border border-slate-300 self-start sm:self-auto">
-              {filteredGlobal.length} Active Scholarships
+              {filteredGlobal.length} Scholarships
             </span>
           </div>
 
+          {filteredGlobal.length === 0 && <p className="rounded-xl border border-slate-200 bg-white p-6 text-center text-slate-600" role="status">No matching results. Try another search.</p>}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredGlobal.map((item) => (
               <div
@@ -189,12 +202,7 @@ export default function InternationalScholarshipsPage() {
                   </div>
                   <div className="absolute top-3 right-3 z-20">
                     <span className="text-[10px] font-black text-[#0A192F] bg-amber-400 px-2.5 py-1 rounded-full shadow font-bold">
-                      Verified 2026
-                    </span>
-                  </div>
-                  <div className="absolute bottom-2 right-3 z-20">
-                    <span className="text-[10px] font-mono text-gray-200 bg-black/60 px-2 py-0.5 rounded">
-                      FILE: {item.image.split('/').pop()}
+                      Check current cycle
                     </span>
                   </div>
                 </div>
@@ -337,18 +345,13 @@ export default function InternationalScholarshipsPage() {
             </h3>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {hecSpecialSchemes.map((hec) => (
+              {hecSpecialSchemes.filter(hec => !deletedIds.includes(String(hec.id))).map((hec) => (
                 <div key={hec.id} className="bg-white text-gray-800 rounded-3xl border-2 border-gray-200 hover:border-[#0A192F] shadow-xl flex flex-col justify-between overflow-hidden transition-all duration-200 group">
                   <div className="relative h-[200px] w-full bg-slate-100 overflow-hidden border-b border-gray-200">
                     <Image unoptimized src={hec.image || '/images/card-fpsc.jpg'} alt={hec.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
                     <div className="absolute top-3 left-3 z-10">
                       <span className="text-xs font-black uppercase text-white bg-[#0A192F] px-3 py-1 rounded-full shadow">
                         {hec.country} &bull; HEC Route
-                      </span>
-                    </div>
-                    <div className="absolute bottom-2 right-3 z-20">
-                      <span className="text-[10px] font-mono text-white bg-black/70 px-2 py-0.5 rounded">
-                        FILE: {hec.image.split('/').pop()}
                       </span>
                     </div>
                   </div>
@@ -417,11 +420,6 @@ export default function InternationalScholarshipsPage() {
                       Course #{c.id}.0 &bull; {c.field}
                     </span>
                   </div>
-                  <div className="absolute bottom-2 right-2 z-20">
-                    <span className="text-[10px] font-mono text-white bg-black/70 px-2 py-0.5 rounded">
-                      FILE: {c.image.split('/').pop()}
-                    </span>
-                  </div>
                 </div>
 
                 <div className="p-5 space-y-4 flex flex-col justify-between flex-grow">
@@ -473,11 +471,6 @@ export default function InternationalScholarshipsPage() {
                   <div className="absolute top-3 left-3 z-10">
                     <span className="text-xs font-black uppercase text-white bg-pink-600 px-3 py-1 rounded-full shadow">
                       {w.country} &bull; Women Grant
-                    </span>
-                  </div>
-                  <div className="absolute bottom-2 right-3 z-20">
-                    <span className="text-[10px] font-mono text-white bg-black/70 px-2 py-0.5 rounded">
-                      FILE: {w.image.split('/').pop()}
                     </span>
                   </div>
                 </div>

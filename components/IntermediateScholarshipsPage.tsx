@@ -3,31 +3,56 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, Award, ExternalLink, Sparkles, MessageCircle, BookOpen } from 'lucide-react'
+import { ArrowLeft, Award, ExternalLink, MessageCircle, BookOpen } from 'lucide-react'
 
 export default function IntermediateScholarshipsPage() {
   const [customItems, setCustomItems] = useState<any[]>([])
   const [deletedIds, setDeletedIds] = useState<string[]>([])
+  const [updatesUnavailable, setUpdatesUnavailable] = useState(false)
 
   useEffect(() => {
     fetch('/api/admin/portal-manager')
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error('Scholarship updates unavailable')
+        return res.json()
+      })
       .then(data => {
         if (data) {
           setCustomItems((data.customItems || []).filter((i: any) => i.type === 'scholarship' && i.category === 'intermediate'))
           setDeletedIds(data.deletedIds || [])
         }
       })
-      .catch(err => console.error('Error fetching dynamic admin intermediate scholarships:', err))
+      .catch(() => setUpdatesUnavailable(true))
   }, [])
 
-  const previewScholarships: any[] = []
+  const previewScholarships = [
+    { id: 'inter-peef-outreach', name: 'Punjab Educational Endowment Fund (PEEF)', board: 'PEEF', desc: 'Explore outreach and special quota scholarship information. Availability and selection rules depend on the current scheme and education level.', deadline: 'Check current scheme', applyUrl: 'https://student.peef.org.pk/', image: '/images/inter-peef-talent.jpg' },
+    { id: 'inter-bisp-taleemi', name: 'Benazir Taleemi Wazaif', board: 'Benazir Income Support Programme', desc: 'Education support for eligible children from active Kafalat beneficiary families, including secondary and higher-secondary study.', deadline: 'Check official program', applyUrl: 'https://www.bisp.gov.pk/Detail/YzNlY2Q2ZGYtNjIwZS00MjNiLWFhMmEtZGM5NWNkMjZhMjQ3', image: '/images/scholarship-portal-intermediate.jpg' },
+    { id: 'inter-pbm-education', name: 'Pakistan Bait-ul-Mal Education Assistance', board: 'Pakistan Bait-ul-Mal', desc: 'The education assistance program supports eligible students at public-sector educational and technical institutions.', deadline: 'Check provider requirements', applyUrl: 'https://www.pbm.gov.pk/Project-IFA.html', image: '/images/scholarship-portal-intermediate.jpg' },
+  ]
+  const scholarships = [
+    ...customItems.map(c => ({
+      id: c.id,
+      name: c.title,
+      board: c.organization || 'Pre-University Board & Commission',
+      desc: c.description || 'See the provider for current eligibility and funding details.',
+      deadline: c.closingDate || 'See official portal',
+      applyUrl: c.applyUrl,
+      image: c.imageUrl || '/images/scholarship-portal-intermediate.jpg'
+    })),
+    ...previewScholarships.filter(item => !deletedIds.includes(item.id))
+  ]
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow flex flex-col gap-10 bg-white text-gray-800">
-      <Link href="/scholarship" className="inline-flex items-center gap-2 text-xs font-extrabold text-gray-500 hover:text-[#B8212E] w-fit transition-colors uppercase tracking-wider">
+      <Link href="/scholarships" className="inline-flex items-center gap-2 text-xs font-extrabold text-gray-500 hover:text-[#B8212E] w-fit transition-colors uppercase tracking-wider">
         <ArrowLeft className="w-4 h-4" /> Back to Scholarship Categories
       </Link>
+
+      <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-slate-700" role="status">
+        Application windows and eligibility can change. Confirm the current details on the official provider’s website before applying.
+        {updatesUnavailable && <p className="mt-1 font-semibold">The latest portal updates are temporarily unavailable; the directory below may be incomplete.</p>}
+      </div>
 
       {/* ── HERO BANNER WITH IMAGE ─────────────────────────────────────── */}
       <div className="relative rounded-3xl overflow-hidden shadow-xl border-2 border-gray-200 min-h-[280px] sm:min-h-[350px] flex items-center justify-center">
@@ -73,30 +98,20 @@ export default function IntermediateScholarshipsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-gray-200 pb-4">
           <div>
             <h2 className="text-xl sm:text-2xl font-black uppercase text-[#0A192F] tracking-tight">
-              ACTIVE INTERMEDIATE &amp; FSC SCHOLARSHIP CARDS
+              INTERMEDIATE &amp; FSC SCHOLARSHIP DIRECTORY
             </h2>
             <p className="text-xs font-extrabold text-gray-500 uppercase tracking-widest">
               Updated National Pre-University Academic Grants &amp; Tuition Aid
             </p>
           </div>
           <span className="px-3 py-1 bg-slate-100 text-[#0A192F] font-black text-xs rounded-xl border border-slate-300 self-start sm:self-auto">
-            Verified Student Schemes
+            {scholarships.length} Listed Programs
           </span>
         </div>
 
+        {scholarships.length === 0 && <p className="rounded-xl border border-slate-200 p-6 text-center text-slate-600" role="status">No programs are currently listed. Please check back later.</p>}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {[
-            ...customItems.map(c => ({
-              id: c.id,
-              name: c.title,
-              board: c.organization || 'Pre-University Board & Commission',
-              desc: c.description || 'Verified talent scholarship and tuition fee waiver scheme.',
-              deadline: c.closingDate || 'See Official Portal',
-              applyUrl: c.applyUrl,
-              image: c.imageUrl || '/images/inter-peef-talent.jpg'
-            })),
-            ...previewScholarships.filter(item => !deletedIds.includes(item.id))
-          ].map((item) => (
+          {scholarships.map((item) => (
             <div
               key={item.id}
               className="bg-white text-gray-800 rounded-3xl shadow-xl border-2 border-gray-200 hover:border-[#B8212E] flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 group"
@@ -106,11 +121,6 @@ export default function IntermediateScholarshipsPage() {
                 <div className="absolute top-3 left-3 z-10">
                   <span className="text-xs font-black uppercase tracking-widest text-white bg-emerald-600 px-3 py-1 rounded-full shadow">
                     Pre-University Grant
-                  </span>
-                </div>
-                <div className="absolute bottom-2 right-3 z-20">
-                  <span className="text-[10px] font-mono text-white bg-black/70 px-2 py-0.5 rounded">
-                    FILE: {item.image.split('/').pop()}
                   </span>
                 </div>
               </div>
@@ -141,7 +151,7 @@ export default function IntermediateScholarshipsPage() {
                     rel="noopener noreferrer"
                     className="w-full py-3.5 px-4 rounded-xl bg-[#0A192F] hover:bg-slate-800 text-white font-black text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-all text-center group-hover:bg-[#B8212E]"
                   >
-                    OFFICIAL APPLY PORTAL <ExternalLink className="w-4 h-4 text-amber-400" />
+                    OFFICIAL PROGRAM INFORMATION <ExternalLink className="w-4 h-4 text-amber-400" />
                   </a>
                   <Link
                     href="/quizzes"

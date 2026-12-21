@@ -5,8 +5,9 @@ export const dynamic = 'force-static'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'NATIONAL, INTERNATIONAL & FSC SCHOLARSHIPS PORTAL 2026 | ENGINEER YASIN',
+  title: 'NATIONAL, INTERNATIONAL & FSC SCHOLARSHIPS PORTAL 2026',
   description: 'Select your respective scholarship category: International Study Abroad (Chevening, Fulbright, DAAD), National University Merit Aid (LUMS, NUST, IBA), and Intermediate / FSc Talent Schemes.',
+  alternates: { canonical: '/scholarships' },
   openGraph: {
     title: 'NATIONAL, INTERNATIONAL & FSC SCHOLARSHIPS PORTAL 2026 | ENGINEER YASIN',
     description: 'Select your respective scholarship category: International Study Abroad, National University Merit Aid, and Intermediate / FSc Talent Schemes.',

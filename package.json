@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test:v2": "node scripts/test-v2.cjs"
+    "test:v2": "node scripts/test-v2.cjs",
+    "test:education": "node scripts/test-education.cjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

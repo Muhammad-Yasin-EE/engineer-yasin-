@@ -1,34 +1,33 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import Navbar from './Navbar'
-import Footer from './Footer'
-import SocialFloatingBar from './SocialFloatingBar'
-import WhatsappPopup from './WhatsappPopup'
+import dynamic from 'next/dynamic'
+import Link from 'next/link'
+import Image from 'next/image'
 import {useSiteCms} from './cms/SiteCmsProvider'
+import {isAuthPage} from '@/lib/data/authFlow'
+
+const Navbar=dynamic(()=>import('./Navbar'),{loading:()=> <div className="h-16 border-b border-slate-200 bg-white"/>})
+const Footer=dynamic(()=>import('./Footer'))
+const SocialFloatingBar=dynamic(()=>import('./SocialFloatingBar'),{ssr:false})
+const WhatsappPopup=dynamic(()=>import('./WhatsappPopup'),{ssr:false})
 
 export function AppHeader() {
   const pathname = usePathname()
   const cms=useSiteCms()
   const isFullscreen = pathname === '/issb/ai-interview' || pathname === '/flashcards'
-
   if (isFullscreen) return null
-
-  return <><Navbar />{cms?.showAnnouncement && cms.announcement && !pathname.startsWith('/admin') && <div className="px-4 py-2 text-center text-sm font-semibold text-white" style={{backgroundColor:cms.accent}}>{cms.announcementLink ? <a href={cms.announcementLink} className="underline">{cms.announcement}</a> : cms.announcement}</div>}</>
+  if (isAuthPage(pathname)) return <header className="border-b border-slate-200 bg-white"><div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+    <Link href="/" className="flex min-w-0 items-center gap-2 font-bold text-slate-900"><Image src="/logo.jpg" alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-lg object-cover" /><span className="truncate">{cms?.brandName||'Engineer Yasin'}</span></Link>
+    <Link href="/" className="shrink-0 rounded-lg px-3 py-3 text-sm font-semibold text-[#B8212E]">Home</Link>
+  </div></header>
+  return <><Navbar />{cms?.showAnnouncement && cms.announcement && !pathname.startsWith('/admin') && <div className="break-words px-4 py-2 text-center text-sm font-semibold text-white" style={{backgroundColor:cms.accent}}>{cms.announcementLink ? <a href={cms.announcementLink} className="underline">{cms.announcement}</a> : cms.announcement}</div>}</>
 }
 
 export function AppFooter() {
   const pathname = usePathname()
   const isFullscreen = pathname === '/issb/ai-interview' || pathname === '/flashcards'
-
   if (isFullscreen) return null
-
-  return (
-    <>
-      <Footer />
-      {/* Restored Left-Side Social Media Bar and Bottom-Right WhatsApp Popup */}
-      <SocialFloatingBar />
-      <WhatsappPopup />
-    </>
-  )
+  if (isAuthPage(pathname)) return <footer className="border-t border-slate-200 bg-white px-4 py-5 text-center text-xs text-slate-600"><div className="flex flex-wrap justify-center gap-x-5 gap-y-3"><Link href="/p/privacy">Privacy policy</Link><Link href="/p/terms">Terms</Link><Link href="/">Home</Link></div></footer>
+  return <><Footer /><SocialFloatingBar /><WhatsappPopup /></>
 }

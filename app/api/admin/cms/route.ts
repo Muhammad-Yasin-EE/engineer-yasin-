@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
+import {revalidateTag} from 'next/cache'
 import { requireAdmin } from '@/lib/supabase/require-admin'
-import { readCmsDocument, writeCmsDocument } from '@/lib/cms/store'
+import { readCmsDocument, writeCmsDocument, CMS_CACHE_TAG } from '@/lib/cms/store'
 import { nextDocument } from '@/lib/cms/model'
 
 export const dynamic='force-dynamic'
@@ -22,6 +23,7 @@ export async function POST(request:Request){
     let next
     try{next=nextDocument(current,input.action,input.settings,input.index)}catch(e){return json({error:e instanceof Error?e.message:'Invalid content'},400)}
     if(!(await writeCmsDocument(current.version,next)))return json({error:'Another edit was saved. Reload before retrying.'},409)
+    if(input.action==='publish'){try{revalidateTag(CMS_CACHE_TAG,{expire:0})}catch{/* Published content refreshes when the 60-second cache expires. */}}
     return json(next)
   }catch{return json({error:'Could not save CMS. No success was recorded.'},503)}
 }

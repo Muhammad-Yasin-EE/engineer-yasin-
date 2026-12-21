@@ -10,12 +10,11 @@ export const revalidate = 0
 export default async function AccountPage() {
   const supabase = await createClient()
 
-  const { data: { session } } = await supabase.auth.getSession()
-  if (!session?.user) {
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) {
     return redirect('/login')
   }
 
-  const user = session.user
   let profile: any = null
   let purchases: any[] = []
   let orders: any[] = []

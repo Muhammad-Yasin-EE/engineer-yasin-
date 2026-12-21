@@ -207,7 +207,7 @@ export default async function Home() {
                     </div>
                     <div>
                       <p className="text-[10px] uppercase tracking-wider text-gray-500 font-extrabold">Status</p>
-                      <p className="text-xs font-black text-[#0A192F]">100% Free Online Quizzes</p>
+                      <p className="text-xs font-black text-[#0A192F]">Free & Premium Quizzes</p>
                     </div>
                   </div>
 

@@ -11,6 +11,14 @@ export async function loadPracticeQuiz(id: string) {
   const supabase = await createClient()
   const { data: quiz, error } = await supabase.from('quizzes').select('*').eq('id', id).maybeSingle()
   if (error || !quiz) return null
+  if (quiz.is_paid === true) {
+    const { data: allowed, error: accessError } = await supabase.rpc('can_access_portal_quiz', {target_quiz:id})
+    if (accessError || allowed !== true) return {
+      id, title:quiz.title, category:quiz.category || 'Practice Test',
+      description:quiz.description || 'Premium practice test.', limitMinutes:25,
+      isNonVerbal:false, questions:[], locked:true, price:Number(quiz.price),
+    }
+  }
   const { data, error: questionError } = await supabase.from('quiz_questions')
     .select('id,question_text,options,correct_option_index').eq('quiz_id', id)
     .order('created_at', { ascending: true }).order('id', { ascending: true }).limit(500)

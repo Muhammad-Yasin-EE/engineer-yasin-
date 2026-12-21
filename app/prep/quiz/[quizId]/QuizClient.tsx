@@ -15,6 +15,7 @@ import confetti from 'canvas-confetti'
 import NonVerbalDiagram from '@/components/NonVerbalDiagram'
 import { loadPracticeQuiz, savePracticeScore } from '@/app/actions/practice-quiz'
 import { scoreAnswers } from '@/lib/data/practiceQuiz'
+import { useCart } from '@/lib/context/CartContext'
 
 const OFFICIAL_ACADEMIC_TIME_MINUTES = 25
 const OFFICIAL_ACADEMIC_MAX_QUESTIONS = 50
@@ -23,6 +24,7 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
   const router = useRouter()
   const { quizId } = use(params)
   const supabase = createClient()
+  const {addToCart,isInCart}=useCart()
 
   // User & Auth States
   const [currentUser, setCurrentUser] = useState<any>(null)
@@ -79,6 +81,10 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
         }
 
         const loaded = await loadPracticeQuiz(quizId)
+        if (loaded && 'locked' in loaded && loaded.locked) {
+          setQuiz(loaded)
+          return
+        }
         if (!loaded || !loaded.questions.length) {
           setLoadError('This quiz is unavailable or has no questions. Please choose another test.')
           return
@@ -249,11 +255,27 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
     return (
       <div className="flex flex-col items-center justify-center py-40 gap-3 text-xs text-slate-500 w-full">
         <Loader2 className="w-8 h-8 animate-spin text-[#B8212E]" />
-        <span>Loading official selection test environment...</span>
+        <span>Loading practice test...</span>
       </div>
     )
   }
 
+  if (quiz?.locked) {
+    const price=Number(quiz.price)
+    const canBuy=Number.isFinite(price)&&price>0
+    return <div className="max-w-lg mx-auto px-5 py-16">
+      <div className="bg-white border border-slate-200 rounded-3xl p-7 shadow-sm space-y-5">
+        <Lock className="w-10 h-10 text-[#B8212E]" />
+        <p className="text-xs font-bold uppercase text-[#B8212E]">Premium practice quiz</p>
+        <h1 className="text-2xl font-black text-slate-900">{quiz.title}</h1>
+        <p className="text-sm text-slate-600">{quiz.description}</p>
+        <p className="text-sm text-slate-600">Access is granted when your payment receipt has been verified. Free practice tests remain available.</p>
+        {canBuy ? <p className="text-2xl font-black">Rs. {price.toLocaleString('en-PK')}</p> : <p className="text-sm text-slate-600">Price is unavailable. Please contact support before paying.</p>}
+        {!currentUser ? <Link href={`/login?return_to=/prep/quiz/${quizId}`} className="block rounded-xl bg-[#B8212E] text-white font-bold p-4 text-center">Sign in to unlock</Link> : canBuy ? <button type="button" onClick={()=>{addToCart({id:quizId,title:quiz.title,author:'Engineer Yasin Prep',price,cover_url:'',category:quiz.category});router.push('/cart')}} className="w-full rounded-xl bg-[#B8212E] text-white font-bold p-4">{isInCart(quizId)?'View cart':'Add quiz to cart'}</button> : null}
+        <Link href="/prep" className="block text-center text-sm font-semibold text-slate-600">Browse practice tests</Link>
+      </div>
+    </div>
+  }
   if (loadError || !quiz || !questions.length) {
     return <div className="max-w-lg mx-auto p-8 py-20 space-y-4 text-center">
       <h1 className="text-2xl font-bold text-slate-900">Quiz unavailable</h1>
@@ -282,7 +304,7 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
             <div className="w-14 h-14 bg-rose-50 text-[#B8212E] rounded-2xl flex items-center justify-center mx-auto mb-3 border border-rose-200">
               <ShieldAlert className="w-7 h-7" />
             </div>
-            <h1 className="text-xl sm:text-2xl font-black uppercase text-slate-900 tracking-tight">Official Selection Center Pattern</h1>
+            <h1 className="text-xl sm:text-2xl font-black uppercase text-slate-900 tracking-tight">Timed Practice Test</h1>
             <p className="text-xs sm:text-sm font-semibold text-slate-500">{quiz.title}</p>
           </div>
 
@@ -294,7 +316,7 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
                 <span>Account Required to Attempt Test</span>
               </div>
               <p className="text-xs text-amber-800 font-medium leading-relaxed">
-                Please sign in or create a free account to take official timed tests, track your performance, and get verified certificates.
+                Please sign in or create a free account to take timed practice tests, track your performance, and download your practice report.
               </p>
               <div className="flex items-center justify-center gap-3 pt-1">
                 <Link
@@ -354,7 +376,7 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
               disabled={!studentName.trim()}
               className="w-full py-4 bg-[#B8212E] hover:bg-[#961A25] disabled:opacity-50 text-white font-black rounded-2xl text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-rose-900/30 transition-all cursor-pointer"
             >
-              Start Official Exam ({questions.length} MCQs | {limitMinutes} Mins)
+              Start Practice Exam ({questions.length} MCQs | {limitMinutes} Mins)
             </button>
           </form>
         </div>

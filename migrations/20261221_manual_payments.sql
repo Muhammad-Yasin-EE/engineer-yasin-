@@ -10,8 +10,8 @@ begin
   if buyer is null or total <= 0 or jsonb_typeof(lines) <> 'array' or jsonb_array_length(lines) < 1 then
     raise exception 'Invalid order';
   end if;
-  perform pg_advisory_xact_lock(hashtextextended(buyer::text || ':' || method || ':' || reference, 0));
-  if exists(select 1 from public.orders where user_id=buyer and payment_method=method and transaction_ref=reference and status <> 'rejected') then
+  perform pg_advisory_xact_lock(hashtextextended(method || ':' || lower(trim(reference)), 0));
+  if exists(select 1 from public.orders where payment_method=method and lower(trim(transaction_ref))=lower(trim(reference)) and status <> 'rejected') then
     raise exception 'This payment reference is already recorded';
   end if;
   insert into public.orders (user_id,total_price,status,payment_method,transaction_ref,proof_image_url)
@@ -24,6 +24,17 @@ $$;
 revoke all on function public.create_portal_order(uuid,numeric,text,text,text,jsonb) from public, anon, authenticated;
 grant execute on function public.create_portal_order(uuid,numeric,text,text,text,jsonb) to service_role;
 revoke insert on public.orders, public.order_items from anon, authenticated;
+-- A client must never be able to generate its own paid-resource entitlement.
+revoke insert, update, delete on public.purchases from anon, authenticated;
+drop policy if exists "Users can insert their own purchases" on public.purchases;
+-- Receipts contain private transaction details; only owners/admins can read.
+update storage.buckets set public=false, file_size_limit=4194304,
+  allowed_mime_types=array['image/jpeg','image/png','image/webp']
+where id='payment-proofs';
+drop policy if exists "Allow users to upload payment proofs" on storage.objects;
+create policy "Allow users to upload payment proofs" on storage.objects for insert
+to authenticated with check (bucket_id='payment-proofs' and (storage.foldername(name))[1]=(select auth.uid())::text);
+
 
 -- Verify the receipt in the bank/wallet independently before invoking this.
 -- Grant book/service purchases and change status in one database transaction.
@@ -37,6 +48,14 @@ begin
   if current_order.status = 'verified' then return false; end if;
   if current_order.status <> 'payment_submitted' then raise exception 'Order is not ready for verification'; end if;
   if not exists(select 1 from public.order_items where order_id=target_order) then raise exception 'Order has no items'; end if;
+  if exists(select 1 from public.order_items oi where oi.order_id=target_order
+    and not exists(select 1 from public.items i where i.id=oi.item_id)
+    and not exists(select 1 from public.quizzes q where q.id=oi.item_id)) then
+    raise exception 'Order contains an unavailable resource';
+  end if;
+  if current_order.total_price is distinct from (select sum(price) from public.order_items where order_id=target_order) then
+    raise exception 'Order total does not match its lines';
+  end if;
   insert into public.purchases(user_id,item_id,order_id)
     select current_order.user_id, oi.item_id, target_order
     from public.order_items oi join public.items i on i.id=oi.item_id
@@ -48,4 +67,23 @@ end;
 $$;
 revoke all on function public.verify_portal_order(uuid) from public, anon, authenticated;
 grant execute on function public.verify_portal_order(uuid) to service_role;
+-- Paid database quizzes use verified order entitlement rather than purchases,
+-- because purchases.item_id references the catalog items table.
+create or replace function public.can_access_portal_quiz(target_quiz uuid)
+returns boolean language sql stable security definer set search_path=''
+as $$
+select exists(select 1 from public.quizzes q where q.id=target_quiz and (
+  q.is_paid is not true or public.is_portal_admin() or exists(
+    select 1 from public.orders o join public.order_items oi on oi.order_id=o.id
+    where o.user_id=(select auth.uid()) and o.status='verified' and oi.item_id=q.id
+  )
+));
+$$;
+revoke all on function public.can_access_portal_quiz(uuid) from public;
+grant execute on function public.can_access_portal_quiz(uuid) to anon, authenticated, service_role;
+drop policy if exists "Allow public read for quiz_questions" on public.quiz_questions;
+drop policy if exists "Anyone can read quiz_questions" on public.quiz_questions;
+drop policy if exists "Portal authorized quiz question read" on public.quiz_questions;
+create policy "Portal authorized quiz question read" on public.quiz_questions for select
+using (public.can_access_portal_quiz(quiz_id));
 commit;

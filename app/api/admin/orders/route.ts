@@ -63,11 +63,12 @@ export async function POST(request: Request) {
       
       const itemIds = rawItems.map(i => i.item_id)
       let titleMap: any = {}
+      const quizIds = new Set<string>()
       if (itemIds.length > 0) {
         const { data: catItems } = await adminSupabase.from('items').select('id, title').in('id', itemIds)
         const { data: quizItems } = await adminSupabase.from('quizzes').select('id, title').in('id', itemIds)
         catItems?.forEach(i => titleMap[i.id] = i.title)
-        quizItems?.forEach(i => titleMap[i.id] = i.title)
+        quizItems?.forEach(i => {titleMap[i.id] = i.title;quizIds.add(i.id)})
       }
       
       const items = rawItems.map(i => ({ ...i, items: { title: titleMap[i.item_id] || 'Premium Resource' } }))
@@ -77,7 +78,8 @@ export async function POST(request: Request) {
         const itemLinks = items
           .map((item: any) => {
             const title = Array.isArray(item.items) ? item.items[0]?.title : item.items?.title;
-            return `<li><strong>${title || 'Premium Resource'}</strong>: <a href="${appUrl}/api/download?itemId=${item.item_id}" style="color: #B8212E; font-weight: bold; text-decoration: underline;">Access / Download Link</a></li>`;
+            const accessPath=quizIds.has(item.item_id)?`/prep/quiz/${item.item_id}`:`/api/download?itemId=${item.item_id}`;
+            return `<li><strong>${title || 'Premium Resource'}</strong>: <a href="${appUrl}${accessPath}" style="color: #B8212E; font-weight: bold; text-decoration: underline;">Access / Download Link</a></li>`;
           })
           .join('')
 
@@ -111,6 +113,7 @@ export async function POST(request: Request) {
     }
 
     if (action === 'reject') {
+      if(order.status==='verified') return NextResponse.json({error:'Verified orders cannot be rejected; contact support for a refund review.'},{status:409})
       // 8. Update order status to rejected
       const reasonStr = rejectionReason || 'The transaction reference number or receipt screenshot could not be matched with our bank statements.'
       
@@ -158,6 +161,7 @@ export async function POST(request: Request) {
     }
 
     if (action === 'delete') {
+      if(order.status==='verified') return NextResponse.json({error:'Verified orders must be retained to preserve access and transaction history.'},{status:409})
       const { error: deleteErr } = await adminSupabase
         .from('orders')
         .delete()

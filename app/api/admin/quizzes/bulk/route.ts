@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       .insert({
         title: title.trim(),
         description: description.trim(),
-        category: category.trim()
+        category: category.trim(), is_paid:false, price:0
       })
       .select()
       .single()

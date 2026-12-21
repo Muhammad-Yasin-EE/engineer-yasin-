@@ -1,6 +1,6 @@
 # Engineer Yasin Digital Prep Portal — v2.0.0
 
-Base: GitHub `Muhammad-Yasin-EE/engineer-yasin-`, main archive from commit `970042ad2992da97efd714e642bfcda1d09f48e2`, retrieved 21 December 2026. Existing domain, framework, colors, public assets, pricing, routes and core portal were preserved. This is a **working-copy update**, not a deployed production release.
+Base: GitHub `Muhammad-Yasin-EE/engineer-yasin-`, main archive from commit `970042ad2992da97efd714e642bfcda1d09f48e2`, retrieved 21 December 2026. Existing domain, framework, colors, public assets, pricing, routes and core portal were preserved. The v2 branch has a successful Vercel preview. Production rollout is intentionally phased.
 
 ## Fixes
 
@@ -38,3 +38,15 @@ npm run start
 
 The focused checks exercise 180 generated exams (11,880 question entries) across three course IDs, including deterministic output, exam counts/time limits, correct-option bounds, scoring and exact structural duplicates within each sample. They do not prove all answers factually correct or that all visual questions are distinct in appearance. Production integrations cannot be verified without authorized GitHub write, Vercel and Supabase staging access.
 
+
+## Live-schema audit and additional hardening
+
+A read-only audit on 21 December confirmed 547 database quizzes were marked paid, authenticated users could insert their own purchases, the receipt bucket was public, and profile fields were publicly readable. The owner confirmed enforcing existing paid quiz prices, retaining free generated exams, and no paid infrastructure upgrade. No historical purchases were deleted: five existing purchases had no matching verified order and require the owner's independent review before any entitlement removal.
+
+The signed receipt route, paid quiz access RPC/RLS, verified-order-only quiz entitlement, server-side quiz and catalog checkout pricing, duplicate reference prevention, and per-user score history privacy were added. Administrators can configure a quiz's paid status and price; quizzes with no valid price cannot be added to checkout. Existing prices are unchanged.
+
+An isolated free Supabase project was provisioned with the audited relevant schema and synthetic data only. The full migrations and database assertions passed for paid/free quiz access, cross-user isolation, role privileges, direct profile self-escalation, duplicate transaction reference rejection, idempotent mixed quiz/book order verification, score percentage/history and receipt privacy. Synthetic test records were rolled back. This is a schema-matched minimal staging database, not a complete copy of production, and no real money was handled.
+
+### Production expand/contract rollout
+
+The three original migrations are for staging or a maintenance-window combined release. For a live rollout, use `migrations/rollout/01-expand.sql` and `02-contract.sql` **instead**, in order: phase 1 establishes new columns/RPCs without interrupting the old frontend; merge and verify the new Vercel production deployment; immediately run phase 2 to close legacy write paths, protect paid question reads, and privatize receipts. Preserve existing production deployment and create a restricted same-database snapshot of affected data and policies before phase 1. On the free plan this is not an independent disaster recovery backup. Do not execute the original three scripts in addition to the phased scripts.

@@ -30,6 +30,8 @@ end;
 $$;
 -- Server computes scores; clients cannot write arbitrary scores after deployment.
 revoke insert, update, delete on public.user_scores from anon, authenticated;
+-- Per-user score history stays private; the leaderboard RPC exposes limited fields.
+drop policy if exists "Anyone can view high scores" on public.user_scores;
 
 -- Public leaderboard exposes only non-identifying display information, not profile email/phone/birthday.
 create or replace function public.portal_leaderboard()

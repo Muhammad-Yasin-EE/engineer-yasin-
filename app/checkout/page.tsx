@@ -40,7 +40,7 @@ export default function CheckoutPage() {
     const checkSession = async () => {
       const { data: { session } } = await supabase.auth.getSession()
       if (!session?.user) {
-        router.push(`/login?redirectTo=/checkout`)
+        router.push(`/login?return_to=/checkout`)
       } else {
         setUser(session.user)
       }

@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { CartProvider } from "@/lib/context/CartContext";
 import { AppHeader, AppFooter } from "@/components/AppNavigation";
 import SiteCmsProvider from "@/components/cms/SiteCmsProvider";
-import { Analytics } from "@vercel/analytics/next";
+import PrivacyAnalytics from "@/components/PrivacyAnalytics";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -123,11 +123,11 @@ export default function RootLayout({
           <Suspense fallback={<div className="h-16 bg-white border-b border-slate-200" />}>
             <AppHeader />
           </Suspense>
-          <main className="flex-grow flex flex-col">
+          <main className="min-w-0 flex-grow flex flex-col">
             {children}
           </main>
           <AppFooter />
-          <Analytics />
+          <PrivacyAnalytics />
         </SiteCmsProvider>
         </CartProvider>
       </body>

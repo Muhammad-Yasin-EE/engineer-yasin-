@@ -1,17 +1,23 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CheckCircle, ArrowRight, RotateCcw } from 'lucide-react'
 import { studyQuestions, studySubjects, type StudySubject } from '@/lib/data/generalStudyPractice'
 
+import {useSiteCms} from './cms/SiteCmsProvider'
+
 export default function GeneralStudyPractice() {
+  const cms=useSiteCms()
+  const bank=cms?.questions??studyQuestions
   const [subject, setSubject] = useState<StudySubject>('English')
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<number[]>([])
-  const questions = studyQuestions[subject]
+  const questions = bank[subject]
   const complete = index >= questions.length
   const selected = answers[index]
   const score = answers.reduce((total, answer, i) => total + Number(answer === questions[i]?.answer), 0)
+
+  useEffect(()=>{setIndex(0);setAnswers([])},[bank])
 
   function reset(nextSubject = subject) {
     setSubject(nextSubject)
@@ -27,7 +33,7 @@ export default function GeneralStudyPractice() {
       <div aria-label="Choose a subject" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {studySubjects.map(name => (
           <button key={name} onClick={() => { if (name !== subject) reset(name) }} aria-pressed={subject === name} className={`min-w-0 rounded-xl border px-3 py-3 text-sm font-bold transition-colors ${subject === name ? 'border-[#0A192F] bg-[#0A192F] text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}`}>
-            {name}<span className="block text-xs font-medium opacity-75">{studyQuestions[name].length} questions</span>
+            {name}<span className="block text-xs font-medium opacity-75">{bank[name].length} questions</span>
           </button>
         ))}
       </div>

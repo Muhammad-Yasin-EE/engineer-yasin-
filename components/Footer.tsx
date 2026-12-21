@@ -5,8 +5,10 @@ import React, { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { GraduationCap, Mail, Phone, MessageCircle } from 'lucide-react'
 import NewsletterWidget from './NewsletterWidget'
+import {useSiteCms} from './cms/SiteCmsProvider'
 
 export default function Footer() {
+  const cms=useSiteCms()
   const supabase = createClient()
   const [customPages, setCustomPages] = useState<any[]>([])
 
@@ -32,14 +34,14 @@ export default function Footer() {
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2 group w-fit">
               <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center border border-gray-255 bg-white">
-                <img src="/logo.jpg" alt="Engineer Yasin Logo" className="w-full h-full object-cover" />
+                <img src={cms?.logo||"/logo.jpg"} alt={`${cms?.brandName||"Engineer Yasin"} logo`} className="w-full h-full object-cover" />
               </div>
               <span className="font-bold text-lg tracking-tight text-gray-800">
-                Engineer Yasin
+                {cms?.brandName||"Engineer Yasin"}
               </span>
             </Link>
             <p className="text-xs text-gray-400 leading-relaxed">
-              Your comprehensive digital portal for Pakistan Armed Forces (Army, Navy, PAF) initial tests, ISSB evaluations, and Cadet Colleges entrance exam preparation.
+              {cms?.footerText ?? "Explore independent academic resources, scholarships, and preparation information."}
             </p>
           </div>
 
@@ -116,8 +118,9 @@ export default function Footer() {
 
         {/* Dynamic bottom links */}
         <div className="border-t border-gray-200 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
-          <p>&copy; {new Date().getFullYear()} Engineer Yasin. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} {cms?.brandName||"Engineer Yasin"}. All rights reserved.</p>
           <div className="flex flex-wrap gap-4 justify-center">
+            {cms && cms.pages.length>0 && <Link href="/learn" className="font-bold hover:underline">{cms.learnLabel}</Link>}
             {customPages.map(page => (
               <Link 
                 key={page.slug} 

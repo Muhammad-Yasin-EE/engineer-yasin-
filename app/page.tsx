@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import HomeEducation from '@/components/cms/HomeEducation'
 import Image from 'next/image'
 import { createPublicClient } from '@/lib/supabase/public'
 import AuthGateButton from '@/components/AuthGateButton'
@@ -117,6 +118,7 @@ export default async function Home() {
   return (
     <div className="space-y-12 sm:space-y-16 pb-16 bg-slate-50 text-gray-800 font-sans selection:bg-[#B8212E] selection:text-white">
       
+      <HomeEducation />
       {/* ── HERO SECTION ────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-white pt-3 pb-12 sm:pt-5 sm:pb-16 text-[#0A192F] border-b border-gray-200 shadow-sm">
         <div className="absolute top-0 -left-40 w-96 h-96 bg-rose-50 rounded-full blur-3xl pointer-events-none animate-pulse" />

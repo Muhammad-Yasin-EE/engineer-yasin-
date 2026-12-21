@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
-import { Plus, Trash2, Upload, ExternalLink, ShieldAlert, Sparkles, GraduationCap, Briefcase, Check, RefreshCw } from 'lucide-react'
+import { Plus, Edit, Trash2, Upload, ExternalLink, ShieldAlert, Sparkles, GraduationCap, Briefcase, Check, RefreshCw } from 'lucide-react'
 
 interface PortalItem {
   id: string
@@ -25,6 +25,7 @@ interface PortalContentManagerProps {
 }
 
 export default function PortalContentManager({ defaultType }: PortalContentManagerProps) {
+  const [editId,setEditId] = useState<string|null>(null)
   const [items, setItems] = useState<PortalItem[]>([])
   const [deletedIds, setDeletedIds] = useState<string[]>([])
   const [loading, setLoading] = useState(false)
@@ -136,8 +137,8 @@ export default function PortalContentManager({ defaultType }: PortalContentManag
         title: title.trim(),
         organization: organization.trim() || (type === 'job' ? category.toUpperCase() : 'HEC / Verified Sponsor'),
         badgeOrFunding: badgeOrFunding.trim(),
-        description: description.trim() || 'Complete official authentic details, eligibility instructions and verification requirements.',
-        openingDate: openingDate.trim() || 'Active Open Window',
+        description: description.trim() || 'Check the official provider for requirements.',
+        openingDate: openingDate.trim() || 'Check official announcement',
         closingDate: closingDate.trim() || 'Check Official Portal',
         eligibility: eligibility.trim() || 'Pakistani citizens and verified candidates fulfilling advertised educational merit.',
         applyUrl: applyUrl.trim(),
@@ -147,13 +148,14 @@ export default function PortalContentManager({ defaultType }: PortalContentManag
       const res = await fetch('/api/admin/portal-manager', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({...payload,...(editId?{editId}:{})})
       })
 
       const data = await res.json()
       if (data.error) throw new Error(data.error)
 
-      setSuccessMsg('🎉 Published new card to portal.')
+      setSuccessMsg(editId?'Updated existing card.':'Published new card to portal.')
+      setEditId(null)
       setTitle('')
       setOrganization('')
       setBadgeOrFunding('')
@@ -173,6 +175,12 @@ export default function PortalContentManager({ defaultType }: PortalContentManag
     }
   }
 
+  const startEdit = (item:PortalItem) => {
+    setEditId(item.id);setType(item.type);setCategory(item.category);setTitle(item.title);setOrganization(item.organization||'')
+    setBadgeOrFunding(item.badgeOrFunding);setDescription(item.description||'');setOpeningDate(item.openingDate||'');setClosingDate(item.closingDate||'')
+    setEligibility(item.eligibility||'');setApplyUrl(item.applyUrl);setImageUrl(item.imageUrl);setError(null)
+    document.getElementById('portal-card-editor')?.scrollIntoView({behavior:'smooth',block:'start'})
+  }
   const handleDelete = async (id: string, title: string) => {
     if (!confirm(`Permanently remove "${title}" from the live website?`)) return
     try {
@@ -200,7 +208,7 @@ export default function PortalContentManager({ defaultType }: PortalContentManag
             {defaultType === 'scholarship' ? 'Scholarship Cards & Picture Manager' : 'Public Service Commission Jobs Manager'}
           </h2>
           <p className="text-xs sm:text-sm text-gray-300 max-w-3xl leading-relaxed">
-            Publish and remove cards and upload images. Review the accuracy of each listing before publishing.
+            Publish, edit and remove custom cards and upload images. Review the accuracy of each listing before publishing.
           </p>
         </div>
         <button
@@ -229,7 +237,8 @@ export default function PortalContentManager({ defaultType }: PortalContentManag
           <Plus className="w-5 h-5 text-amber-500" /> ADD NEW {defaultType === 'scholarship' ? 'SCHOLARSHIP' : 'PUBLIC SERVICE JOB'} CARD TO WEBSITE
         </h3>
 
-        <form onSubmit={handleCreateItem} className="space-y-6">
+        <form id="portal-card-editor" onSubmit={handleCreateItem} className="space-y-6">
+          {editId && <div className="flex flex-wrap gap-2 items-center rounded-xl bg-blue-50 p-3 text-sm font-bold text-blue-900">Editing existing card: {title} <button type="button" onClick={()=>{setEditId(null);setTitle('');setOrganization('');setBadgeOrFunding('');setDescription('');setOpeningDate('');setClosingDate('');setEligibility('');setApplyUrl('');setSelectedFile(null);setImageUrl('/images/card-fpsc.jpg')}} className="underline">Cancel edit</button></div>}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             
             {/* Category Selector */}
@@ -369,7 +378,7 @@ export default function PortalContentManager({ defaultType }: PortalContentManag
               disabled={submitting || uploading}
               className="px-8 py-4 bg-[#0A192F] hover:bg-slate-800 text-amber-400 font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-xl transition-all hover:scale-105 inline-flex items-center gap-2"
             >
-              <Plus className="w-5 h-5" /> {submitting ? 'PUBLISHING...' : `PUBLISH NEW ${defaultType.toUpperCase()} CARD LIVE NOW`}
+              <Plus className="w-5 h-5" /> {submitting ? 'PUBLISHING...' : editId ? 'UPDATE CARD LIVE' : `PUBLISH NEW ${defaultType.toUpperCase()} CARD LIVE NOW`}
             </button>
           </div>
         </form>
@@ -423,6 +432,7 @@ export default function PortalContentManager({ defaultType }: PortalContentManag
                   >
                     Test Apply Link <ExternalLink className="w-3.5 h-3.5" />
                   </a>
+                  <button type="button" onClick={()=>startEdit(item)} className="inline-flex items-center gap-1 rounded-lg border px-2 py-2 text-xs font-bold"><Edit className="h-3.5 w-3.5"/> Edit</button>
                   <button
                     onClick={() => handleDelete(item.id, item.title)}
                     className="p-2 bg-rose-600 hover:bg-rose-500 text-white font-black rounded-lg transition-transform hover:scale-110 flex items-center gap-1 text-[10px] uppercase shadow"

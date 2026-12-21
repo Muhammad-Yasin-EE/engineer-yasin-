@@ -3,6 +3,7 @@ import "./globals.css";
 import { Suspense } from "react";
 import { CartProvider } from "@/lib/context/CartContext";
 import { AppHeader, AppFooter } from "@/components/AppNavigation";
+import SiteCmsProvider from "@/components/cms/SiteCmsProvider";
 import { Analytics } from "@vercel/analytics/next";
 
 export const viewport: Viewport = {
@@ -118,6 +119,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 selection:bg-[#B8212E] selection:text-white antialiased">
         <CartProvider>
+          <SiteCmsProvider>
           <Suspense fallback={<div className="h-16 bg-white border-b border-slate-200" />}>
             <AppHeader />
           </Suspense>
@@ -126,6 +128,7 @@ export default function RootLayout({
           </main>
           <AppFooter />
           <Analytics />
+        </SiteCmsProvider>
         </CartProvider>
       </body>
     </html>

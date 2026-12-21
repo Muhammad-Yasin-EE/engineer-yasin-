@@ -4,12 +4,14 @@ import React, { useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import {useSiteCms} from './cms/SiteCmsProvider'
 import { 
   Search, Menu, X, ChevronDown, User, LogOut, Shield, Award, 
   BookOpen, Sparkles, LogIn, Briefcase, GraduationCap, FileText, Lock
 } from 'lucide-react'
 
 export default function Navbar() {
+  const cms=useSiteCms()
   const router = useRouter()
   const searchParams = useSearchParams()
   const [supabase] = useState(() => createClient())
@@ -119,14 +121,14 @@ export default function Navbar() {
           {/* Brand Logo */}
           <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5 group">
             <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden flex items-center justify-center border border-slate-200 shadow-sm group-hover:border-[#B8212E] transition-all bg-white">
-              <img src="/logo.jpg" alt="Engineer Yasin Logo" className="w-full h-full object-cover" />
+              <img src={cms?.logo||"/logo.jpg"} alt={`${cms?.brandName||"Engineer Yasin"} logo`} className="w-full h-full object-cover" />
             </div>
             <div className="flex min-w-0 flex-col">
-              <span className="font-black text-sm sm:text-lg whitespace-nowrap tracking-tight text-slate-900 leading-none">
-                Engineer <span className="text-[#B8212E]">Yasin</span>
+              <span className="font-black text-sm sm:text-lg truncate tracking-tight text-slate-900 leading-none">
+                {cms ? <span style={{color:cms.accent}}>{cms.brandName}</span> : <>Engineer <span className="text-[#B8212E]">Yasin</span></>}
               </span>
-              <span className="text-[8px] sm:text-[9px] uppercase tracking-wider sm:tracking-widest text-slate-400 font-extrabold mt-0.5">
-                Independent Prep
+              <span className="truncate text-[8px] sm:text-[9px] uppercase tracking-wider sm:tracking-widest text-slate-400 font-extrabold mt-0.5">
+                {cms?.tagline ?? "Independent Prep"}
               </span>
             </div>
           </Link>
@@ -240,18 +242,19 @@ export default function Navbar() {
             </div>
 
             <Link href="/scholarships" className="px-3 py-2 rounded-lg hover:text-[#B8212E] hover:bg-slate-100/60 transition-colors">
-              Scholarships
+              {cms?.scholarshipLabel||"Scholarships"}
             </Link>
 
-            <Link href="/study-practice" className="px-3 py-2 rounded-lg hover:text-[#B8212E] hover:bg-slate-100/60 transition-colors">Practice</Link>
+            <Link href="/study-practice" className="px-3 py-2 rounded-lg hover:text-[#B8212E] hover:bg-slate-100/60 transition-colors">{cms?.practiceLabel||"Practice"}</Link>
             <Link href="/ebooks" className="px-3 py-2 rounded-lg hover:text-[#B8212E] hover:bg-slate-100/60 transition-colors">
-              E-Books
+              {cms?.libraryLabel||"E-Books"}
             </Link>
 
             <Link href="/jobs" className="px-3 py-2 rounded-lg hover:text-[#B8212E] hover:bg-slate-100/60 transition-colors">
               Jobs & Updates
             </Link>
 
+            {cms && cms.pages.length>0 && <Link href="/learn" className="px-3 py-2 rounded-lg hover:bg-slate-100">{cms.learnLabel}</Link>}
             {isAdmin && (
               <Link href="/admin" className="px-3 py-2 rounded-lg text-amber-600 font-extrabold hover:bg-amber-50 transition-colors">
                 Admin
@@ -340,11 +343,12 @@ export default function Navbar() {
               ISSB Preparation Suite
             </Link>
             <Link href="/scholarships" onClick={() => setMobileMenuOpen(false)} className="py-2.5 hover:text-[#B8212E]">
-              Scholarships & Cadet Colleges
+              {cms?.scholarshipLabel||"Scholarships & Cadet Colleges"}
             </Link>
-            <Link href="/study-practice" onClick={() => setMobileMenuOpen(false)} className="py-2.5 hover:text-[#B8212E]">Study Practice</Link>
+            {cms && cms.pages.length>0 && <Link href="/learn" onClick={() => setMobileMenuOpen(false)} className="py-2.5">{cms.learnLabel}</Link>}
+            <Link href="/study-practice" onClick={() => setMobileMenuOpen(false)} className="py-2.5 hover:text-[#B8212E]">{cms?.practiceLabel||"Study Practice"}</Link>
             <Link href="/ebooks" onClick={() => setMobileMenuOpen(false)} className="py-2.5 hover:text-[#B8212E]">
-              E-Books & Solved Notes
+              {cms?.libraryLabel||"E-Books & Solved Notes"}
             </Link>
             <Link href="/jobs" onClick={() => setMobileMenuOpen(false)} className="py-2.5 hover:text-[#B8212E]">
               Public Service Jobs (BPSC, FPSC)

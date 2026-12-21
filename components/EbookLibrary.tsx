@@ -2,12 +2,16 @@
 
 import { useState } from 'react'
 import { BookOpen, ExternalLink, Search } from 'lucide-react'
-import { ebookSubjects, filterEbookResources, type EbookSubject } from '@/lib/data/ebookResources'
+import { ebookSubjects, ebookResources, type EbookSubject } from '@/lib/data/ebookResources'
+
+import {useSiteCms} from './cms/SiteCmsProvider'
 
 export default function EbookLibrary() {
+  const cms=useSiteCms()
   const [query, setQuery] = useState('')
   const [subject, setSubject] = useState<EbookSubject | 'All'>('All')
-  const resources = filterEbookResources(query, subject)
+  const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const resources=(cms?.ebooks ?? ebookResources).filter(r=>(subject==='All'||r.subject===subject)&&terms.every(t=>[r.title,r.subject,r.publisher,r.level,r.description].join(' ').toLowerCase().includes(t)))
   const clear = () => { setQuery(''); setSubject('All') }
 
   return (

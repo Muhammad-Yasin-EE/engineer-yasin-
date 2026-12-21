@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft, BookOpen } from 'lucide-react'
 import EbookLibrary from '@/components/EbookLibrary'
+import {EbookHeading} from '@/components/cms/AcademicHeadings'
 
 export const dynamic = 'force-static'
 
@@ -26,11 +27,7 @@ export default function EbooksPage() {
         <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-amber-300">
           <BookOpen className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h1 className="text-3xl font-black tracking-tight sm:text-5xl">Free E-Books &amp; Study Resources</h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
-          Find open textbooks, lecture notes and programming guides for school, college and university study.
-          Every resource links to its original publisher, so you can read online or download where available.
-        </p>
+        <EbookHeading />
       </header>
       <EbookLibrary />
       <aside className="rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-relaxed text-slate-600">

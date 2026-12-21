@@ -70,18 +70,27 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Check title, category, funding and URL fields.' }, { status: 400 })
     }
     const optional = (key: string, max = 2000) => typeof input[key] === 'string' ? input[key].trim().slice(0, max) : undefined
+    const editId = input.editId
+    if (editId !== undefined && (typeof editId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(editId))) {
+      return NextResponse.json({ error: 'Invalid existing card ID.' }, {status: 400})
+    }
+    const db = createAdminClient()
     const newItem: PortalItem = {
-      id: crypto.randomUUID(), type, category: input.category,
+      id: editId || crypto.randomUUID(), type, category: input.category,
       title: input.title.trim(), badgeOrFunding: input.badgeOrFunding.trim().slice(0, 200),
       applyUrl: input.applyUrl, imageUrl: input.imageUrl,
       organization: optional('organization', 200), description: optional('description'),
       openingDate: optional('openingDate', 100), closingDate: optional('closingDate', 100),
       eligibility: optional('eligibility'), createdAt: new Date().toISOString(),
     }
-    const { error } = await createAdminClient().from('portal_content_items').insert({
-      id: newItem.id, item: newItem, deleted: false,
-    })
-    if (error) throw error
+    if (editId) {
+      const {data,error} = await db.from('portal_content_items').update({item:newItem}).eq('id',editId).eq('deleted',false).eq('item->>type',type).select('id').maybeSingle()
+      if (error) throw error
+      if (!data) return NextResponse.json({error:'Card not found or already removed.'},{status:404})
+    } else {
+      const { error } = await db.from('portal_content_items').insert({id: newItem.id, item: newItem, deleted: false})
+      if (error) throw error
+    }
     return NextResponse.json({ success: true, item: newItem })
   } catch (error) {
     console.error('Portal creation failed', error)

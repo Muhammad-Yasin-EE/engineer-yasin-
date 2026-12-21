@@ -53,7 +53,7 @@ export default function DynamicPublicServiceJobs({ commissionSlug }: DynamicPubl
             className="bg-white text-gray-800 rounded-2xl shadow-xl border-2 border-gray-200 hover:border-[#B8212E] flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1 group"
           >
             <div className="relative h-44 w-full bg-slate-100 overflow-hidden border-b border-gray-200">
-              <Image src={item.imageUrl || `/images/card-${commissionSlug}.jpg`} alt={item.title} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+              <Image unoptimized src={item.imageUrl || `/images/card-${commissionSlug}.jpg`} alt={item.title} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
               <div className="absolute top-2 left-2 z-10">
                 <span className="text-[10px] font-black uppercase tracking-widest text-white bg-[#0A192F]/90 px-3 py-1 rounded-full shadow border border-white/20">
                   {item.category.toUpperCase()} OFFICIAL POST

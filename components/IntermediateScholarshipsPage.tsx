@@ -102,7 +102,7 @@ export default function IntermediateScholarshipsPage() {
               className="bg-white text-gray-800 rounded-3xl shadow-xl border-2 border-gray-200 hover:border-[#B8212E] flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 group"
             >
               <div className="relative h-48 w-full bg-slate-100 overflow-hidden border-b border-gray-200">
-                <Image src={item.image || '/images/card-scholarship-prep.jpg'} alt={item.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                <Image unoptimized src={item.image || '/images/card-scholarship-prep.jpg'} alt={item.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
                 <div className="absolute top-3 left-3 z-10">
                   <span className="text-xs font-black uppercase tracking-widest text-white bg-emerald-600 px-3 py-1 rounded-full shadow">
                     Pre-University Grant

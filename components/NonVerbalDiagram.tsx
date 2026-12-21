@@ -530,7 +530,7 @@ export default function NonVerbalDiagram({
         <div className="flex justify-center mb-6">
           <div className="w-full max-w-md aspect-[2/1] bg-white rounded-xl border border-slate-300 shadow-md p-2">
             <svg viewBox="0 0 100 50" className="w-full h-full">
-              {config.problemFigures && config.problemFigures[0].shapes.map((s, idx) => (
+              {config.problemFigures?.[0]?.shapes.map((s, idx) => (
                 <RenderShape key={idx} shape={s} />
               ))}
             </svg>
@@ -612,8 +612,8 @@ export default function NonVerbalDiagram({
       )}
 
       {/* 3. Standard Layout: Linear Problem Figures (Series, Analogy, Reflection) */}
-      {config.type !== 'matrix' && config.type !== 'pattern_completion' && config.problemFigures && config.problemFigures.length > 0 && (
-        <div className="flex items-center justify-center gap-2 sm:gap-4 overflow-x-auto py-4 bg-slate-800/90 rounded-2xl border border-slate-700/60 px-2 sm:px-4">
+      {config.type !== 'matrix' && config.problemFigures && config.problemFigures.length > 0 && (
+        <div className="flex items-center justify-start sm:justify-center gap-2 sm:gap-4 overflow-x-auto py-4 bg-slate-800/90 rounded-2xl border border-slate-700/60 px-2 sm:px-4">
           {config.problemFigures.map((fig, idx) => (
             <React.Fragment key={idx}>
               <SingleFigureBox shapes={fig.shapes} label={fig.label || `(${idx + 1})`} />
@@ -645,7 +645,7 @@ export default function NonVerbalDiagram({
       )}
 
       {/* 4. Multiple Choice Options Grid (A, B, C, D, E) */}
-      {config.type !== 'pattern_completion' && (
+      {(
         <div className="space-y-2 pt-2 border-t border-slate-800">
           <div className="flex items-center justify-between">
             <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">

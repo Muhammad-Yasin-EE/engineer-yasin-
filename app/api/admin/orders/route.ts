@@ -45,16 +45,13 @@ export async function POST(request: Request) {
 
     const buyerEmail = order.profiles?.email
     const buyerName = order.profiles?.name || 'Customer'
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.engineeryasin.xyz'
 
     if (action === 'verify') {
-      // 4. Update order status to verified
-      const { error: updateErr } = await adminSupabase
-        .from('orders')
-        .update({ status: 'verified', updated_at: new Date().toISOString() })
-        .eq('id', orderId)
-
-      if (updateErr) throw updateErr
+      // A database transaction updates purchases and order together.
+      const { data: verified, error: verifyError } = await adminSupabase.rpc('verify_portal_order', {target_order: orderId})
+      if (verifyError) throw verifyError
+      if (!verified) return NextResponse.json({success:true, message:'Order already verified'})
 
       // 5. Fetch order items (items purchased)
       const { data: rawItems, error: itemsErr } = await adminSupabase
@@ -74,27 +71,6 @@ export async function POST(request: Request) {
       }
       
       const items = rawItems.map(i => ({ ...i, items: { title: titleMap[i.item_id] || 'Premium Resource' } }))
-
-      // 6. Insert purchases linking user and items
-      const purchasesToInsert = items.map((item) => ({
-        user_id: order.user_id,
-        item_id: item.item_id,
-        order_id: orderId,
-      }))
-
-      const { error: purchaseErr } = await adminSupabase
-        .from('purchases')
-        .insert(purchasesToInsert)
-        .select()
-
-      if (purchaseErr) {
-        // Handle unique constraint conflict (user already owns the item)
-        // Also ignore foreign key constraint since quizzes won't be in the items table
-        if (!purchaseErr.message.includes('unique constraint') && !purchaseErr.message.includes('foreign key constraint')) {
-          console.error("Purchase Insert Error:", purchaseErr);
-          // Don't throw, just proceed. The order is already verified, which serves as proof of purchase.
-        }
-      }
 
       // 7. Generate email content and trigger Resend
       if (resend && buyerEmail) {

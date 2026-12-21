@@ -157,7 +157,7 @@ export default function NationalScholarshipsPage() {
                 className="bg-white text-gray-800 rounded-3xl shadow-xl border-2 border-gray-200 hover:border-[#B8212E] flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 group"
               >
                 <div className="relative h-48 w-full bg-slate-100 overflow-hidden border-b border-gray-200">
-                  <Image src={u.image || '/images/card-nust.jpg'} alt={u.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                  <Image unoptimized src={u.image || '/images/card-nust.jpg'} alt={u.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
                   <div className="absolute top-3 left-3 z-10">
                     <span className="text-xs font-black uppercase text-[#0A192F] bg-amber-400 px-3 py-1 rounded-full shadow">
                       {u.city}
@@ -238,7 +238,7 @@ export default function NationalScholarshipsPage() {
             {pakistaniMinorityScholarships.map((m, idx) => (
               <div key={idx} className="bg-white text-gray-800 rounded-3xl border-2 border-gray-200 hover:border-cyan-600 shadow-xl flex flex-col justify-between overflow-hidden group">
                 <div className="relative h-48 w-full bg-slate-100 overflow-hidden border-b border-gray-200">
-                  <Image src={m.image || '/images/card-ppsc.jpg'} alt={m.title} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                  <Image unoptimized src={m.image || '/images/card-ppsc.jpg'} alt={m.title} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
                   <div className="absolute top-3 left-3 z-10">
                     <span className="text-xs font-black uppercase text-white bg-cyan-700 px-3 py-1 rounded-full shadow">
                       Minority Scheme &bull; {m.level}

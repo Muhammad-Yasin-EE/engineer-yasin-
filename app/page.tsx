@@ -87,21 +87,21 @@ export default async function Home() {
     {
       title: 'Army Selection Centers',
       desc: 'AS&RC Regional Addresses',
-      href: '#centers-directory',
+      href: '/centers/army',
       img: '/images/army-circle-logo.jpg',
       ring: 'border-emerald-600/60'
     },
     {
       title: 'Navy Selection Centers',
       desc: 'PNSC Recruitment Hubs',
-      href: '#centers-directory',
+      href: '/centers/navy',
       img: '/images/navy-logo.jpg',
       ring: 'border-indigo-600/60'
     },
     {
       title: 'PAF Selection Centers',
       desc: 'PAF Information Centers',
-      href: '#centers-directory',
+      href: '/centers/paf',
       img: '/images/paf-logo.jpg',
       ring: 'border-sky-500/60'
     },
@@ -115,7 +115,7 @@ export default async function Home() {
   ]
 
   return (
-    <div className="space-y-16 pb-24 bg-slate-50 text-gray-800 font-sans selection:bg-[#B8212E] selection:text-white">
+    <div className="space-y-12 sm:space-y-16 pb-16 bg-slate-50 text-gray-800 font-sans selection:bg-[#B8212E] selection:text-white">
       
       {/* ── HERO SECTION ────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-white pt-3 pb-12 sm:pt-5 sm:pb-16 text-[#0A192F] border-b border-gray-200 shadow-sm">
@@ -123,21 +123,21 @@ export default async function Home() {
         <div className="absolute bottom-0 right-0 w-[32rem] h-[32rem] bg-amber-50 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-14">
+          <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
             
             {/* Left Content */}
             <div className="flex-1 text-center lg:text-left space-y-7">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-[#0A192F] text-[11px] uppercase tracking-widest font-extrabold shadow-xs">
                 <Sparkles className="w-4 h-4 text-[#B8212E]" />
-                Pakistan&apos;s Premier Armed Forces &amp; Cadet Portal
+                Independent Armed Forces &amp; Cadet Prep
               </div>
           
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#0A192F] max-w-2xl mx-auto lg:mx-0 leading-[1.15] uppercase">
-                Free Online Preparation for <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#B8212E] via-[#0A192F] to-[#B8212E]">Pak Army, Navy</span> &amp; PAF Tests 2026
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#0A192F] max-w-2xl mx-auto lg:mx-0 leading-[1.08]">
+                Prepare for <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#B8212E] via-[#0A192F] to-[#B8212E]">Pak Army, Navy</span> &amp; PAF Tests
               </h1>
               
               <p className="text-sm sm:text-base lg:text-lg text-gray-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
-                Whether you aim to serve in the Pakistani Armed Forces, Civil Services, Cadet Colleges or pursue a career in engineering &amp; leadership, <span className="text-[#0A192F] font-extrabold">Engineer Yasin Digital Prep Portal</span> is the definitive first step towards achieving your goals.
+                Practice timed mock tests, strengthen your ISSB preparation, and find study resources, scholarships and career updates in one place.
               </p>
 
               {/* Primary Call to Action Buttons */}
@@ -249,7 +249,7 @@ export default async function Home() {
           {/* Center Content: Premium AI Features Grid */}
           <div className="p-6 sm:p-10 space-y-6 text-center bg-gradient-to-b from-white to-slate-50">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-black uppercase tracking-widest mb-2 border border-amber-200 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" /> Killer Features
+              <Sparkles className="w-3.5 h-3.5 text-amber-600" /> AI-assisted practice
             </div>
             <div>
               <h2 className="text-lg sm:text-2xl font-black text-[#0A192F] uppercase tracking-tight inline-block pb-1 border-b-4 border-[#B8212E]/80">
@@ -265,8 +265,8 @@ export default async function Home() {
                 { title: "Psychologist", icon: "🧠", href: "/issb/ai-interview", bg: "hover:bg-emerald-50 hover:border-emerald-500 text-emerald-900" },
                 { title: "TAT Evaluator", icon: "🖼️", href: "/issb/tat", bg: "hover:bg-blue-50 hover:border-blue-500 text-blue-900" },
                 { title: "Study Planner", icon: "📅", href: "/study-planner", bg: "hover:bg-amber-50 hover:border-amber-500 text-amber-900" },
-                { title: "Tinder Flashcards", icon: "🃏", href: "/flashcards", bg: "hover:bg-rose-50 hover:border-rose-500 text-rose-900" },
-                { title: "GTO Evaluator", icon: "🎯", href: "/gto-tasks", bg: "hover:bg-indigo-50 hover:border-indigo-500 text-indigo-900" }
+                { title: "Flashcards", icon: "🃏", href: "/flashcards", bg: "hover:bg-rose-50 hover:border-rose-500 text-rose-900" },
+                { title: "GTO Evaluator", icon: "🎯", href: "/issb/gto-evaluator", bg: "hover:bg-indigo-50 hover:border-indigo-500 text-indigo-900" }
               ].map((subj) => (
                 <AuthGateButton
                   key={subj.title}
@@ -306,7 +306,7 @@ export default async function Home() {
             🛡️ Choose Your Service Branch
           </span>
           <h2 className="text-2xl sm:text-4xl font-black text-[#0A192F] tracking-tight uppercase">
-            Official Career Portals
+            Explore by Service Branch
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 font-medium">
             Select your target institution below to access dedicated initial testing banks and syllabus guides.

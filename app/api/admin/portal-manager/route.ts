@@ -1,14 +1,13 @@
 import { NextResponse } from 'next/server'
-import path from 'path'
-import { promises as fs } from 'fs'
+import { createAdminClient } from '@/lib/supabase/admin'
+import { requireAdmin } from '@/lib/supabase/require-admin'
 
-const DATA_DIR = path.join(process.cwd(), 'data')
-const FILE_PATH = path.join(DATA_DIR, 'portal-content.json')
+export const dynamic = 'force-dynamic'
 
 export interface PortalItem {
   id: string
   type: 'scholarship' | 'job'
-  category: string // e.g., 'international' | 'national' | 'intermediate' | 'hec' | 'women' | 'germany' | 'fpsc' | 'ppsc' | 'bpsc' | 'spsc' | 'kppsc' | 'ajkpsc' | 'gbpsc'
+  category: string
   title: string
   organization?: string
   badgeOrFunding: string
@@ -21,90 +20,87 @@ export interface PortalItem {
   createdAt?: string
 }
 
-export interface PortalContentStore {
-  customItems: PortalItem[]
-  deletedIds: string[]
-}
-
-const defaultStore: PortalContentStore = {
-  customItems: [],
-  deletedIds: []
-}
-
-async function getStore(): Promise<PortalContentStore> {
-  try {
-    await fs.mkdir(DATA_DIR, { recursive: true })
-    const data = await fs.readFile(FILE_PATH, 'utf8')
-    return JSON.parse(data)
-  } catch (err) {
-    // If file doesn't exist, initialize default store
-    await fs.writeFile(FILE_PATH, JSON.stringify(defaultStore, null, 2), 'utf8')
-    return defaultStore
+async function getStore() {
+  const { data, error } = await createAdminClient()
+    .from('portal_content_items').select('id,item,deleted').order('created_at', { ascending: false })
+  if (error) throw error
+  return {
+    customItems: (data || []).filter(row => !row.deleted && row.item).map(row => row.item as PortalItem),
+    deletedIds: (data || []).filter(row => row.deleted).map(row => row.id as string),
   }
 }
 
-async function saveStore(store: PortalContentStore): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true })
-  await fs.writeFile(FILE_PATH, JSON.stringify(store, null, 2), 'utf8')
+function safeWebUrl(value: unknown, allowLocal = false): value is string {
+  if (typeof value !== 'string' || value.length > 2000) return false
+  if (allowLocal && /^\/images\/[a-zA-Z0-9_./-]+$/.test(value)) return true
+  try {
+    const url = new URL(value)
+    return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password
+  } catch { return false }
 }
 
+const categories = {
+  scholarship: ['international', 'national', 'intermediate', 'hec', 'women', 'germany'],
+  job: ['bpsc', 'fpsc', 'ppsc', 'spsc', 'kppsc', 'ajkpsc', 'gbpsc'],
+}
+
+// Read access is intentionally public: the scholarship and jobs pages render these cards.
 export async function GET() {
   try {
-    const store = await getStore()
-    return NextResponse.json(store)
-  } catch (error: any) {
-    console.error('Portal Get Error:', error)
-    return NextResponse.json({ error: error.message || 'Failed to fetch portal data' }, { status: 500 })
+    return NextResponse.json(await getStore(), { headers: { 'Cache-Control': 'no-store' } })
+  } catch (error) {
+    console.error('Portal read failed', error)
+    return NextResponse.json({ error: 'Portal content is temporarily unavailable.' }, { status: 503 })
   }
 }
 
 export async function POST(request: Request) {
   try {
-    const item: PortalItem = await request.json()
-    if (!item.title || !item.type || !item.category) {
-      return NextResponse.json({ error: 'Missing required fields: title, type, category' }, { status: 400 })
+    const denied = await requireAdmin()
+    if (denied) return denied
+    const input = await request.json()
+    if (!input || (input.type !== 'scholarship' && input.type !== 'job')) {
+      return NextResponse.json({ error: 'Invalid content type.' }, { status: 400 })
     }
-
-    const store = await getStore()
+    const type = input.type as PortalItem['type']
+    if (!categories[type].includes(input.category) ||
+        typeof input.title !== 'string' || !input.title.trim() || input.title.length > 200 ||
+        typeof input.badgeOrFunding !== 'string' || !input.badgeOrFunding.trim() ||
+        !safeWebUrl(input.applyUrl) || !safeWebUrl(input.imageUrl, true)) {
+      return NextResponse.json({ error: 'Check title, category, funding and URL fields.' }, { status: 400 })
+    }
+    const optional = (key: string, max = 2000) => typeof input[key] === 'string' ? input[key].trim().slice(0, max) : undefined
     const newItem: PortalItem = {
-      ...item,
-      id: item.id || `portal-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
-      createdAt: new Date().toISOString()
+      id: crypto.randomUUID(), type, category: input.category,
+      title: input.title.trim(), badgeOrFunding: input.badgeOrFunding.trim().slice(0, 200),
+      applyUrl: input.applyUrl, imageUrl: input.imageUrl,
+      organization: optional('organization', 200), description: optional('description'),
+      openingDate: optional('openingDate', 100), closingDate: optional('closingDate', 100),
+      eligibility: optional('eligibility'), createdAt: new Date().toISOString(),
     }
-
-    store.customItems.unshift(newItem)
-    await saveStore(store)
-
-    return NextResponse.json({ success: true, item: newItem, store })
-  } catch (error: any) {
-    console.error('Portal Post Error:', error)
-    return NextResponse.json({ error: error.message || 'Failed to create item' }, { status: 500 })
+    const { error } = await createAdminClient().from('portal_content_items').insert({
+      id: newItem.id, item: newItem, deleted: false,
+    })
+    if (error) throw error
+    return NextResponse.json({ success: true, item: newItem })
+  } catch (error) {
+    console.error('Portal creation failed', error)
+    return NextResponse.json({ error: 'Could not create item. Check the database migration.' }, { status: 500 })
   }
 }
 
 export async function DELETE(request: Request) {
   try {
-    const { searchParams } = new URL(request.url)
-    const id = searchParams.get('id')
-
-    if (!id) {
-      return NextResponse.json({ error: 'Item ID is required' }, { status: 400 })
-    }
-
-    const store = await getStore()
-
-    // Remove from customItems if it exists there
-    store.customItems = store.customItems.filter(i => i.id !== id)
-
-    // Add to deletedIds so default static items also disappear if deleted
-    if (!store.deletedIds.includes(id)) {
-      store.deletedIds.push(id)
-    }
-
-    await saveStore(store)
-    return NextResponse.json({ success: true, deletedId: id, store })
-  } catch (error: any) {
-    console.error('Portal Delete Error:', error)
-    return NextResponse.json({ error: error.message || 'Failed to delete item' }, { status: 500 })
+    const denied = await requireAdmin()
+    if (denied) return denied
+    const id = new URL(request.url).searchParams.get('id')
+    if (!id || id.length > 200) return NextResponse.json({ error: 'A valid item ID is required.' }, { status: 400 })
+    // Tombstones also hide predefined cards without changing their source files.
+    const { error } = await createAdminClient().from('portal_content_items').upsert({ id, item: null, deleted: true })
+    if (error) throw error
+    return NextResponse.json({ success: true, deletedId: id })
+  } catch (error) {
+    console.error('Portal deletion failed', error)
+    return NextResponse.json({ error: 'Could not remove item.' }, { status: 500 })
   }
 }

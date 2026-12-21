@@ -13,19 +13,11 @@ import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
 import confetti from 'canvas-confetti'
 import NonVerbalDiagram from '@/components/NonVerbalDiagram'
-import { 
-  getUniqueVerbalQuestions, 
-  getUniqueNonVerbalQuestions, 
-  getUniqueAcademicQuestions 
-} from '@/lib/data/uniqueQuestionEngine'
+import { loadPracticeQuiz, savePracticeScore } from '@/app/actions/practice-quiz'
+import { scoreAnswers } from '@/lib/data/practiceQuiz'
 
-// ── Official Pakistan Armed Forces Selection Standards ───────────────────────
-const OFFICIAL_VERBAL_TIME_MINUTES = 30     // 30 Minutes for Verbal Intelligence
-const OFFICIAL_VERBAL_MAX_QUESTIONS = 84    // 84 MCQs for Verbal Intelligence
-const OFFICIAL_NON_VERBAL_TIME_MINUTES = 30 // 30 Minutes for Non-Verbal Intelligence
-const OFFICIAL_NON_VERBAL_MAX_QUESTIONS = 64 // 64 MCQs for Non-Verbal Intelligence
-const OFFICIAL_ACADEMIC_TIME_MINUTES = 25   // 25 Minutes for Academic Tests
-const OFFICIAL_ACADEMIC_MAX_QUESTIONS = 50  // 50 MCQs for Academic Tests
+const OFFICIAL_ACADEMIC_TIME_MINUTES = 25
+const OFFICIAL_ACADEMIC_MAX_QUESTIONS = 50
 
 export default function QuizClient({ params }: { params: Promise<{ quizId: string }> }) {
   const router = useRouter()
@@ -57,6 +49,14 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
   const [showStrikeWarning, setShowStrikeWarning] = useState(false)
   const [autoSubmittedDueToCheat, setAutoSubmittedDueToCheat] = useState(false)
   const timerRef = useRef<NodeJS.Timeout | null>(null)
+  const deadlineRef = useRef(0)
+  const answersRef = useRef<Record<number, number>>({})
+  const submittedRef = useRef(false)
+  const attemptsRef = useRef('')
+  const awayRef = useRef(false)
+  const strikesRef = useRef(0)
+  const [saveError, setSaveError] = useState('')
+  const [loadError, setLoadError] = useState('')
 
   // Progress & Scores
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -67,7 +67,7 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
   const certificateRef = useRef<HTMLDivElement>(null)
   const [downloadingCert, setDownloadingCert] = useState(false)
 
-  // 1. Initial Load & Non-Repeating Partition Engine
+  // 1. Load the selected practice test
   useEffect(() => {
     const initQuiz = async () => {
       try {
@@ -78,83 +78,20 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
           setStudentName(fullName)
         }
 
-        // Parse test number & course from quizId (e.g. pma-long-course-non-verbal-test-5)
-        const match = quizId.match(/^(.*?)-(non-verbal|verbal|academic)-test-(\d+)$/i)
-        
-        let dynamicCourseTitle = ''
-        let dynamicTestType: 'non-verbal' | 'verbal' | 'academic' = 'verbal'
-        let dynamicTestNumber = 1
-
-        if (match) {
-          dynamicCourseTitle = match[1].replace(/-/g, ' ').toUpperCase()
-          dynamicTestType = match[2].toLowerCase() as any
-          dynamicTestNumber = parseInt(match[3], 10) || 1
-        } else {
-          // Fallback parsing
-          const numMatch = quizId.match(/(\d+)$/)
-          if (numMatch) dynamicTestNumber = parseInt(numMatch[1], 10) || 1
-          if (quizId.includes('non-verbal')) dynamicTestType = 'non-verbal'
-          else if (quizId.includes('verbal')) dynamicTestType = 'verbal'
-          else dynamicTestType = 'academic'
+        const loaded = await loadPracticeQuiz(quizId)
+        if (!loaded || !loaded.questions.length) {
+          setLoadError('This quiz is unavailable or has no questions. Please choose another test.')
+          return
         }
-
-        const isNV = dynamicTestType === 'non-verbal' || quizId.includes('non-verbal')
-        const isVerbal = !isNV && (dynamicTestType === 'verbal' || quizId.includes('verbal'))
-        const isAcademic = !isNV && !isVerbal
-
-        setIsNonVerbal(isNV)
-
-        let limitMin = OFFICIAL_ACADEMIC_TIME_MINUTES
-        let maxQ = OFFICIAL_ACADEMIC_MAX_QUESTIONS
-
-        if (isNV) {
-          limitMin = OFFICIAL_NON_VERBAL_TIME_MINUTES
-          maxQ = OFFICIAL_NON_VERBAL_MAX_QUESTIONS
-        } else if (isVerbal) {
-          limitMin = OFFICIAL_VERBAL_TIME_MINUTES
-          maxQ = OFFICIAL_VERBAL_MAX_QUESTIONS
-        }
-
-        setLimitMinutes(limitMin)
-        setMaxQCount(maxQ)
-        setTimeLeft(limitMin * 60)
-
-        // Clean Quiz Metadata
-        const branchCategory = quizId.includes('paf') 
-          ? 'Pakistan Air Force' 
-          : quizId.includes('navy') || quizId.includes('pn-') || quizId.includes('sailor')
-          ? 'Pakistan Navy' 
-          : 'Pakistan Army'
-
-        const cleanTitle = match
-          ? `${dynamicCourseTitle} ${isNV ? 'NON-VERBAL' : isVerbal ? 'VERBAL' : 'ACADEMIC'} TEST ${dynamicTestNumber}`
-          : quizId.replace(/-/g, ' ').toUpperCase()
-
-        const currentQuiz = {
-          id: quizId,
-          title: cleanTitle,
-          category: isNV ? 'Non-Verbal Intelligence' : branchCategory,
-          description: `Official ${maxQ} questions timed screening test according to AS&RC / Selection Center pattern.`
-        }
-        setQuiz(currentQuiz)
-
-        // ═════════════════════════════════════════════════════════════════════
-        // ZERO REPETITION GUARANTEE:
-        // Every test (1 to 20) receives its own dedicated non-overlapping set
-        // ═════════════════════════════════════════════════════════════════════
-        let fetchedQuestions: any[] = []
-
-        if (isNV) {
-          fetchedQuestions = getUniqueNonVerbalQuestions(dynamicTestNumber, maxQ, quizId)
-        } else if (isVerbal) {
-          fetchedQuestions = getUniqueVerbalQuestions(dynamicTestNumber, maxQ, quizId)
-        } else {
-          fetchedQuestions = getUniqueAcademicQuestions(dynamicTestNumber, maxQ, quizId)
-        }
-
-        setQuestions(fetchedQuestions)
+        setQuiz(loaded)
+        setQuestions(loaded.questions)
+        setLimitMinutes(loaded.limitMinutes)
+        setMaxQCount(loaded.questions.length)
+        setTimeLeft(loaded.limitMinutes * 60)
+        setIsNonVerbal(loaded.isNonVerbal)
       } catch (err) {
         console.error('Initialization error:', err)
+        setLoadError('The quiz could not be loaded. Please try again.')
       } finally {
         setLoading(false)
       }
@@ -162,50 +99,42 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
     initQuiz()
   }, [quizId, supabase])
 
-  // 2. Timer & 2-Strike Anti-Cheat System
+  // Wall-clock timer and only one violation per time the page loses focus.
+  // The refs retain the actual answers and remaining time even in timer callbacks.
   useEffect(() => {
     if (examState !== 'active') return
 
-    timerRef.current = setInterval(() => {
-      setTimeLeft(prev => {
-        if (prev <= 1) {
-          submitExam()
-          return 0
-        }
-        return prev - 1
-      })
-    }, 1000)
-
-    const handleViolation = () => {
-      setCheatStrikes(prev => {
-        const nextStrike = prev + 1
-        if (nextStrike >= 2) {
-          setAutoSubmittedDueToCheat(true)
-          submitExam()
-        } else {
-          setShowStrikeWarning(true)
-        }
-        return nextStrike
-      })
+    const tick = () => {
+      const remaining = Math.max(0, Math.ceil((deadlineRef.current - Date.now()) / 1000))
+      setTimeLeft(remaining)
+      if (remaining === 0) void submitExam(false)
     }
+    timerRef.current = setInterval(tick, 250)
 
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') {
-        handleViolation()
-      }
+    const violation = () => {
+      if (awayRef.current || submittedRef.current) return
+      awayRef.current = true
+      strikesRef.current += 1
+      setCheatStrikes(strikesRef.current)
+      if (strikesRef.current >= 2) void submitExam(true)
+      else setShowStrikeWarning(true)
     }
-
-    const handleWindowBlur = () => {
-      handleViolation()
+    const onFocus = () => {
+      if (document.visibilityState === 'visible') awayRef.current = false
     }
-
-    document.addEventListener("visibilitychange", handleVisibilityChange)
-    window.addEventListener("blur", handleWindowBlur)
-
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') violation()
+      else if (document.hasFocus()) onFocus()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('blur', violation)
+    window.addEventListener('focus', onFocus)
+    tick()
     return () => {
       if (timerRef.current) clearInterval(timerRef.current)
-      document.removeEventListener("visibilitychange", handleVisibilityChange)
-      window.removeEventListener("blur", handleWindowBlur)
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('blur', violation)
+      window.removeEventListener('focus', onFocus)
     }
   }, [examState])
 
@@ -218,52 +147,41 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
       return
     }
 
-    if (!studentName.trim()) return
+    if (!studentName.trim() || !questions.length) return
+    submittedRef.current = false
+    strikesRef.current = 0
+    awayRef.current = false
+    answersRef.current = {}
+    setAnswers({})
+    attemptsRef.current = crypto.randomUUID()
+    deadlineRef.current = Date.now() + limitMinutes * 60_000
+    setSaveError('')
 
     setExamState('active')
     setExamStarted(true)
   }
 
-  const submitExam = async () => {
+  const submitExam = async (cheat = false) => {
+    if (submittedRef.current) return
+    submittedRef.current = true
     setExamState('completed')
+    setAutoSubmittedDueToCheat(cheat)
     setShowStrikeWarning(false)
     if (timerRef.current) clearInterval(timerRef.current)
-    
-    let calculatedScore = 0
-    questions.forEach((q, idx) => {
-      if (answers[idx] === q.correct_option_index) {
-        calculatedScore += 1
-      }
-    })
+    const remaining = Math.max(0, Math.ceil((deadlineRef.current - Date.now()) / 1000))
+    setTimeLeft(remaining)
+    const latestAnswers = {...answersRef.current}
+    const calculatedScore = scoreAnswers(questions, latestAnswers)
     setFinalScore(calculatedScore)
-    
-    try {
-      const { data: { user } } = await supabase.auth.getUser()
-      if (user && quiz) {
-        const timeTaken = (limitMinutes * 60) - Math.max(0, timeLeft)
-        const percentage = questions.length > 0 ? Math.round((calculatedScore / questions.length) * 100) : 0
-        
-        await supabase.from('user_scores').insert({
-          user_id: user.id,
-          quiz_id: quiz.id,
-          score: calculatedScore,
-          percentage: percentage,
-          time_taken_seconds: timeTaken
-        })
-      }
-    } catch (err) {
-      console.error('Failed to save score:', err)
-    }
-
-    const percentage = questions.length > 0 ? Math.round((calculatedScore / questions.length) * 100) : 0
-    if (percentage >= 80 && !autoSubmittedDueToCheat) {
-      confetti({
-        particleCount: 150,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#B8212E', '#D4AF37', '#10B981']
-      })
-    }
+    const submittedAttempt = attemptsRef.current
+    const result = await savePracticeScore(quizId, latestAnswers, limitMinutes * 60 - remaining, attemptsRef.current)
+      .catch(() => ({saved: false, error: 'Your score could not be saved.'}))
+    if (attemptsRef.current !== submittedAttempt) return
+    if (!result.saved) setSaveError(result.error || 'Your score could not be saved.')
+    const percentage = questions.length ? 100 * calculatedScore / questions.length : 0
+    if (percentage >= 80 && !cheat) confetti({
+      particleCount: 100, spread: 70, origin: { y: 0.6 }, colors: ['#B8212E', '#D4AF37', '#10B981']
+    })
   }
 
   const downloadCertificate = async () => {
@@ -274,7 +192,7 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
       const imgData = canvas.toDataURL('image/png')
       const pdf = new jsPDF({ orientation: 'landscape', unit: 'px', format: [800, 560] })
       pdf.addImage(imgData, 'PNG', 0, 0, 800, 560)
-      pdf.save(`${studentName.replace(/ /g, '_')}_Official_Certificate.pdf`)
+      pdf.save(`${studentName.replace(/ /g, '_')}_Practice_Report.pdf`)
     } catch (err) {
       console.error('Certificate Error:', err)
     } finally {
@@ -284,7 +202,9 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
 
   const handleOptionSelect = (optionIdx: number) => {
     if (examState !== 'active') return
-    setAnswers(prev => ({ ...prev, [currentIndex]: optionIdx }))
+    const next = { ...answersRef.current, [currentIndex]: optionIdx }
+    answersRef.current = next
+    setAnswers(next)
   }
 
   const handleNext = () => {
@@ -297,6 +217,10 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
 
   const handleRestart = () => {
     setCurrentIndex(0)
+    answersRef.current = {}
+    submittedRef.current = false
+    strikesRef.current = 0
+    setSaveError('')
     setAnswers({})
     setFinalScore(0)
     setExamState('intro')
@@ -328,6 +252,14 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
         <span>Loading official selection test environment...</span>
       </div>
     )
+  }
+
+  if (loadError || !quiz || !questions.length) {
+    return <div className="max-w-lg mx-auto p-8 py-20 space-y-4 text-center">
+      <h1 className="text-2xl font-bold text-slate-900">Quiz unavailable</h1>
+      <p className="text-slate-600" role="alert">{loadError || 'No questions found.'}</p>
+      <Link href="/prep" className="inline-flex px-5 py-3 bg-[#B8212E] text-white rounded-xl font-semibold">Browse practice tests</Link>
+    </div>
   }
 
   const currentQuestion = questions[currentIndex]
@@ -533,7 +465,7 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
               </button>
             ) : (
               <button
-                onClick={submitExam}
+                onClick={() => void submitExam()}
                 className="px-6 py-3 bg-[#B8212E] hover:bg-[#961A25] text-white rounded-xl font-black text-xs uppercase tracking-wider animate-pulse cursor-pointer shadow-lg shadow-rose-900/40"
               >
                 Submit Official Test ✓
@@ -604,14 +536,16 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
                 </div>
               </div>
 
-              {/* Verified Certificate Template */}
+              {saveError && <p role="alert" className="p-3 bg-amber-50 text-amber-900 rounded-xl text-sm">{saveError}</p>}
+
+              {/* Practice certificate */}
               <div ref={certificateRef} className="p-6 bg-gradient-to-br from-slate-900 to-[#0A192F] text-white rounded-2xl border border-slate-800 space-y-4 text-center">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 text-amber-300 text-[10px] font-black uppercase tracking-widest border border-amber-400/20">
-                  <Award className="w-3 h-3" /> Official Selection Verification
+                  <Award className="w-3 h-3" /> Engineer Yasin Practice Report
                 </div>
                 <h3 className="text-lg font-black tracking-tight text-white">{quiz.title}</h3>
                 <p className="text-xs text-slate-300">
-                  This certifies that <strong>{studentName}</strong> achieved a score of <strong>{finalScore}/{questions.length} ({percentage.toFixed(1)}%)</strong> under official timed conditions.
+                  This certifies that <strong>{studentName}</strong> achieved a score of <strong>{finalScore}/{questions.length} ({percentage.toFixed(1)}%)</strong> in this timed practice session.
                 </p>
                 <div className="text-[10px] text-slate-400 font-mono">
                   Verified by Engineer Yasin • ID: {quizId.toUpperCase()}-{Math.floor(1000 + Math.random() * 9000)}

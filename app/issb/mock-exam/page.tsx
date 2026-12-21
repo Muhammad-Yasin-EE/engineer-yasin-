@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Play, Square, Clock, ShieldAlert, CheckCircle2, ChevronRight, AlertCircle } from 'lucide-react';
+import { checkIsAuthenticated } from '@/app/actions/check-auth'
 import { evaluateTATStory } from '@/app/actions/ai-tat';
 
 const TEST_DURATION_MS = 4 * 60 * 1000; // 4 minutes per story
@@ -11,11 +12,11 @@ const TOTAL_PICTURES = 5; // A short mock test with 5 TAT pictures for now
 
 // We can reuse some pictures from the existing TAT data or use placeholders
 const MOCK_PICTURES = [
-  '/images/tat/tat1.jpg', // Make sure these exist or will fallback to generic
-  '/images/tat/tat2.jpg',
-  '/images/tat/tat3.jpg',
-  '/images/tat/tat4.jpg',
-  '/images/tat/tat5.jpg'
+  '/images/tat/scene-1.jpg', // Make sure these exist or will fallback to generic
+  '/images/tat/scene-2.jpg',
+  '/images/tat/scene-3.jpg',
+  '/images/tat/scene-4.jpg',
+  '/images/tat/scene-5.jpg'
 ];
 
 export default function MockExamPage() {
@@ -30,10 +31,18 @@ export default function MockExamPage() {
   const [results, setResults] = useState<any[]>([]);
   
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const storyRef = useRef('');
+  const indexRef = useRef(0);
+  const deadlineRef = useRef(0);
+  const storiesRef = useRef<string[]>([]);
+  const timesRef = useRef<number[]>([]);
+  const finishedRef = useRef(false);
+  const advanceRef = useRef(false);
   const router = useRouter();
 
   // Fullscreen management on start
   const handleStart = async () => {
+    if (!(await checkIsAuthenticated())) { router.push('/login?return_to=/issb/mock-exam'); return; }
     try {
       if (document.documentElement.requestFullscreen) {
         await document.documentElement.requestFullscreen();
@@ -47,62 +56,49 @@ export default function MockExamPage() {
 
   const startTimer = () => {
     setTimeLeft(TEST_DURATION_MS);
+    deadlineRef.current = Date.now() + TEST_DURATION_MS;
     if (timerRef.current) clearInterval(timerRef.current);
     timerRef.current = setInterval(() => {
-      setTimeLeft(prev => {
-        if (prev <= 1000) {
-          handleTimeUp();
-          return 0;
-        }
-        return prev - 1000;
-      });
-    }, 1000);
+      const remaining = Math.max(0, deadlineRef.current - Date.now());
+      setTimeLeft(remaining);
+      if (!remaining) handleTimeUp();
+    }, 250);
   };
 
   const handleTimeUp = () => {
+    if (advanceRef.current || finishedRef.current) return;
+    advanceRef.current = true;
     if (timerRef.current) clearInterval(timerRef.current);
-    
-    setAllStories(prev => {
-      const updated = [...prev];
-      updated[currentPicIndex] = story;
-      return updated;
-    });
-
-    setAllTimes(prev => {
-      const updated = [...prev];
-      updated[currentPicIndex] = TEST_DURATION_MS - timeLeft;
-      return updated;
-    });
-
-    if (currentPicIndex < TOTAL_PICTURES - 1) {
+    const i = indexRef.current;
+    storiesRef.current[i] = storyRef.current;
+    timesRef.current[i] = TEST_DURATION_MS - Math.max(0, deadlineRef.current - Date.now());
+    setAllStories([...storiesRef.current]);
+    setAllTimes([...timesRef.current]);
+    if (i < TOTAL_PICTURES - 1) {
+      indexRef.current = i + 1;
+      storyRef.current = '';
       setStory('');
-      setCurrentPicIndex(prev => prev + 1);
+      setCurrentPicIndex(i + 1);
       startTimer();
+      advanceRef.current = false;
     } else {
-      finishTest();
+      finishedRef.current = true;
+      void finishTest([...storiesRef.current], [...timesRef.current]);
     }
   };
 
-  const finishTest = async () => {
+  const finishTest = async (currentStories:string[], currentTimes:number[]) => {
     setIsFinished(true);
     setIsEvaluating(true);
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(console.error);
     }
-    
-    // Evaluate all stories
-    const currentStories = [...allStories];
-    currentStories[currentPicIndex] = story; // ensure last story is saved
-    
-    const currentTimes = [...allTimes];
-    currentTimes[currentPicIndex] = TEST_DURATION_MS - timeLeft;
-    
     const evalResults = [];
     for (let i = 0; i < currentStories.length; i++) {
       const s = currentStories[i];
       const timeTaken = currentTimes[i] || TEST_DURATION_MS;
       if (s.trim().length > 10) {
-        const res = await evaluateTATStory(s, i + 1, timeTaken);
+        const res = await evaluateTATStory(s, i + 1, timeTaken).catch(() => ({success:false, error:'Evaluation unavailable', data:undefined}));
         if (res.success) {
           evalResults.push(res.data);
         } else {
@@ -143,7 +139,7 @@ export default function MockExamPage() {
           <div className="text-slate-600 space-y-3 mb-8 text-sm font-medium text-left">
             <p className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500"/> Fullscreen mode will be activated.</p>
             <p className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500"/> You will see {TOTAL_PICTURES} TAT pictures.</p>
-            <p className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500"/> Exactly 4 minutes per picture. Auto-transitions.</p>
+            <p className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500"/> 4 minutes per picture. Each evaluated story uses one AI credit for free accounts.</p>
             <p className="flex items-center gap-2 text-rose-600"><AlertCircle className="w-4 h-4"/> Do not refresh or exit. You cannot pause.</p>
           </div>
           <button 
@@ -240,7 +236,7 @@ export default function MockExamPage() {
           </div>
           <textarea
             value={story}
-            onChange={(e) => setStory(e.target.value)}
+            onChange={(e) => { storyRef.current=e.target.value; setStory(e.target.value) }}
             placeholder="Write your story here... (Do not pause, timer is running)"
             className="flex-1 w-full bg-slate-900/50 border border-white/20 rounded-2xl p-6 text-slate-200 text-lg leading-relaxed focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors resize-none"
             spellCheck="false"

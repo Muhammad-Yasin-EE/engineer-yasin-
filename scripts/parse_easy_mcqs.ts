@@ -6,7 +6,7 @@ config({ path: '.env.local' });
 import { createClient } from '@supabase/supabase-js';
 import fs from 'fs';
 import path from 'path';
-import pdf from 'pdf-parse';
+import { PDFParse } from 'pdf-parse';
 import { readFileSync } from 'fs';
 
 // Supabase client (used later for verification, not required here)
@@ -96,7 +96,7 @@ async function extractQuestionsFromText(text: string): Promise<Record<string, MC
       if (answerMap[q.id] !== undefined) {
         q.ans = answerMap[q.id];
       } else {
-        q.ans = 0; // fallback if not found
+        q.ans = -1; // unknown answer; never invent an answer key
       }
     }
   }
@@ -110,7 +110,8 @@ async function main() {
     return;
   }
   const dataBuffer = readFileSync(PDF_PATH);
-  const data = await pdf(dataBuffer);
+  const parser = new PDFParse({ data: dataBuffer });
+  const data = await parser.getText().finally(() => parser.destroy());
   const extracted = await extractQuestionsFromText(data.text);
 
   // Write each subject to its own JSON file for seeding scripts

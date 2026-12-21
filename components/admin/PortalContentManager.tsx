@@ -71,12 +71,14 @@ export default function PortalContentManager({ defaultType }: PortalContentManag
     try {
       const res = await fetch('/api/admin/portal-manager')
       const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Could not load portal content')
       if (data && data.customItems) {
         setItems(data.customItems.filter((i: PortalItem) => i.type === defaultType))
         setDeletedIds(data.deletedIds || [])
       }
     } catch (err) {
       console.error('Error fetching portal content:', err)
+      setError('Could not load portal content. Check database setup.')
     } finally {
       setLoading(false)
     }
@@ -151,7 +153,7 @@ export default function PortalContentManager({ defaultType }: PortalContentManag
       const data = await res.json()
       if (data.error) throw new Error(data.error)
 
-      setSuccessMsg('🎉 Successfully published new card to live website & Google AdSense indexing!')
+      setSuccessMsg('🎉 Published new card to portal.')
       setTitle('')
       setOrganization('')
       setBadgeOrFunding('')
@@ -161,6 +163,7 @@ export default function PortalContentManager({ defaultType }: PortalContentManag
       setEligibility('')
       setApplyUrl('')
       setSelectedFile(null)
+      setImageUrl('/images/card-fpsc.jpg')
       fetchData()
       setTimeout(() => setSuccessMsg(null), 5000)
     } catch (err: any) {
@@ -190,14 +193,14 @@ export default function PortalContentManager({ defaultType }: PortalContentManag
       <div className="bg-[#0A192F] text-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-700 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-black uppercase tracking-wider border border-amber-400/40">
-            <Sparkles className="w-4 h-4" /> Live Web Portal &amp; Google AdSense Control Engine
+            <Sparkles className="w-4 h-4" /> Portal content management
           </div>
           <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white flex items-center gap-2.5">
             {defaultType === 'scholarship' ? <GraduationCap className="w-8 h-8 text-amber-400" /> : <Briefcase className="w-8 h-8 text-cyan-400" />}
             {defaultType === 'scholarship' ? 'Scholarship Cards & Picture Manager' : 'Public Service Commission Jobs Manager'}
           </h2>
           <p className="text-xs sm:text-sm text-gray-300 max-w-3xl leading-relaxed">
-            Directly create, edit, or delete verified cards. Upload official pictures in simple clicks. Changes immediately appear live on your website with 100/100 page loading speed for high RPM earning!
+            Publish and remove cards and upload images. Review the accuracy of each listing before publishing.
           </p>
         </div>
         <button
@@ -337,7 +340,7 @@ export default function PortalContentManager({ defaultType }: PortalContentManag
               
               <div className="flex flex-col sm:flex-row items-center gap-6">
                 <div className="relative w-36 h-24 rounded-2xl overflow-hidden border-2 border-gray-300 bg-white shrink-0 shadow-md">
-                  <Image src={imageUrl || '/images/card-fpsc.jpg'} alt="Preview" fill className="object-cover" />
+                  <Image unoptimized src={imageUrl || '/images/card-fpsc.jpg'} alt="Preview" fill className="object-cover" />
                 </div>
                 
                 <div className="space-y-2 flex-grow">
@@ -393,7 +396,7 @@ export default function PortalContentManager({ defaultType }: PortalContentManag
               <div key={item.id} className="border-2 border-gray-200 rounded-2xl overflow-hidden bg-white shadow-lg flex flex-col justify-between hover:border-[#B8212E] transition-all">
                 <div>
                   <div className="relative h-40 w-full bg-slate-100 border-b border-gray-200">
-                    <Image src={item.imageUrl} alt={item.title} fill className="object-cover" />
+                    <Image unoptimized src={item.imageUrl} alt={item.title} fill className="object-cover" />
                     <div className="absolute top-2 left-2 z-10">
                       <span className="text-[10px] font-black uppercase tracking-wider text-white bg-[#0A192F]/90 px-2.5 py-1 rounded-full">
                         {item.category.toUpperCase()}

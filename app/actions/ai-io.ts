@@ -102,6 +102,7 @@ export async function evaluateIOPlan(obstacleOrder: string, timeTakenMs?: number
     const prosCount = verdict === "Pass" ? 2 : 1;
     const consCount = verdict === "Fail" ? 2 : 1;
 
+    const pros = getRandomItems(prosList, prosCount);
     const cons = getRandomItems(consList, consCount);
     nlpCheck.consToAdd.forEach(c => {
       if (!cons.includes(c)) cons.push(c);

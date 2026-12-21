@@ -71,7 +71,7 @@ export default async function AccountPage() {
 
     const { data: scoreData } = await supabase
       .from('user_scores')
-      .select('*, quizzes(title)')
+      .select('*')
       .eq('user_id', user.id)
       .order('created_at', { ascending: false })
       .limit(5)
@@ -189,8 +189,8 @@ export default async function AccountPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {userScores.map((score) => (
               <div key={score.id} className="p-4 border border-gray-200 bg-white hover:border-[#B8212E]/30 transition-colors">
-                <h4 className="text-xs font-bold text-gray-800 truncate mb-2" title={score.quizzes?.title}>
-                  {score.quizzes?.title || 'Unknown Quiz'}
+                <h4 className="text-xs font-bold text-gray-800 truncate mb-2" title={score.quiz_title || score.quizzes?.title}>
+                  {score.quiz_title || score.quizzes?.title || 'Practice test'}
                 </h4>
                 <div className="flex items-center justify-between mt-3">
                   <div className="flex items-center gap-1 text-[10px] font-bold text-gray-500">

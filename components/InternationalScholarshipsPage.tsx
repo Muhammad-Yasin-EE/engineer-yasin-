@@ -172,7 +172,7 @@ export default function InternationalScholarshipsPage() {
               >
                 {/* Top Clear Picture Header */}
                 <div className="relative h-[220px] w-full bg-slate-100 overflow-hidden border-b-2 border-gray-150">
-                  <Image
+                  <Image unoptimized
                     src={item.image || '/images/card-paf-education.jpg'}
                     alt={item.name}
                     fill
@@ -340,7 +340,7 @@ export default function InternationalScholarshipsPage() {
               {hecSpecialSchemes.map((hec) => (
                 <div key={hec.id} className="bg-white text-gray-800 rounded-3xl border-2 border-gray-200 hover:border-[#0A192F] shadow-xl flex flex-col justify-between overflow-hidden transition-all duration-200 group">
                   <div className="relative h-[200px] w-full bg-slate-100 overflow-hidden border-b border-gray-200">
-                    <Image src={hec.image || '/images/card-fpsc.jpg'} alt={hec.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                    <Image unoptimized src={hec.image || '/images/card-fpsc.jpg'} alt={hec.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
                     <div className="absolute top-3 left-3 z-10">
                       <span className="text-xs font-black uppercase text-white bg-[#0A192F] px-3 py-1 rounded-full shadow">
                         {hec.country} &bull; HEC Route
@@ -411,7 +411,7 @@ export default function InternationalScholarshipsPage() {
             {germanEposCourses.map((c) => (
               <div key={c.id} className="bg-white text-gray-800 rounded-3xl border-2 border-gray-200 hover:border-emerald-600 shadow-lg flex flex-col justify-between overflow-hidden transition-all duration-200 group">
                 <div className="relative h-40 w-full bg-slate-100 overflow-hidden border-b border-gray-200">
-                  <Image src={c.image || '/images/card-nust.jpg'} alt={c.program} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                  <Image unoptimized src={c.image || '/images/card-nust.jpg'} alt={c.program} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
                   <div className="absolute top-2 left-2 z-10">
                     <span className="text-[11px] font-black text-emerald-900 bg-emerald-200 px-2.5 py-0.5 rounded shadow">
                       Course #{c.id}.0 &bull; {c.field}
@@ -469,7 +469,7 @@ export default function InternationalScholarshipsPage() {
             {internationalWomenScholarships.map((w) => (
               <div key={w.id} className="bg-white text-gray-800 rounded-3xl border-2 border-gray-200 hover:border-pink-500 shadow-xl flex flex-col justify-between overflow-hidden transition-all duration-200 group">
                 <div className="relative h-48 w-full bg-slate-100 overflow-hidden border-b border-gray-200">
-                  <Image src={w.image || '/images/card-afns.jpg'} alt={w.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                  <Image unoptimized src={w.image || '/images/card-afns.jpg'} alt={w.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
                   <div className="absolute top-3 left-3 z-10">
                     <span className="text-xs font-black uppercase text-white bg-pink-600 px-3 py-1 rounded-full shadow">
                       {w.country} &bull; Women Grant

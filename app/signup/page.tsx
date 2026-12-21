@@ -1,8 +1,9 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { safeReturnPath } from '@/lib/data/safeReturnPath'
 import { createClient } from '@/lib/supabase/client'
 import { UserPlus, Mail, Lock, User, ShieldAlert, Sparkles } from 'lucide-react'
 
@@ -13,6 +14,10 @@ export default function SignupPage() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [returnTo, setReturnTo] = useState('/account')
+  useEffect(() => {
+    setReturnTo(safeReturnPath(new URLSearchParams(window.location.search).get('return_to')))
+  }, [])
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState<{ type: 'error' | 'success', text: string } | null>(null)
 
@@ -26,6 +31,7 @@ export default function SignupPage() {
         email,
         password,
         options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(returnTo)}`,
           data: {
             name: name.trim(),
           },
@@ -34,6 +40,9 @@ export default function SignupPage() {
 
       if (error) {
         setMessage({ type: 'error', text: error.message })
+      } else if (data.session) {
+        router.replace(returnTo)
+        router.refresh()
       } else {
         setMessage({ 
           type: 'success', 
@@ -51,9 +60,9 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="flex-grow flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 relative bg-white text-[#222222]">
+    <div className="flex-grow flex items-center justify-center py-12 sm:py-20 px-4 sm:px-6 lg:px-8 relative bg-white text-[#222222]">
       
-      <div className="max-w-md w-full space-y-8 bg-[#f8fafc] p-8 rounded-none border border-gray-200 relative z-10 shadow-sm">
+      <div className="max-w-md w-full space-y-8 bg-white p-6 sm:p-8 rounded-3xl border border-gray-200 relative z-10 shadow-sm">
         
         {/* Title */}
         <div className="text-center">
@@ -64,7 +73,7 @@ export default function SignupPage() {
           <h2 className="text-3xl font-extrabold text-gray-800 tracking-tight">Create Account</h2>
           <p className="mt-2 text-sm text-gray-500 font-semibold">
             Or{' '}
-            <Link href="/login" className="font-bold text-[#B8212E] hover:text-[#D62636] underline">
+            <Link href={`/login?return_to=${encodeURIComponent(returnTo)}`} className="font-bold text-[#B8212E] hover:text-[#D62636] underline">
               sign in to your existing account
             </Link>
           </p>

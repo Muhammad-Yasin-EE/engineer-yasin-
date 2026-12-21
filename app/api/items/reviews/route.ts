@@ -16,7 +16,7 @@ export async function POST(request: Request) {
 
     const { itemId, rating, comment } = await request.json()
 
-    if (!itemId || !rating || rating < 1 || rating > 5 || !comment || !comment.trim()) {
+    if (!itemId || !Number.isInteger(rating) || rating < 1 || rating > 5 || typeof comment !== 'string' || !comment.trim() || comment.length > 2000) {
       return NextResponse.json({ error: 'Please complete all fields and choose a rating.' }, { status: 400 })
     }
 

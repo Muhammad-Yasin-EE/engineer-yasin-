@@ -1,0 +1,7 @@
+# Education completion — 22 December 2026
+
+- Added a self-contained, free academic practice module (40 original questions, four subjects, immediate feedback, score and restart). It is independent material, not official past papers. Linked from navigation and BPSC resources.
+- Added six national financial aid sources and one minority scholarship source. Officially published 2027 dates are shown with their applicable cycle; historical closed dates are labelled and unconfirmed dates are not presented as current.
+- Tightened header spacing for small viewports and accessible menu controls; scholarship cards use narrower responsive padding and wrapping. Authentication redirects preserve refreshed cookies and the intended safe return route.
+- Unit/data checks: `npm run test:education`; typecheck: `npm run typecheck`. Production-mode local build passed with placeholder environment values. Logged-out /admin redirected to /login?return_to=%2Fadmin, and the protected orders mutation API rejected an empty unauthenticated request (401; no mutation). No live user data, account or transaction was modified.
+- Local Chromium is unavailable in the execution environment; full viewport and signed-in tests require browser/staging access. Existing SQL rollout files were not reapplied because production schema and role policies could not be confirmed. Keep database-backed features and policy verification separate from this no-migration educational update.

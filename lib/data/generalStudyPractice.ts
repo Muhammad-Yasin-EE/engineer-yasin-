@@ -1,0 +1,53 @@
+export const studySubjects = ['English', 'Mathematics', 'General Science', 'Logical Reasoning'] as const
+export type StudySubject = typeof studySubjects[number]
+export type StudyQuestion = { prompt: string; options: readonly string[]; answer: number; explanation: string }
+export const studyQuestions: Record<StudySubject, readonly StudyQuestion[]> = {
+  English: [
+    { prompt: 'Which sentence has correct subject–verb agreement?', options: ['The birds sings.', 'The birds sing.', 'The bird sing.', 'The bird singing.'], answer: 1, explanation: 'The plural subject birds takes the base form sing.' },
+    { prompt: 'Choose a synonym for concise.', options: ['Lengthy', 'Confusing', 'Brief', 'Silent'], answer: 2, explanation: 'Concise means expressing information in few words.' },
+    { prompt: 'Complete: She has studied here ___ 2024.', options: ['since', 'for', 'at', 'by'], answer: 0, explanation: 'Since identifies a starting point in time.' },
+    { prompt: 'Which word is an adjective?', options: ['Carefully', 'Develop', 'Knowledge', 'Curious'], answer: 3, explanation: 'Curious describes a person or thing.' },
+    { prompt: 'Choose the correct plural of analysis.', options: ['Analysises', 'Analyses', 'Analysis', 'Analysies'], answer: 1, explanation: 'Analysis forms its plural as analyses.' },
+    { prompt: 'What is the opposite of abundant?', options: ['Common', 'Plentiful', 'Scarce', 'Bright'], answer: 2, explanation: 'Scarce means in short supply, opposite to abundant.' },
+    { prompt: 'Complete: Neither of the answers ___ correct.', options: ['is', 'are', 'be', 'were being'], answer: 0, explanation: 'Neither of the answers is treated as singular in standard formal usage.' },
+    { prompt: 'Which sentence is in the passive voice?', options: ['Ali wrote the report.', 'Ali writes reports.', 'The report is interesting.', 'The report was written by Ali.'], answer: 3, explanation: 'In passive voice the subject receives the action.' },
+    { prompt: 'Choose the correct spelling.', options: ['Neccessary', 'Necessary', 'Necesary', 'Necessery'], answer: 1, explanation: 'Necessary has one c and two s letters.' },
+    { prompt: 'Complete: If it rains tomorrow, we ___ indoors.', options: ['stayed', 'would stayed', 'will stay', 'staying'], answer: 2, explanation: 'A likely future condition uses present tense in the if clause and will in the result.' },
+  ],
+  Mathematics: [
+    { prompt: 'What is 15% of 240?', options: ['24', '30', '36', '48'], answer: 2, explanation: '0.15 × 240 = 36.' },
+    { prompt: 'Solve 3x + 7 = 22.', options: ['5', '7', '9', '15'], answer: 0, explanation: 'Subtract 7, then divide 15 by 3.' },
+    { prompt: 'What is the mean of 6, 9, 12 and 17?', options: ['9', '10', '12', '11'], answer: 3, explanation: 'Their sum is 44; divide by 4 to get 11.' },
+    { prompt: 'Simplify 3/4 + 1/8.', options: ['4/12', '7/8', '4/8', '5/8'], answer: 1, explanation: '3/4 is 6/8; adding 1/8 gives 7/8.' },
+    { prompt: 'A rectangle is 12 cm long and 7 cm wide. What is its area?', options: ['38 cm²', '19 cm²', '84 cm²', '144 cm²'], answer: 2, explanation: 'Area = length × width = 84 cm².' },
+    { prompt: 'Express 0.375 as a fraction in simplest form.', options: ['3/8', '3/5', '5/8', '7/20'], answer: 0, explanation: '375/1000 reduces by 125 to 3/8.' },
+    { prompt: 'A value rises from 80 to 100. What is the percentage increase?', options: ['20%', '80%', '125%', '25%'], answer: 3, explanation: '(100 − 80) ÷ 80 × 100 = 25%.' },
+    { prompt: 'What is the least common multiple of 8 and 12?', options: ['4', '24', '48', '96'], answer: 1, explanation: '24 is the smallest positive number divisible by both.' },
+    { prompt: 'What is the slope of a line through (1, 2) and (3, 8)?', options: ['2', '4', '3', '6'], answer: 2, explanation: 'Slope = (8 − 2) ÷ (3 − 1) = 3.' },
+    { prompt: 'A fair six-sided die is rolled. What is the probability of an even number?', options: ['1/2', '1/6', '1/3', '2/3'], answer: 0, explanation: 'Three of six equally likely outcomes are even.' },
+  ],
+  'General Science': [
+    { prompt: 'Which process converts light energy into chemical energy in plants?', options: ['Respiration', 'Photosynthesis', 'Evaporation', 'Condensation'], answer: 1, explanation: 'Plants use light to produce sugars during photosynthesis.' },
+    { prompt: 'What is the SI unit of electric current?', options: ['Volt', 'Ohm', 'Watt', 'Ampere'], answer: 3, explanation: 'The ampere is the SI base unit of electric current.' },
+    { prompt: 'Which particle has a negative electric charge?', options: ['Electron', 'Proton', 'Neutron', 'Photon'], answer: 0, explanation: 'Electrons carry negative charge.' },
+    { prompt: 'Why does ice float in liquid water?', options: ['It contains salt.', 'It is warmer.', 'It is less dense.', 'It has higher pressure.'], answer: 2, explanation: 'Ice has a lower density than liquid water.' },
+    { prompt: 'Which organ primarily pumps blood around the body?', options: ['Lungs', 'Heart', 'Kidneys', 'Liver'], answer: 1, explanation: 'The heart pumps blood through the circulatory system.' },
+    { prompt: 'When a liquid becomes a gas at its surface, the process is called what?', options: ['Freezing', 'Melting', 'Deposition', 'Evaporation'], answer: 3, explanation: 'Evaporation occurs when molecules escape the liquid surface.' },
+    { prompt: 'Which gas makes up the largest portion of Earth’s atmosphere?', options: ['Nitrogen', 'Oxygen', 'Carbon dioxide', 'Argon'], answer: 0, explanation: 'Nitrogen accounts for approximately 78% of dry air.' },
+    { prompt: 'Which form of energy is stored in a stretched spring?', options: ['Thermal', 'Nuclear', 'Elastic potential', 'Sound'], answer: 2, explanation: 'A deformed spring stores elastic potential energy.' },
+    { prompt: 'What happens to the frequency of a sound wave if its pitch increases?', options: ['It decreases.', 'It increases.', 'It becomes zero.', 'It stays fixed.'], answer: 1, explanation: 'Higher pitch corresponds to higher frequency.' },
+    { prompt: 'Which structure carries genetic information in a cell?', options: ['Cell membrane', 'Water', 'Glucose', 'DNA'], answer: 3, explanation: 'DNA stores hereditary information.' },
+  ],
+  'Logical Reasoning': [
+    { prompt: 'What comes next? 3, 6, 12, 24, ...', options: ['48', '36', '30', '42'], answer: 0, explanation: 'Each number is double the preceding number.' },
+    { prompt: 'All roses are plants. Some plants grow indoors. What must be true?', options: ['All roses grow indoors.', 'Some roses grow indoors.', 'All roses are plants.', 'No plants grow indoors.'], answer: 2, explanation: 'Only the first stated relationship is guaranteed for roses.' },
+    { prompt: 'Complete the analogy: Book is to reading as map is to ___.', options: ['Cooking', 'Navigation', 'Singing', 'Painting'], answer: 1, explanation: 'A map provides information for navigation, as a book provides content for reading.' },
+    { prompt: 'Which number does not belong? 9, 16, 25, 30, 36', options: ['9', '16', '25', '30'], answer: 3, explanation: 'The other numbers are perfect squares.' },
+    { prompt: 'Today is Tuesday. What day is it seven days later?', options: ['Tuesday', 'Wednesday', 'Monday', 'Friday'], answer: 0, explanation: 'Seven days make one complete week.' },
+    { prompt: 'Complete the sequence: A, C, E, G, ...', options: ['H', 'J', 'I', 'K'], answer: 2, explanation: 'The sequence skips one letter each time.' },
+    { prompt: 'Box A is heavier than box B. Box B is heavier than box C. Which is lightest?', options: ['Box A', 'Box C', 'Box B', 'Cannot tell'], answer: 1, explanation: 'The order from heaviest to lightest is A, B, C.' },
+    { prompt: 'Which completes the pattern? 1, 4, 9, 16, ...', options: ['20', '21', '24', '25'], answer: 3, explanation: 'These are the squares of consecutive positive integers.' },
+    { prompt: 'If every square is a rectangle, which statement is necessarily true?', options: ['A square is a rectangle.', 'Every rectangle is a square.', 'No square has equal sides.', 'A rectangle has five sides.'], answer: 0, explanation: 'The premise establishes that every square belongs to the set of rectangles.' },
+    { prompt: 'In a sequence, each term increases by 5: 7, 12, 17, ___.', options: ['18', '20', '22', '24'], answer: 2, explanation: 'Add 5 to 17 to get 22.' },
+  ],
+}

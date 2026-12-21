@@ -31,10 +31,18 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
+  function redirectWithCookies(url: URL) {
+    const response = NextResponse.redirect(url)
+    supabaseResponse.cookies.getAll().forEach(cookie => response.cookies.set(cookie))
+    return response
+  }
+
   // Protect admin routes
-  if (request.nextUrl.pathname.startsWith('/admin')) {
+  if (request.nextUrl.pathname === '/admin' || request.nextUrl.pathname.startsWith('/admin/')) {
     if (!user) {
-      return NextResponse.redirect(new URL('/login', request.url))
+      const loginUrl = new URL('/login', request.url)
+      loginUrl.searchParams.set('return_to', request.nextUrl.pathname + request.nextUrl.search)
+      return redirectWithCookies(loginUrl)
     }
     
     // Fetch profile to verify if admin
@@ -45,7 +53,7 @@ export async function middleware(request: NextRequest) {
       .single()
 
     if (!profile || !profile.is_admin) {
-      return NextResponse.redirect(new URL('/', request.url))
+      return redirectWithCookies(new URL('/', request.url))
     }
   }
 

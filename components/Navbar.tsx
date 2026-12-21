@@ -12,7 +12,7 @@ import {
 export default function Navbar() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const supabase = createClient()
+  const [supabase] = useState(() => createClient())
   
   const [session, setSession] = useState<any>(null)
   const [isAdmin, setIsAdmin] = useState(false)
@@ -99,6 +99,7 @@ export default function Navbar() {
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setShowSuggestions(false)
+    setMobileMenuOpen(false)
     if (searchQuery.trim()) {
       router.push(`/quizzes?q=${encodeURIComponent(searchQuery.trim())}`)
     }
@@ -116,15 +117,15 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 gap-2 sm:gap-3">
           
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center border border-slate-200 shadow-sm group-hover:border-[#B8212E] transition-all bg-white">
+          <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5 group">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl overflow-hidden flex items-center justify-center border border-slate-200 shadow-sm group-hover:border-[#B8212E] transition-all bg-white">
               <img src="/logo.jpg" alt="Engineer Yasin Logo" className="w-full h-full object-cover" />
             </div>
-            <div className="flex flex-col">
-              <span className="font-black text-base sm:text-lg tracking-tight text-slate-900 leading-none">
+            <div className="flex min-w-0 flex-col">
+              <span className="font-black text-sm sm:text-lg whitespace-nowrap tracking-tight text-slate-900 leading-none">
                 Engineer <span className="text-[#B8212E]">Yasin</span>
               </span>
-              <span className="text-[9px] uppercase tracking-widest text-slate-400 font-extrabold mt-0.5">
+              <span className="text-[8px] sm:text-[9px] uppercase tracking-wider sm:tracking-widest text-slate-400 font-extrabold mt-0.5">
                 Independent Prep
               </span>
             </div>
@@ -242,6 +243,7 @@ export default function Navbar() {
               Scholarships
             </Link>
 
+            <Link href="/study-practice" className="px-3 py-2 rounded-lg hover:text-[#B8212E] hover:bg-slate-100/60 transition-colors">Practice</Link>
             <Link href="/ebooks" className="px-3 py-2 rounded-lg hover:text-[#B8212E] hover:bg-slate-100/60 transition-colors">
               E-Books
             </Link>
@@ -258,18 +260,20 @@ export default function Navbar() {
           </div>
 
           {/* Right User Auth Controls */}
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             {session ? (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 sm:gap-2">
                 <Link
                   href="/dashboard"
-                  className="px-4 py-2 rounded-full border border-slate-300 hover:border-[#B8212E] text-xs font-bold text-slate-700 hover:text-[#B8212E] transition-all flex items-center gap-1.5 bg-white shadow-xs"
+                  aria-label="Dashboard"
+                  className="p-2.5 sm:px-4 sm:py-2 rounded-full border border-slate-300 hover:border-[#B8212E] text-xs font-bold text-slate-700 hover:text-[#B8212E] transition-all flex items-center gap-1.5 bg-white shadow-xs"
                 >
-                  <User className="w-3.5 h-3.5" /> Dashboard
+                  <User className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Dashboard</span>
                 </Link>
                 <button
                   onClick={handleSignOut}
                   className="p-2 rounded-full border border-slate-300 text-slate-500 hover:text-rose-600 hover:border-rose-300 transition-all bg-white cursor-pointer"
+                  aria-label="Sign Out"
                   title="Sign Out"
                 >
                   <LogOut className="w-4 h-4" />
@@ -278,9 +282,10 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className="px-5 py-2 bg-[#B8212E] hover:bg-[#961A25] text-white text-xs font-black rounded-full uppercase tracking-wider shadow-md transition-all flex items-center gap-1.5"
+                aria-label="Sign In"
+                className="px-2.5 sm:px-5 py-2.5 sm:py-2 whitespace-nowrap bg-[#B8212E] hover:bg-[#961A25] text-white text-xs font-black rounded-full uppercase tracking-wider shadow-md transition-all flex items-center gap-1.5"
               >
-                <LogIn className="w-3.5 h-3.5" /> Sign In
+                <LogIn className="w-4 h-4" /> <span className="hidden min-[360px]:inline">Sign In</span>
               </Link>
             )}
 
@@ -289,6 +294,8 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="xl:hidden p-2 rounded-xl border border-slate-200 text-slate-600 hover:text-[#B8212E] bg-white cursor-pointer"
               aria-label="Toggle Navigation"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -299,11 +306,12 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-white border-t border-slate-200 px-4 py-6 space-y-4 shadow-2xl animate-fadeIn max-h-[85vh] overflow-y-auto">
+        <div id="mobile-navigation" className="xl:hidden bg-white border-t border-slate-200 px-4 py-6 space-y-4 shadow-2xl animate-fadeIn max-h-[85vh] overflow-y-auto">
           {/* Mobile Search */}
           <form onSubmit={handleSearchSubmit} className="relative w-full">
             <input
               type="text"
+              aria-label="Search quizzes"
               placeholder="Search tests, branches..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -334,6 +342,7 @@ export default function Navbar() {
             <Link href="/scholarships" onClick={() => setMobileMenuOpen(false)} className="py-2.5 hover:text-[#B8212E]">
               Scholarships & Cadet Colleges
             </Link>
+            <Link href="/study-practice" onClick={() => setMobileMenuOpen(false)} className="py-2.5 hover:text-[#B8212E]">Study Practice</Link>
             <Link href="/ebooks" onClick={() => setMobileMenuOpen(false)} className="py-2.5 hover:text-[#B8212E]">
               E-Books & Solved Notes
             </Link>

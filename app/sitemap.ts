@@ -95,6 +95,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     },
     {
+      url: `${baseUrl}/study-practice`,
+      changeFrequency: 'monthly',
+      priority: 0.75,
+    },
+    {
       url: `${baseUrl}/study-planner`,
       lastModified: currentDate,
       changeFrequency: 'monthly',

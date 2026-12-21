@@ -269,9 +269,10 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
         <p className="text-xs font-bold uppercase text-[#B8212E]">Premium practice quiz</p>
         <h1 className="text-2xl font-black text-slate-900">{quiz.title}</h1>
         <p className="text-sm text-slate-600">{quiz.description}</p>
+        {quiz.generatedPractice&&<p className="text-sm text-slate-600">This test may use generated practice questions matching its category, rather than official past papers.</p>}
         <p className="text-sm text-slate-600">Access is granted when your payment receipt has been verified. Free practice tests remain available.</p>
         {canBuy ? <p className="text-2xl font-black">Rs. {price.toLocaleString('en-PK')}</p> : <p className="text-sm text-slate-600">Price is unavailable. Please contact support before paying.</p>}
-        {!currentUser ? <Link href={`/login?return_to=/prep/quiz/${quizId}`} className="block rounded-xl bg-[#B8212E] text-white font-bold p-4 text-center">Sign in to unlock</Link> : canBuy ? <button type="button" onClick={()=>{addToCart({id:quizId,title:quiz.title,author:'Engineer Yasin Prep',price,cover_url:'',category:quiz.category});router.push('/cart')}} className="w-full rounded-xl bg-[#B8212E] text-white font-bold p-4">{isInCart(quizId)?'View cart':'Add quiz to cart'}</button> : null}
+        {!currentUser ? <Link href={`/login?return_to=/prep/quiz/${quizId}`} className="block rounded-xl bg-[#B8212E] text-white font-bold p-4 text-center">Sign in to unlock</Link> : canBuy ? <button type="button" onClick={()=>{addToCart({id:quiz.id,title:quiz.title,author:'Engineer Yasin Prep',price,cover_url:'',category:quiz.category});router.push('/cart')}} className="w-full rounded-xl bg-[#B8212E] text-white font-bold p-4">{isInCart(quiz.id)?'View cart':'Add quiz to cart'}</button> : null}
         <Link href="/prep" className="block text-center text-sm font-semibold text-slate-600">Browse practice tests</Link>
       </div>
     </div>
@@ -306,6 +307,7 @@ export default function QuizClient({ params }: { params: Promise<{ quizId: strin
             </div>
             <h1 className="text-xl sm:text-2xl font-black uppercase text-slate-900 tracking-tight">Timed Practice Test</h1>
             <p className="text-xs sm:text-sm font-semibold text-slate-500">{quiz.title}</p>
+            {quiz.generatedPractice&&<p className="text-xs text-slate-600">Generated practice questions; not official past papers.</p>}
           </div>
 
           {/* User Auth Status Banner */}

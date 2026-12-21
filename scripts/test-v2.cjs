@@ -11,12 +11,12 @@ Module._resolveFilename = function(request, parent, ...args) {
 require.extensions['.ts'] = (mod, filename) => mod._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'), {
   compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}
 }).outputText,filename)
-const {getGeneratedPracticeQuiz, scoreAnswers}=require('../lib/data/practiceQuiz.ts')
+const {getGeneratedPracticeQuiz, scoreAnswers, generatedIdForQuizTitle, databaseTitlesForGeneratedId}=require('../lib/data/practiceQuiz.ts')
 const {safeReturnPath}=require('../lib/data/safeReturnPath.ts')
 let exams=0, questions=0, repeated=0, duplicateChoices=0
 for(const course of ['pma-long-course','pn-cadet','gd-pilot']){
   for(const [type,count,mins] of [['verbal',84,30],['non-verbal',64,30],['academic',50,25]]) {
-    for(let n=1;n<=20;n++){
+    for(let n=1;n<=(type==='academic'?25:20);n++){
       const id=`${course}-${type}-test-${n}`
       const q=getGeneratedPracticeQuiz(id)
       assert.equal(q.questions.length,count)
@@ -39,6 +39,10 @@ for(const course of ['pma-long-course','pn-cadet','gd-pilot']){
     }
   }
 }
+assert.equal(generatedIdForQuizTitle('pma-long-course Academic Test: 25'),'pma-long-course-academic-test-25')
+assert.equal(generatedIdForQuizTitle('pn-cadet Verbal Intelligence Test: 1'),'pn-cadet-verbal-test-1')
+assert.equal(generatedIdForQuizTitle('not a recognised quiz'),null)
+assert.ok(databaseTitlesForGeneratedId('pn-cadet-verbal-test-1').includes('pn-cadet verbal Intelligence Test: 1'))
 assert.equal(getGeneratedPracticeQuiz('missing'),null)
 assert.equal(getGeneratedPracticeQuiz('pma-verbal-test-21'),null)
 assert.equal(safeReturnPath('//example.com'),'/account')

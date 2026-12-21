@@ -1,7 +1,7 @@
 'use server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { UUID_PATTERN } from '@/lib/data/practiceQuiz'
+import { UUID_PATTERN, generatedIdForQuizTitle } from '@/lib/data/practiceQuiz'
 import { getPriceForService } from '@/lib/data/servicePricing'
 
 export async function submitManualPayment(input:{
@@ -23,9 +23,15 @@ export async function submitManualPayment(input:{
     if(error||!catalog) return {error:'Some items are no longer available. Please review your cart.'}
     const remaining=input.items.filter(id=>!catalog.some(item=>item.id===id))
     const {data: quizzes,error: quizError}=remaining.length
-      ? await admin.from('quizzes').select('id,is_paid,price').in('id',remaining)
+      ? await admin.from('quizzes').select('id,title,is_paid,price').in('id',remaining)
       : {data:[],error:null}
     if(quizError||!quizzes||quizzes.length!==remaining.length||quizzes.some(q=>q.is_paid!==true)) return {error:'Some items are no longer available for purchase.'}
+    for(const quiz of quizzes){
+      if(!generatedIdForQuizTitle(quiz.title)){
+        const {count,error}=await admin.from('quiz_questions').select('id',{count:'exact',head:true}).eq('quiz_id',quiz.id)
+        if(error||!count)return {error:'A selected quiz has no available questions. Please remove it from your cart.'}
+      }
+    }
     const priced=[...catalog.map(item=>({item_id:item.id,price:item.resource_type==='service'?getPriceForService(item.category,item.id):item.type==='premium'?Number(item.price):0})),
       ...quizzes.map(q=>({item_id:q.id,price:Number(q.price)}))]
     if(priced.some(item=>!Number.isFinite(item.price)||item.price<=0)) return {error:'Some items cannot be purchased.'}

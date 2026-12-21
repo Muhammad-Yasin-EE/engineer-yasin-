@@ -65,7 +65,7 @@ export function getGeneratedPracticeQuiz(id: string) {
   if (!match && !special) return null
   const type = special ? 'non-verbal' : match![2].toLowerCase()
   const number = Number(special ? special[1] : match![3])
-  if (!Number.isInteger(number) || number < 1 || number > 20 || id.length > 200) return null
+  if (!Number.isInteger(number) || number < 1 || number > (type==='academic'?25:20) || id.length > 200) return null
   const limitMinutes = type === 'academic' ? 25 : 30
   const count = type === 'academic' ? 50 : type === 'non-verbal' ? 64 : 84
   const candidates = type === 'non-verbal'
@@ -83,4 +83,24 @@ export function getGeneratedPracticeQuiz(id: string) {
 
 export function scoreAnswers(questions: ReadonlyArray<{correct_option_index: number}>, answers: Record<number, number>) {
   return questions.reduce((score, q, i) => score + Number(answers[i] === q.correct_option_index), 0)
+}
+
+/** Match pre-seeded quiz metadata to the original deterministic practice route.
+ * Do not invent a matching bank for unrelated database quiz titles. */
+export function generatedIdForQuizTitle(title:string){
+  const match=/^([a-z0-9 -]+?)\s+(non-verbal|verbal|academic)(?:\s+intelligence)?\s+test:\s*(\d+)$/i.exec(title.trim())
+  if(!match) return null
+  const course=match[1].trim().toLowerCase().replace(/ +/g,'-')
+  const type=match[2].toLowerCase(), n=Number(match[3])
+  if(n<1||n>(type==='academic'?25:20)||course.length>150) return null
+  return `${course}-${type}-test-${n}`
+}
+export function databaseTitlesForGeneratedId(id:string){
+  const special=/^non-verbal-intelligence-test-(\d+)$/i.exec(id)
+  const match=/^([a-z0-9-]+?)-(non-verbal|verbal|academic)-test-(\d+)$/i.exec(id)
+  if(!match&&!special)return []
+  const course=special?'':match![1].toLowerCase()+' '
+  const type=special?'non-verbal':match![2].toLowerCase()
+  const n=Number(special?special[1]:match![3])
+  return [`${course}${type} Test: ${n}`,`${course}${type} Intelligence Test: ${n}`]
 }

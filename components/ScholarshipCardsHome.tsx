@@ -1,4 +1,6 @@
 'use client'
+import {scholarshipImage} from '@/lib/data/academicSources'
+import LearningFeedback from '@/components/cms/LearningFeedback'
 
 import Link from 'next/link'
 import Image from 'next/image'
@@ -48,7 +50,7 @@ export default function ScholarshipCardsHome() {
       <div className="relative rounded-3xl overflow-hidden shadow-xl border-2 border-gray-200 min-h-[280px] sm:min-h-[340px] flex items-center justify-center">
         <div className="absolute inset-0 bg-[#0A192F]/85 z-10 mix-blend-multiply" />
         <Image 
-          src="/images/public-service-header.jpg" 
+          src="/images/academic/library.webp" 
           alt="National and International Scholarships Portal" 
           fill 
           priority 
@@ -99,8 +101,8 @@ export default function ScholarshipCardsHome() {
                 {/* Top Bright Unobscured Image Section */}
                 <div className="relative h-[240px] sm:h-[260px] w-full overflow-hidden bg-slate-100 border-b border-gray-200">
                   <Image 
-                    src={card.cardBgUrl} 
-                    alt={card.title} 
+                    src={scholarshipImage(card.cardBgUrl,card.id==='international'?'international':'campus')} 
+                    alt="Illustrative academic setting" 
                     fill 
                     sizes="(max-width: 768px) 100vw, 400px" 
                     className="object-cover absolute inset-0 z-0 group-hover:scale-110 transition-transform duration-700" 
@@ -172,6 +174,6 @@ export default function ScholarshipCardsHome() {
           </a>
         </div>
       </div>
-    </div>
+    <p className="text-xs text-slate-500 text-center">Academic photos are illustrative unless an administrator has supplied an institution-specific image.</p><LearningFeedback section="scholarships"/></div>
   )
 }

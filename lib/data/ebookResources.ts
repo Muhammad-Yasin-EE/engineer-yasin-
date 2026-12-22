@@ -9,6 +9,7 @@ export interface EbookResource {
   level: string
   description: string
   url: string
+  image?: string
 }
 
 // Link to the original publishers rather than unauthorized PDF copies.

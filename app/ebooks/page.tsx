@@ -1,3 +1,4 @@
+import LearningFeedback from '@/components/cms/LearningFeedback'
 import {learningMetadata} from '@/lib/cms/seo'
 import {readPublishedCms} from '@/lib/cms/store'
 import Link from 'next/link'
@@ -21,7 +22,7 @@ export default function EbooksPage() {
         </div>
         <EbookHeading />
       </header>
-      <EbookLibrary />
+      <EbookLibrary /><LearningFeedback section="ebooks"/>
       <aside className="rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-relaxed text-slate-600">
         These resources are independently published. They supplement your course syllabus and are not official local board past papers.
         We link to the source rather than re-uploading someone else’s books.

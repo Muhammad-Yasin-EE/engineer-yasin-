@@ -43,7 +43,7 @@ const invalidPage=structuredClone(edit);invalidPage.pages.push({...invalidPage.p
 const invalidQ=structuredClone(edit);invalidQ.questions.English[0].answer=4;assert.throws(()=>validateSettings(invalidQ))
 const invalidColor=structuredClone(edit);invalidColor.accent='red;display:none';assert.throws(()=>validateSettings(invalidColor))
 assert.equal(defaultSettings().ebooks.length,8)
-assert.equal(Object.values(defaultSettings().questions).reduce((s,q)=>s+q.length,0),40)
+assert.equal(Object.values(defaultSettings().questions).reduce((s,q)=>s+q.length,0),60)
 console.log('PASS: CMS default content, validation, safe links, draft/published separation, revision and rollback, question answers, and duplicate URL prevention')
 const old=structuredClone(defaultSettings());delete old.seo
 assert.equal(validateSettings(old).seo,undefined)
@@ -88,3 +88,24 @@ assert.deepEqual(searchDesk(resources,'  PHYSICS  optics ','All',false,[]),[reso
 assert.deepEqual(searchDesk(resources,'','Science',true,['book:math']),[])
 assert.deepEqual(searchDesk(resources,'','All',true,['book:math']),[resources[1]])
 console.log('PASS: study desk legacy compatibility, validated admin controls, private drafts, bounded local storage, deduplicated bookmarks/tasks, resource filters')
+const {validateFeedback}=load('lib/cms/feedback.ts')
+const sample={section:'learn',category:'Suggestion',rating:5,message:'  More study practice, please.  '}
+assert.deepEqual(validateFeedback(sample),{...sample,message:'More study practice, please.'})
+for(const changes of [{rating:0},{rating:6},{rating:1.5},{section:'account'},{category:'bad'},{message:'x'.repeat(501)},{message:'test@example.org'},{website:'spam'}])assert.throws(()=>validateFeedback({...sample,...changes}))
+const {makeMock,gradeMock}=load('lib/cms/mockTest.ts')
+const mock=makeMock(defaultSettings().questions,()=>0.5)
+assert.equal(mock.length,20)
+assert.equal(new Set(mock.map(q=>q.prompt)).size,20)
+assert.deepEqual(gradeMock(mock,{}),{correct:0,incorrect:0,skipped:20})
+assert.deepEqual(gradeMock(mock,Object.fromEntries(mock.map((q,i)=>[i,q.answer]))),{correct:20,incorrect:0,skipped:0})
+assert.deepEqual(gradeMock(mock,{0:mock[0].answer,1:(mock[1].answer+1)%4}),{correct:1,incorrect:1,skipped:18})
+const {academicImage,scholarshipImage}=load('lib/data/academicSources.ts')
+assert.ok(fs.existsSync('public'+academicImage('Engineering')))
+assert.equal(scholarshipImage('/images/uni-nust.jpg'),'/images/academic/classroom.webp')
+assert.equal(scholarshipImage('https://example.org/photo.jpg'),'https://example.org/photo.jpg')
+const oldSources=structuredClone(defaultSettings());delete oldSources.officialTests
+assert.equal(validateSettings(oldSources).officialTests,undefined)
+assert.equal(defaultSettings().officialTests.length,4)
+let badSource=structuredClone(defaultSettings());badSource.officialTests[0].url='javascript:alert(1)'
+assert.throws(()=>validateSettings(badSource))
+console.log('PASS: private-feedback validation, mixed mock scoring and uniqueness, educational images, safe and backward-compatible official sources')

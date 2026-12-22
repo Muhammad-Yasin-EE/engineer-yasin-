@@ -68,3 +68,23 @@ assert.equal(analytics.learningSection('/account'),null)
 const emails=load('lib/cms/emailTemplates.ts')
 for(const template of emails.authEmailTemplates){assert.match(emails.authEmailHtml(template),/\{\{ \.ConfirmationURL \}\}/)}
 console.log('PASS: SEO backward compatibility, private drafts, five automatic draft backups, limited anonymous traffic scope, secure email placeholders')
+const {defaultDesk,readDesk,searchDesk,emptyDesk}=load('lib/cms/studyDesk.ts')
+const oldDesk=structuredClone(defaultSettings());delete oldDesk.desk
+assert.equal(validateSettings(oldDesk).desk,undefined)
+const customized=structuredClone(defaultSettings());customized.desk={...defaultDesk(),title:'Academic revision',notes:false}
+assert.equal(validateSettings(customized).desk.notes,false)
+assert.throws(()=>validateSettings({...customized,desk:{...customized.desk,enabled:'yes'}}))
+assert.throws(()=>validateSettings({...customized,desk:{...customized.desk,title:''}}))
+const deskDraft=nextDocument(initial,'save',customized)
+assert.equal(deskDraft.published,null)
+assert.deepEqual(nextDocument(deskDraft,'publish',customized).published.desk,customized.desk)
+assert.deepEqual(readDesk('{invalid'),emptyDesk())
+assert.deepEqual(readDesk(null),emptyDesk())
+const raw={saved:['book:physics','book:physics','javascript:wrong'],tasks:[{id:'one',text:'Read a chapter',done:false},{id:'one',text:'duplicate',done:true},{id:'two',text:'Review',done:true},{id:'bad',text:'',done:false}],notes:'note'}
+assert.deepEqual(readDesk(JSON.stringify(raw)),{saved:['book:physics'],tasks:[{id:'one',text:'Read a chapter',done:false},{id:'two',text:'Review',done:true}],notes:'note'})
+assert.equal(readDesk(JSON.stringify({notes:'a'.repeat(5500)})).notes.length,5000)
+const resources=[{id:'book:physics',title:'College Physics',description:'Optics',category:'Science',source:'OpenStax',href:'https://example.org'},{id:'book:math',title:'Algebra',description:'Solve equations',category:'Mathematics',source:'University',href:'https://example.org'}]
+assert.deepEqual(searchDesk(resources,'  PHYSICS  optics ','All',false,[]),[resources[0]])
+assert.deepEqual(searchDesk(resources,'','Science',true,['book:math']),[])
+assert.deepEqual(searchDesk(resources,'','All',true,['book:math']),[resources[1]])
+console.log('PASS: study desk legacy compatibility, validated admin controls, private drafts, bounded local storage, deduplicated bookmarks/tasks, resource filters')

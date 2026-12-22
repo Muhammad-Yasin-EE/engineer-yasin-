@@ -8,7 +8,7 @@ import {brand} from '@/lib/data/brand'
 import {academicImage,officialPracticeSources} from '@/lib/data/academicSources'
 import {Blocks} from '@/components/cms/Blocks'
 export const revalidate=60
-export const metadata:Metadata={title:{absolute:'Engineer Yasin | Pakistan Academic Preparation & Learning Hub'},description:brand.description,alternates:{canonical:'/'},openGraph:{title:'Engineer Yasin | Academic Preparation Hub',description:brand.description,url:'/',images:[{url:'/images/academic/classroom.webp',alt:'An academic classroom'}]}}
+export const metadata:Metadata={verification:{google:"iaU2_Hp5hUN7HFHWjHeg2ygoKEehwU8jb9-0HTDpIU8"},title:{absolute:'Engineer Yasin | Pakistan Academic Preparation & Learning Hub'},description:brand.description,alternates:{canonical:'/'},openGraph:{title:'Engineer Yasin | Academic Preparation Hub',description:brand.description,url:'/',images:[{url:'/images/academic/classroom.webp',alt:'An academic classroom'}]}}
 const categories=[
  {title:'Practice tests',description:'Build confidence with original subject quizzes and timed mixed mocks.',href:'/study-practice',image:academicImage('Mathematics'),icon:ClipboardCheck},
  {title:'University admissions',description:'Find official university and test-provider information in one place.',href:'/admissions',image:academicImage('Learning guides'),icon:GraduationCap},

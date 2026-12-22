@@ -1,3 +1,4 @@
+import {officialPracticeSources,type PracticeSource} from '../data/academicSources'
 import {defaultDesk,type DeskSettings} from './studyDesk'
 import { ebookResources, ebookSubjects, type EbookResource } from '../data/ebookResources'
 import { studyQuestions, studySubjects, type StudySubject, type StudyQuestion } from '../data/generalStudyPractice'
@@ -16,7 +17,7 @@ export type CmsSettings = {
   libraryLabel: string; practiceLabel: string; scholarshipLabel: string; learnLabel: string;
   showEducationHome: boolean; homeTitle: string; homeText: string; homeBlocks: Block[];
   ebookTitle: string; ebookIntro: string; practiceTitle: string; practiceIntro: string;
-  seo?:SeoSettings; desk?:DeskSettings;
+  seo?:SeoSettings; desk?:DeskSettings; officialTests?:PracticeSource[];
   pages: CmsPage[]; ebooks: EbookResource[]; questions: Record<StudySubject, StudyQuestion[]>;
 }
 export type Revision = { at: string; snapshot: CmsSettings }
@@ -33,7 +34,7 @@ export function defaultSettings(): CmsSettings {
     ebookTitle: 'Free E-Books & Study Resources',
     ebookIntro: 'Find open textbooks, lecture notes and programming guides for school, college and university study. Every resource links to its original publisher.',
     practiceTitle: 'Free academic study practice', practiceIntro: 'Choose a subject, answer each question and learn from the explanations. No account required.',
-    seo:defaultSeo(),desk:defaultDesk(),pages: [], ebooks: ebookResources.map(e=>({...e})),
+    seo:defaultSeo(),desk:defaultDesk(),officialTests:officialPracticeSources.map(s=>({...s})),pages: [], ebooks: ebookResources.map(e=>({...e})),
     questions: Object.fromEntries(studySubjects.map(s=>[s, studyQuestions[s].map(q=>({...q,options:[...q.options]}))])) as unknown as CmsSettings['questions'],
   }
 }
@@ -82,7 +83,7 @@ export function validateSettings(v:unknown):CmsSettings {
   unique(pages,x=>x.id,'page IDs')
   const ebooks=unique(list(v.ebooks,100,'resources').map(e=>{
     if(!isObject(e)||!ebookSubjects.includes(e.subject as never))throw new Error('Invalid book subject')
-    return {id:identifier(e.id,'book ID'),title:string(e.title,'book title',200),subject:e.subject as EbookResource['subject'],publisher:string(e.publisher,'publisher',100),level:string(e.level,'level',80),description:string(e.description,'book description',1000,true),url:url(e.url,'publisher link',false,false)}
+    return {id:identifier(e.id,'book ID'),title:string(e.title,'book title',200),subject:e.subject as EbookResource['subject'],publisher:string(e.publisher,'publisher',100),level:string(e.level,'level',80),description:string(e.description,'book description',1000,true),url:url(e.url,'publisher link',false,false),...(e.image!==undefined?{image:url(e.image,'book image',true)}:{})}
   }),x=>x.id,'book IDs')
   if(!isObject(v.questions))throw new Error('Invalid study questions')
   const qDoc=v.questions
@@ -105,6 +106,10 @@ export function validateSettings(v:unknown):CmsSettings {
     const d=v.desk
     desk={enabled:bool(d.enabled,'study desk'),title:string(d.title,'study desk title',100),description:string(d.description,'study desk introduction',300,true),bookmarks:bool(d.bookmarks,'bookmarks'),planner:bool(d.planner,'planner'),notes:bool(d.notes,'notes'),flashcards:bool(d.flashcards,'flashcards')}
   }
+  const officialTests=v.officialTests===undefined?undefined:unique(list(v.officialTests,25,'official test sources').map(t=>{
+    if(!isObject(t))throw new Error('Invalid test source')
+    return {id:identifier(t.id,'source ID'),title:string(t.title,'test title',150),provider:string(t.provider,'official provider',100),description:string(t.description,'source description',600,true),url:url(t.url,'official test link',false,false),subject:string(t.subject,'source subject',60),...(t.image!==undefined?{image:url(t.image,'source image',true)}:{})}
+  }),t=>t.id,'test source IDs')
   const s = {
     brandName:string(v.brandName,'brand name',45),tagline:string(v.tagline,'tagline',48,true),logo:url(v.logo,'logo'),accent:v.accent,
     footerText:string(v.footerText,'footer text',1000,true),announcement:string(v.announcement,'announcement',240,true),
@@ -114,7 +119,7 @@ export function validateSettings(v:unknown):CmsSettings {
     showEducationHome:bool(v.showEducationHome,'home section'),homeTitle:string(v.homeTitle,'home title',140),homeText:string(v.homeText,'home text',2000,true),
     homeBlocks:blocks(v.homeBlocks),ebookTitle:string(v.ebookTitle,'E-books title',140),ebookIntro:string(v.ebookIntro,'E-books introduction',2000,true),
     practiceTitle:string(v.practiceTitle,'study practice title',140),practiceIntro:string(v.practiceIntro,'study practice intro',2000,true),
-    ...(v.seo!==undefined?{seo}:{}),...(desk?{desk}:{}),pages,ebooks,questions,
+    ...(v.seo!==undefined?{seo}:{}),...(desk?{desk}:{}),...(officialTests!==undefined?{officialTests}:{}),pages,ebooks,questions,
   }
   if(JSON.stringify(s).length>180000)throw new Error('Content is too large. Split long lessons into shorter pages.')
   return s

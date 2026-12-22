@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { BookOpen, ExternalLink, Search } from 'lucide-react'
 import { ebookSubjects, ebookResources, type EbookSubject } from '@/lib/data/ebookResources'
 
+import {academicImage} from '@/lib/data/academicSources'
 import {useSiteCms} from './cms/SiteCmsProvider'
 
 export default function EbookLibrary() {
@@ -46,7 +47,7 @@ export default function EbookLibrary() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {resources.map(resource => (
             <article key={resource.id} className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+              <img src={resource.image||academicImage(resource.subject)} alt="" width={800} height={450} loading="lazy" className="mb-4 h-36 w-full rounded-xl object-cover"/><div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-[#B8212E]"><BookOpen className="h-5 w-5" aria-hidden="true" /></span>
                 <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">{resource.subject}</span>
               </div>

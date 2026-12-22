@@ -1,4 +1,6 @@
 'use client'
+import {scholarshipImage} from '@/lib/data/academicSources'
+import LearningFeedback from '@/components/cms/LearningFeedback'
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
@@ -58,7 +60,7 @@ export default function IntermediateScholarshipsPage() {
       <div className="relative rounded-3xl overflow-hidden shadow-xl border-2 border-gray-200 min-h-[280px] sm:min-h-[350px] flex items-center justify-center">
         <div className="absolute inset-0 bg-[#0A192F]/90 z-10 mix-blend-multiply" />
         <Image 
-          src="/images/card-scholarship-prep.jpg" 
+          src="/images/academic/classroom.webp" 
           alt="12th/FSc & Colleges Scholarships Portal Pakistan" 
           fill 
           priority 
@@ -117,7 +119,7 @@ export default function IntermediateScholarshipsPage() {
               className="bg-white text-gray-800 rounded-3xl shadow-xl border-2 border-gray-200 hover:border-[#B8212E] flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 group"
             >
               <div className="relative h-48 w-full bg-slate-100 overflow-hidden border-b border-gray-200">
-                <Image unoptimized src={item.image || '/images/card-scholarship-prep.jpg'} alt={item.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                <Image unoptimized src={scholarshipImage(item.image,'intermediate')} alt="Illustrative classroom" fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
                 <div className="absolute top-3 left-3 z-10">
                   <span className="text-xs font-black uppercase tracking-widest text-white bg-emerald-600 px-3 py-1 rounded-full shadow">
                     Pre-University Grant
@@ -190,6 +192,6 @@ export default function IntermediateScholarshipsPage() {
           </a>
         </div>
       </div>
-    </div>
+    <p className="text-xs text-slate-500 text-center">Academic photos are illustrative unless an administrator has supplied an institution-specific image.</p><LearningFeedback section="scholarships"/></div>
   )
 }

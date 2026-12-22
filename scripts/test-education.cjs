@@ -35,7 +35,7 @@ const { studySubjects, studyQuestions } = readData('generalStudyPractice')
 assert.equal(studySubjects.length, 4)
 const prompts = new Set()
 for (const subject of studySubjects) {
-  assert.equal(studyQuestions[subject].length, 10)
+  assert.equal(studyQuestions[subject].length, 15)
   for (const question of studyQuestions[subject]) {
     assert.ok(!prompts.has(question.prompt))
     prompts.add(question.prompt)
@@ -52,4 +52,4 @@ for (const item of [...pakistaniUniversities, ...pakistaniMinorityScholarships, 
   assert.equal(new URL(item.applyUrl).protocol, 'https:')
 }
 assert.match(hecSpecialSchemes.find(item => item.id === 'hec-csc').closingDate, /5 Jan 2027/)
-console.log('PASS: 40 unique original study questions, valid answers and explanations, national resources and verified China deadline')
+console.log('PASS: 60 unique original study questions, valid answers and explanations, national resources and verified China deadline')

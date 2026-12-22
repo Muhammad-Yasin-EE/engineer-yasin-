@@ -1,28 +1,13 @@
-import type { Metadata } from 'next'
-import ScholarshipCardsHome from '@/components/ScholarshipCardsHome'
-
-export const dynamic = 'force-static'
-export const revalidate = 3600
-
-export const metadata: Metadata = {
-  title: 'NATIONAL, INTERNATIONAL & FSC SCHOLARSHIPS PORTAL 2026',
-  description: 'Select your respective scholarship category: International Study Abroad (Chevening, Fulbright, DAAD), National University Merit Aid (LUMS, NUST, IBA), and Intermediate / FSc Talent Schemes.',
-  alternates: { canonical: '/scholarships' },
-  openGraph: {
-    title: 'NATIONAL, INTERNATIONAL & FSC SCHOLARSHIPS PORTAL 2026 | ENGINEER YASIN',
-    description: 'Select your respective scholarship category: International Study Abroad, National University Merit Aid, and Intermediate / FSc Talent Schemes.',
-    url: 'https://www.engineeryasin.xyz/scholarships',
-    type: 'website',
-    images: [{ url: '/images/public-service-header.jpg', width: 1200, height: 630, alt: 'National, International & FSc Scholarships Directory' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'NATIONAL, INTERNATIONAL & FSC SCHOLARSHIPS PORTAL 2026 | ENGINEER YASIN',
-    description: 'Select your respective scholarship category: International Study Abroad, National University Merit Aid, and Intermediate / FSc Talent Schemes.',
-    images: ['/images/public-service-header.jpg'],
-  }
-}
-
-export default function ScholarshipsRootPage() {
-  return <ScholarshipCardsHome />
+import type {Metadata} from 'next'
+import Link from 'next/link'
+import {ExternalLink,GraduationCap,BookOpen} from 'lucide-react'
+import {readPublishedCms} from '@/lib/cms/store'
+import {officialPracticeSources} from '@/lib/data/academicSources'
+import LearningFeedback from '@/components/cms/LearningFeedback'
+export const revalidate=60
+export const metadata:Metadata={title:'Scholarships & Education Funding for Pakistani Students',description:'Official scholarship-provider links and independent guidance on checking funding and application requirements.',alternates:{canonical:'/scholarships'},openGraph:{title:'Scholarships & Education Funding',description:'Official scholarship information and independent learning guidance.',url:'/scholarships',images:['/images/academic/library.webp']}}
+export default async function Scholarships(){
+ const s=await readPublishedCms();const sources=(s?.officialTests??officialPracticeSources).filter(t=>t.kind==='scholarship')
+ const legacy=[{title:'Pakistani university aid',href:'/scholarship/national'},{title:'International study funding',href:'/scholarship/international'},{title:'Intermediate and school-level funding',href:'/scholarship/intermediate'}]
+ return <div className="mx-auto w-full max-w-6xl space-y-7 px-4 py-8 sm:px-8 sm:py-12"><header className="rounded-3xl bg-[#092b31] p-6 text-white sm:p-10"><GraduationCap className="mb-3 h-8 w-8 text-teal-200"/><h1 className="text-3xl font-black sm:text-5xl">Scholarships &amp; education funding</h1><p className="mt-4 max-w-2xl leading-relaxed text-teal-100">Find official sources to explore financial aid and scholarship opportunities. Verify dates and eligibility directly with the provider.</p></header><section><h2 className="mb-4 text-2xl font-black">Official scholarship sources</h2><div className="grid gap-4 sm:grid-cols-2">{sources.map(t=><article key={t.id} className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-xs font-bold text-slate-500">{t.provider}</p><h3 className="mt-2 text-lg font-bold">{t.title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">{t.description}</p><p className="mt-3 text-xs text-slate-500">{t.checkedAt?'Link checked '+t.checkedAt:'Source review date not recorded'}</p><a href={t.url} rel="noopener noreferrer" target="_blank" className="mt-4 inline-flex items-center gap-2 rounded-xl bg-teal-800 px-4 py-3 text-sm font-bold text-white">View provider <ExternalLink size={16}/></a></article>)}</div></section><section className="rounded-2xl border bg-white p-5"><h2 className="flex items-center gap-2 text-xl font-bold"><BookOpen className="h-5 w-5 text-teal-800"/>Before applying</h2><p className="mt-2 text-sm leading-relaxed text-slate-600">Check whether an opportunity is current, eligible for your program, and what costs it covers.</p><Link className="mt-3 inline-block font-bold text-teal-800 underline" href="/learn/scholarship-search-checklist">Read the scholarship checklist</Link></section><section><h2 className="text-xl font-bold">Earlier scholarship directories</h2><p className="mt-1 text-sm text-slate-600">Historical listings are retained for reference. Some dates, funding details and eligibility have not been reverified; do not treat them as currently open.</p><div className="mt-3 grid gap-3 sm:grid-cols-3">{legacy.map(l=><Link key={l.href} className="rounded-xl border bg-white p-4 font-semibold text-teal-800 hover:underline" href={l.href}>{l.title}</Link>)}</div></section><LearningFeedback section="scholarships"/></div>
 }

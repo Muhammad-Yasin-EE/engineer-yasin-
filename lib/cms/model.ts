@@ -1,4 +1,6 @@
 import {officialPracticeSources,type PracticeSource} from '../data/academicSources'
+import {brand} from '../data/brand'
+import {academicGuides} from '../data/academicGuides'
 import {defaultDesk,type DeskSettings} from './studyDesk'
 import { ebookResources, ebookSubjects, type EbookResource } from '../data/ebookResources'
 import { studyQuestions, studySubjects, type StudySubject, type StudyQuestion } from '../data/generalStudyPractice'
@@ -26,15 +28,15 @@ export type CmsDocument = { backups?:ContentBackup[]; version: number; draft: Cm
 
 export function defaultSettings(): CmsSettings {
   return {
-    brandName: 'Engineer Yasin', tagline: 'Independent Prep', logo: '/logo.jpg', accent: '#B8212E',
-    footerText: 'Explore independent academic learning resources, scholarships and study guides.',
+    brandName: brand.name, tagline: brand.tagline, logo: '/logo.jpg', accent: brand.accent,
+    footerText: brand.footer,
     showAnnouncement: false, announcement: '', announcementLink: '',
-    libraryLabel: 'E-Books', practiceLabel: 'Practice', scholarshipLabel: 'Scholarships', learnLabel: 'Learn',
-    showEducationHome: false, homeTitle: 'Explore learning resources', homeText: 'Find free academic guides and practice questions.', homeBlocks: [],
+    libraryLabel: 'E-books', practiceLabel: 'Practice tests', scholarshipLabel: 'Scholarships', learnLabel: 'Learning hub',
+    showEducationHome: true, homeTitle: brand.title, homeText: brand.description, homeBlocks: [],
     ebookTitle: 'Free E-Books & Study Resources',
     ebookIntro: 'Find open textbooks, lecture notes and programming guides for school, college and university study. Every resource links to its original publisher.',
     practiceTitle: 'Free academic study practice', practiceIntro: 'Choose a subject, answer each question and learn from the explanations. No account required.',
-    seo:defaultSeo(),desk:defaultDesk(),officialTests:officialPracticeSources.map(s=>({...s})),pages: [], ebooks: ebookResources.map(e=>({...e})),
+    seo:defaultSeo(),desk:defaultDesk(),officialTests:officialPracticeSources.map(s=>({...s})),pages: academicGuides.map(p=>({...p,blocks:p.blocks.map(b=>({...b}))})), ebooks: ebookResources.map(e=>({...e})),
     questions: Object.fromEntries(studySubjects.map(s=>[s, studyQuestions[s].map(q=>({...q,options:[...q.options]}))])) as unknown as CmsSettings['questions'],
   }
 }
@@ -108,7 +110,9 @@ export function validateSettings(v:unknown):CmsSettings {
   }
   const officialTests=v.officialTests===undefined?undefined:unique(list(v.officialTests,25,'official test sources').map(t=>{
     if(!isObject(t))throw new Error('Invalid test source')
-    return {id:identifier(t.id,'source ID'),title:string(t.title,'test title',150),provider:string(t.provider,'official provider',100),description:string(t.description,'source description',600,true),url:url(t.url,'official test link',false,false),subject:string(t.subject,'source subject',60),...(t.image!==undefined?{image:url(t.image,'source image',true)}:{})}
+    if(t.kind!==undefined&&!['practice','admissions','scholarship'].includes(t.kind as string))throw new Error('Invalid resource type')
+    if(t.checkedAt!==undefined&&(typeof t.checkedAt!=='string'||(t.checkedAt!==''&&!/^\d{4}-\d{2}-\d{2}$/.test(t.checkedAt))))throw new Error('Use YYYY-MM-DD for source check date')
+    return {id:identifier(t.id,'source ID'),title:string(t.title,'test title',150),provider:string(t.provider,'official provider',100),description:string(t.description,'source description',600,true),url:url(t.url,'official test link',false,false),subject:string(t.subject,'source subject',60),...(t.image!==undefined?{image:url(t.image,'source image',true)}:{}),...(t.kind!==undefined?{kind:t.kind as PracticeSource['kind']}:{}),...(t.checkedAt!==undefined?{checkedAt:t.checkedAt as string}:{})}
   }),t=>t.id,'test source IDs')
   const s = {
     brandName:string(v.brandName,'brand name',45),tagline:string(v.tagline,'tagline',48,true),logo:url(v.logo,'logo'),accent:v.accent,

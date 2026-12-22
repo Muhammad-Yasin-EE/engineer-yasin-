@@ -1,16 +1,14 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import Image from 'next/image'
 import {useSiteCms} from './cms/SiteCmsProvider'
 import {isAuthPage} from '@/lib/data/authFlow'
 
+import dynamic from "next/dynamic"
 const Navbar=dynamic(()=>import('./Navbar'),{loading:()=> <div className="h-16 border-b border-slate-200 bg-white"/>})
 const Footer=dynamic(()=>import('./Footer'))
-const SocialFloatingBar=dynamic(()=>import('./SocialFloatingBar'),{ssr:false})
-const WhatsappPopup=dynamic(()=>import('./WhatsappPopup'),{ssr:false})
 
 export function AppHeader() {
   const pathname = usePathname()
@@ -29,5 +27,5 @@ export function AppFooter() {
   const isFullscreen = pathname === '/issb/ai-interview' || pathname === '/flashcards'
   if (isFullscreen) return null
   if (isAuthPage(pathname)) return <footer className="border-t border-slate-200 bg-white px-4 py-5 text-center text-xs text-slate-600"><div className="flex flex-wrap justify-center gap-x-5 gap-y-3"><Link href="/p/privacy">Privacy policy</Link><Link href="/p/terms">Terms</Link><Link href="/">Home</Link></div></footer>
-  return <><Footer /><SocialFloatingBar /><WhatsappPopup /></>
+  return <Footer />
 }

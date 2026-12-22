@@ -1,0 +1,14 @@
+import type {Metadata} from 'next'
+import Link from 'next/link'
+import Image from 'next/image'
+import {ExternalLink} from 'lucide-react'
+import {readPublishedCms} from '@/lib/cms/store'
+import {academicImage,officialPracticeSources} from '@/lib/data/academicSources'
+export const revalidate=60
+export const metadata:Metadata={title:'Pakistan University Admissions & Scholarship Sources',description:'Official university admission portals, academic test information and HEC scholarship links for Pakistani students.',alternates:{canonical:'/admissions'}}
+export default async function Admissions(){
+ const cms=await readPublishedCms()
+ const sources=cms?.officialTests??officialPracticeSources
+ const groups=[{kind:'admissions',title:'University admissions'},{kind:'practice',title:'Entry tests and academic skill practice'},{kind:'scholarship',title:'Scholarships and financial aid'}] as const
+ return <div className="mx-auto w-full max-w-7xl space-y-8 px-4 py-8 sm:px-8 sm:py-12"><header className="rounded-3xl bg-[#092b31] p-6 text-white sm:p-10"><h1 className="text-3xl font-black tracking-tight sm:text-5xl">Admissions &amp; education opportunities</h1><p className="mt-4 max-w-3xl leading-relaxed text-teal-100">Go directly to the university or scholarship provider. This directory links to official information; it does not claim that any intake is currently open.</p><Link className="mt-5 inline-block rounded-xl bg-teal-300 px-4 py-3 font-bold text-teal-950" href="/guides">Read application guides</Link></header>{groups.map(g=>{const entries=sources.filter(s=>(s.kind||'practice')===g.kind);return entries.length>0&&<section key={g.kind}><h2 className="mb-4 text-2xl font-black">{g.title}</h2><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{entries.map(s=><article key={s.id} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white"><img src={s.image||academicImage(s.subject)} alt="" width={800} height={450} loading="lazy" className="h-36 w-full object-cover"/><div className="flex flex-1 flex-col gap-2 p-5"><p className="text-xs font-bold text-slate-500">{s.provider}</p><h3 className="font-bold">{s.title}</h3><p className="flex-1 text-sm leading-relaxed text-slate-600">{s.description}</p><p className="text-xs text-slate-500">{s.checkedAt?'Link checked '+s.checkedAt:'Review date not recorded'} · Confirm current details with provider.</p><a href={s.url} target="_blank" rel="noopener noreferrer" className="mt-2 flex justify-between gap-2 rounded-xl bg-teal-800 p-3 text-sm font-bold text-white">Visit official provider <ExternalLink size={16}/></a></div></article>)}</div></section>})}<p className="rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-950">Dates, requirements and availability can change. <Link className="font-bold underline" href="/learn#feedback">Report an outdated link or error.</Link></p></div>
+}

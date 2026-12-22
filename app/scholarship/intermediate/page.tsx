@@ -13,16 +13,16 @@ export const metadata: Metadata = {
     description: 'Verified educational scholarships, tuition waivers, and monthly stipends for Matric, FA, FSc, Intermediate students, Cadet Colleges and pre-university programs across Pakistan.',
     url: 'https://www.engineeryasin.xyz/scholarship/intermediate',
     type: 'website',
-    images: [{ url: '/images/card-scholarship-prep.jpg', width: 1200, height: 630, alt: 'Intermediate & FSc Scholarships Portal Pakistan' }],
+    images: [{ url: '/images/academic/classroom.webp', width: 1200, height: 630, alt: 'Intermediate & FSc Scholarships Portal Pakistan' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'INTERMEDIATE & FSC SCHOLARSHIPS (MATRIC & COLLEGES) | ENGINEER YASIN',
     description: 'Verified educational scholarships, tuition waivers, and monthly stipends for Matric, FA, FSc, Intermediate students, Cadet Colleges and pre-university programs across Pakistan.',
-    images: ['/images/card-scholarship-prep.jpg'],
+    images: ['/images/academic/classroom.webp'],
   }
 }
 
 export default function IntermediatePage() {
-  return <IntermediateScholarshipsPage />
+  return <><div className="mx-auto mt-5 w-full max-w-6xl rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">Reference directory: dates, funding and eligibility may be historical or unverified. Check the original provider before relying on them.</div><IntermediateScholarshipsPage /></>
 }

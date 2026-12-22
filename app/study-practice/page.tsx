@@ -1,3 +1,4 @@
+import DailyAcademic from '@/components/cms/DailyAcademic'
 import TimedMock from '@/components/cms/TimedMock'
 import OfficialPractice from '@/components/cms/OfficialPractice'
 import LearningFeedback from '@/components/cms/LearningFeedback'
@@ -19,7 +20,7 @@ export default function StudyPracticePage() {
         <PracticeHeading count={count} />
         <p className="text-sm text-slate-500">Independent general learning material, not official examination past papers.</p>
       </header>
-      <OfficialPractice/><TimedMock/><GeneralStudyPractice /><LearningFeedback section="study-practice"/>
+      <DailyAcademic/><TimedMock/><GeneralStudyPractice /><OfficialPractice/><LearningFeedback section="study-practice"/>
     </div>
   )
 }

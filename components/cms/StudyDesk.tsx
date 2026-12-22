@@ -12,11 +12,11 @@ const field='w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-
 const panel='min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5'
 
 type Questions=Record<StudySubject,StudyQuestion[]>
-export default function StudyDesk({settings,resources,questions}:{settings:DeskSettings;resources:DeskResource[];questions:Questions}){
+export default function StudyDesk({settings,resources,questions,initialQuery=''}:{settings:DeskSettings;resources:DeskResource[];questions:Questions;initialQuery?:string}){
   const [desk,setDesk]=useState<DeskState>(emptyDesk)
   const [loaded,setLoaded]=useState(false)
   const [storageError,setStorageError]=useState(false)
-  const [query,setQuery]=useState('');const [category,setCategory]=useState('All');const [savedOnly,setSavedOnly]=useState(false);const [limit,setLimit]=useState(12)
+  const [query,setQuery]=useState(initialQuery);const [category,setCategory]=useState('All');const [savedOnly,setSavedOnly]=useState(false);const [limit,setLimit]=useState(12)
   const [tab,setTab]=useState<'discover'|'workspace'>('discover')
   const [task,setTask]=useState('')
   const [subject,setSubject]=useState<StudySubject>('Mathematics');const [index,setIndex]=useState(0);const [revealed,setRevealed]=useState(false)
@@ -31,6 +31,7 @@ export default function StudyDesk({settings,resources,questions}:{settings:DeskS
     const next=change(desk);setDesk(next)
     try{localStorage.setItem(DESK_KEY,JSON.stringify(next));setStorageError(false)}catch{setStorageError(true)}
   }
+  useEffect(()=>{setQuery(initialQuery);setLimit(12)},[initialQuery])
   const categories=['All',...Array.from(new Set(resources.map(x=>x.category)))]
   const results=useMemo(()=>searchDesk(resources,query,category,bookmarks&&savedOnly,desk.saved),[resources,query,category,savedOnly,bookmarks,desk.saved])
   const completed=desk.tasks.filter(x=>x.done).length

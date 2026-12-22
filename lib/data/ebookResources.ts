@@ -1,4 +1,4 @@
-export const ebookSubjects = ['Mathematics', 'Science', 'English', 'Programming', 'Engineering'] as const
+export const ebookSubjects = ['Mathematics', 'Science', 'English', 'Programming', 'Engineering', 'Economics'] as const
 export type EbookSubject = (typeof ebookSubjects)[number]
 
 export interface EbookResource {
@@ -22,6 +22,10 @@ export const ebookResources: EbookResource[] = [
   { id: 'writing', title: 'Writing Guide', subject: 'English', publisher: 'OpenStax', level: 'College', description: 'Strengthen academic reading, composition and communication skills.', url: 'https://openstax.org/details/books/writing-guide' },
   { id: 'python', title: 'The Python Tutorial', subject: 'Programming', publisher: 'Python documentation', level: 'Programming fundamentals', description: 'Learn Python syntax, functions, modules and data structures from the official tutorial.', url: 'https://docs.python.org/3/tutorial/' },
   { id: 'eecs', title: 'Introduction to Electrical Engineering and Computer Science I', subject: 'Engineering', publisher: 'MIT OpenCourseWare', level: 'Undergraduate', description: 'Read course notes on electrical engineering, software design and systems.', url: 'https://ocw.mit.edu/courses/6-01sc-introduction-to-electrical-engineering-and-computer-science-i-spring-2011/' },
+  { id: 'calculus', title: 'Calculus Volume 1', subject: 'Mathematics', publisher: 'OpenStax', level: 'College', description: 'Review functions, limits, derivatives and introductory integration through an open calculus textbook.', url: 'https://openstax.org/books/calculus-volume-1/pages/1-introduction' },
+  { id: 'principles-economics', title: 'Principles of Economics 3e', subject: 'Economics', publisher: 'OpenStax', level: 'College', description: 'Explore economic concepts and the role of markets through the publisher’s open textbook.', url: 'https://openstax.org/books/principles-economics-3e/pages/index' },
+  { id: 'cs50', title: 'CS50 Introduction to Computer Science', subject: 'Programming', publisher: 'Harvard OpenCourseWare', level: 'Introductory', description: 'Public course materials covering programming and computational problem solving.', url: 'https://cs50.harvard.edu/x/' },
+  { id: 'mit-circuit-course', title: 'Circuits and Electronics', subject: 'Engineering', publisher: 'MIT OpenCourseWare', level: 'Undergraduate', description: 'Study lecture resources and problem sets for the introductory circuits course.', url: 'https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/' },
 ]
 
 export function filterEbookResources(query: string, subject: EbookSubject | 'All'): EbookResource[] {

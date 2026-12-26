@@ -8,7 +8,7 @@ export default function LearningAnalytics(){
     if(last.current===path)return
     last.current=path
     const section=learningSection(path)
-    if(!section||navigator.doNotTrack==='1')return
+    if(!section||navigator.doNotTrack==='1'||(navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl===true)return
     fetch('/api/learning-view',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({section}),keepalive:true,credentials:'omit'}).catch(()=>{})
   },[path])
   return null

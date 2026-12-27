@@ -24,8 +24,11 @@ export function useLocalDesk(){
     const next=readDesk(JSON.stringify(change(base)));set(next)
     try{localStorage.setItem(DESK_KEY,JSON.stringify(next));setStorageError(false);window.dispatchEvent(new Event(CHANGE))}catch{setStorageError(true)}
   },[])
+  const replace=useCallback((value:DeskState)=>{
+    try{const next=readDesk(JSON.stringify(value));localStorage.setItem(DESK_KEY,JSON.stringify(next));set(next);setStorageError(false);window.dispatchEvent(new Event(CHANGE));return true}catch{setStorageError(true);return false}
+  },[])
   const clear=useCallback(()=>{
     try{localStorage.removeItem(DESK_KEY);set(emptyDesk());setStorageError(false);window.dispatchEvent(new Event(CHANGE));return true}catch{setStorageError(true);return false}
   },[])
-  return {desk,loaded,storageError,update,clear}
+  return {desk,loaded,storageError,update,replace,clear}
 }

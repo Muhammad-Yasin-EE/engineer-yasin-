@@ -6,6 +6,7 @@ import LearningFeedback from '@/components/cms/LearningFeedback'
 import {learningMetadata} from '@/lib/cms/seo'
 import LearningInstall from '@/components/cms/LearningInstall'
 import StudyDesk from '@/components/cms/StudyDesk'
+import OfflineGuides from '@/components/cms/OfflineGuides'
 import {readPublishedCms} from '@/lib/cms/store'
 import {defaultSettings} from '@/lib/cms/model'
 import {defaultDesk,type DeskResource} from '@/lib/cms/studyDesk'
@@ -20,5 +21,5 @@ export default async function LearnPage(){
     {id:'tool:practice',title:settings.practiceTitle,description:settings.practiceIntro,category:'Study tools',source:settings.brandName,href:'/study-practice'},
     ...settings.ebooks.map(e=>({id:'book:'+e.id,title:e.title,description:e.description,category:e.subject,source:e.publisher+' · '+e.level,href:e.url,external:true,image:e.image||academicImage(e.subject)})),
   ]
-  return <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:py-10"><AcademicTheme><header><h1 className="text-3xl font-black text-slate-900 sm:text-4xl">Learning hub</h1><p className="mt-2 text-slate-600">Explore learning guides, open textbooks and academic practice.</p><div className="mt-4 flex flex-wrap gap-3"><Link className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold" href="/guides">Academic guides</Link><Link className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold" href="/scholarships/tracker">Scholarship tracker</Link></div></header><StudyDesk settings={settings.desk||defaultDesk()} resources={resources} questions={settings.questions}/><LearningInstall/><LearningFeedback section="learn"/><p className="text-xs text-slate-500">This learning hub counts aggregate page visits without storing user identities.</p></AcademicTheme></div>
+  return <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:py-10"><AcademicTheme><header><h1 className="text-3xl font-black text-slate-900 sm:text-4xl">Learning hub</h1><p className="mt-2 text-slate-600">Explore learning guides, open textbooks and academic practice.</p><div className="mt-4 flex flex-wrap gap-3"><Link className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold" href="/guides">Academic guides</Link><Link className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold" href="/scholarships/tracker">Scholarship tracker</Link></div></header><StudyDesk settings={settings.desk||defaultDesk()} resources={resources} questions={settings.questions}/><OfflineGuides/><LearningInstall/><LearningFeedback section="learn"/><p className="text-xs text-slate-500">Optional academic page-view counters are disabled by default. <Link href="/account/privacy" className="underline">Privacy and study data settings</Link></p></AcademicTheme></div>
 }

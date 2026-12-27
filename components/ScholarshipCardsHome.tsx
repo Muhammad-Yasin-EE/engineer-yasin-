@@ -53,6 +53,7 @@ export default function ScholarshipCardsHome() {
           src="/images/academic/library.webp" 
           alt="National and International Scholarships Portal" 
           fill 
+          sizes="(max-width: 1280px) 94vw, 1216px"
           priority 
           className="absolute inset-0 object-cover object-center" 
         />
@@ -90,13 +91,13 @@ export default function ScholarshipCardsHome() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-8">
           {cards.map((card) => {
             const IconComponent = card.icon
             return (
               <div
                 key={card.id}
-                className="group border-2 border-gray-200 rounded-3xl hover:border-[#B8212E] hover:shadow-2xl transition-all duration-300 flex flex-col justify-between h-full relative overflow-hidden bg-white shadow-xl hover:-translate-y-1.5"
+                className="group min-w-0 border-2 border-gray-200 rounded-3xl hover:border-[#B8212E] hover:shadow-2xl transition-all duration-300 flex flex-col justify-between h-full relative overflow-hidden bg-white shadow-xl hover:-translate-y-1.5"
               >
                 {/* Top Bright Unobscured Image Section */}
                 <div className="relative h-[240px] sm:h-[260px] w-full overflow-hidden bg-slate-100 border-b border-gray-200">
@@ -104,7 +105,7 @@ export default function ScholarshipCardsHome() {
                     src={scholarshipImage(card.cardBgUrl,card.id==='international'?'international':'campus')} 
                     alt="Illustrative academic setting" 
                     fill 
-                    sizes="(max-width: 768px) 100vw, 400px" 
+                    sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 390px" 
                     className="object-cover absolute inset-0 z-0 group-hover:scale-110 transition-transform duration-700" 
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-10 pointer-events-none" />
@@ -124,9 +125,9 @@ export default function ScholarshipCardsHome() {
                 </div>
                 
                 {/* Light Colored Body Section */}
-                <div className="p-6 sm:p-8 flex flex-col justify-between flex-grow bg-white space-y-6">
+                <div className="p-4 sm:p-6 lg:p-8 min-w-0 flex flex-col justify-between flex-grow bg-white space-y-6">
                   <div className="space-y-3">
-                    <h3 className="text-xl sm:text-2xl font-black text-[#0A192F] uppercase tracking-tight group-hover:text-[#B8212E] transition-colors leading-snug">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#0A192F] break-words uppercase tracking-tight group-hover:text-[#B8212E] transition-colors leading-snug">
                       {card.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-gray-600 font-medium line-clamp-4 leading-relaxed">

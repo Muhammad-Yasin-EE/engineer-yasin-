@@ -1,3 +1,4 @@
+import AcademicTheme from '@/components/cms/AcademicTheme'
 import LearningFeedback from '@/components/cms/LearningFeedback'
 import {learningMetadata} from '@/lib/cms/seo'
 import {readPublishedCms} from '@/lib/cms/store'
@@ -12,7 +13,7 @@ export async function generateMetadata(){return learningMetadata(await readPubli
 
 export default function EbooksPage() {
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:px-8"><AcademicTheme>
       <Link href="/" className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#B8212E]">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to home
       </Link>
@@ -22,11 +23,11 @@ export default function EbooksPage() {
         </div>
         <EbookHeading />
       </header>
-      <EbookLibrary /><LearningFeedback section="ebooks"/>
+      <div className="mt-6"><EbookLibrary /></div><Link href="/learn" className="mt-3 inline-flex text-sm font-semibold underline">Open my study desk and saved books</Link><LearningFeedback section="ebooks"/>
       <aside className="rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-relaxed text-slate-600">
         These resources are independently published. They supplement your course syllabus and are not official local board past papers.
         We link to the source rather than re-uploading someone else’s books.
-      </aside>
+      </aside></AcademicTheme>
     </div>
   )
 }

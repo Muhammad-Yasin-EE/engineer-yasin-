@@ -1,0 +1,14 @@
+.scope{min-width:0;width:100%;border-radius:1rem;padding:.5rem;color:#0f172a;}
+.switcher{border:1px solid #cbd5e1;border-radius:.6rem;padding:.6rem .85rem;background:white;color:#0f172a;font-size:.875rem;font-weight:650}
+.scope[data-mode="dark"]{color:#e8edf7;background:#111827;color-scheme:dark;}
+.scope[data-mode="dark"] .switcher{background:#263548;color:#f8fafc;border-color:#66778d;}
+.scope[data-mode="dark"] :global(.bg-white),.scope[data-mode="dark"] :global(.bg-slate-50),.scope[data-mode="dark"] :global(.bg-slate-100){background:#213047!important;color:#f1f5f9}
+.scope[data-mode="dark"] :global(.border-slate-200),.scope[data-mode="dark"] :global(.border-slate-300){border-color:#596a82}
+.scope[data-mode="dark"] :global(.text-slate-900),.scope[data-mode="dark"] :global(.text-slate-700),.scope[data-mode="dark"] :global(.text-slate-600),.scope[data-mode="dark"] :global(.text-slate-500),.scope[data-mode="dark"] :global(.text-gray-600){color:#d8e0ee!important}
+.scope[data-mode="dark"] :global(.text-emerald-800){color:#86efac}
+.scope[data-mode="dark"] :global(.text-rose-700){color:#fda4af}
+.scope[data-mode="dark"] :global(.bg-emerald-50){background:#123c32;color:#d1fae5}
+.scope[data-mode="dark"] :global(.bg-amber-50){background:#4b3a1c;color:#fef3c7}
+.scope[data-mode="dark"] input,.scope[data-mode="dark"] textarea,.scope[data-mode="dark"] select{background:#253349!important;color:#f8fafc!important;border-color:#596a82}
+.scope[data-mode="dark"] :global(.text-\[\#0A192F\]){color:#edf2fa!important}
+@media(min-width:640px){.scope{padding:1rem}}

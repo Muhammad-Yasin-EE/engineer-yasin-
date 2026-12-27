@@ -118,6 +118,7 @@ export default async function AccountPage() {
       
       {/* Profile Editor Component */}
       <ProfileEditor profile={profile} userEmail={user.email || ''} />
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6"><h2 className="text-lg font-bold">Privacy and account controls</h2><p className="mt-2 text-sm text-slate-600">Manage locally saved academic data, get password recovery assistance, or request account data access or deletion.</p><Link href="/account/privacy" className="mt-3 inline-flex rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold">Privacy controls</Link></section>
 
       {/* My Progress Section */}
       <div className="space-y-4">

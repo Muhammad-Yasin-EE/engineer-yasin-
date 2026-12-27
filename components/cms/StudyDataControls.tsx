@@ -1,0 +1,8 @@
+'use client'
+import {useState} from 'react'
+import {downloadStudyData,useLocalDesk} from './useLocalDesk'
+export default function StudyDataControls(){
+ const {desk,loaded,storageError,clear}=useLocalDesk()
+ const [notice,setNotice]=useState('')
+ return <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6"><h2 className="text-xl font-bold">On this browser</h2><p className="text-sm text-slate-600">Academic bookmarks, checklists, notes and personal scholarship dates are saved locally and may be visible to others who share this browser. These controls do not change your online account or its server records.</p><p className="text-sm text-slate-600">{desk.saved.length} bookmarks · {desk.tasks.length} tasks · {(desk.scholarships||[]).length} tracked scholarships</p><div className="flex flex-wrap gap-3"><button type="button" disabled={!loaded} className="rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold disabled:opacity-40" onClick={()=>downloadStudyData(desk)}>Download my local study data</button><button type="button" disabled={!loaded} className="rounded-xl border border-rose-300 px-4 py-3 text-sm font-semibold text-rose-700 disabled:opacity-40" onClick={()=>{if(window.confirm('Permanently remove your local academic study data from this browser?'))setNotice(clear()?'Local study data cleared.':'Could not clear local study data.')}}>Delete local study data</button></div>{notice&&<p className="text-sm" role="status">{notice}</p>}{storageError&&<p role="alert" className="text-sm text-rose-700">Browser storage could not be accessed. Use your browser's site-data settings if needed.</p>}</section>
+}

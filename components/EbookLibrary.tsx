@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { BookOpen, ExternalLink, Search, Bookmark } from 'lucide-react'
-import Image from 'next/image'
+import AcademicCardImage from './cms/AcademicCardImage'
 import {useLocalDesk} from './cms/useLocalDesk'
 import {toggleBookmark} from '@/lib/cms/studyDesk'
 import { ebookSubjects, ebookResources, type EbookSubject } from '@/lib/data/ebookResources'
@@ -17,10 +17,14 @@ export default function EbookLibrary() {
   const [savedOnly,setSavedOnly]=useState(false),[level,setLevel]=useState('All'),[limit,setLimit]=useState(12)
   const [query, setQuery] = useState('')
   const [subject, setSubject] = useState<EbookSubject | 'All'>('All')
-  const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean)
   const allResources=cms?.ebooks ?? ebookResources
-  const levels=Array.from(new Set(allResources.map(r=>r.level)))
-  const resources=allResources.filter(r=>(!bookmarks||!savedOnly||desk.saved.includes('book:'+r.id))&&(level==='All'||r.level===level)&&(subject==='All'||r.subject===subject)&&terms.every(t=>[r.title,r.subject,r.publisher,r.level,r.description].join(' ').toLowerCase().includes(t)))
+  const levels=useMemo(()=>Array.from(new Set(allResources.map(r=>r.level))),[allResources])
+  const indexed=useMemo(()=>allResources.map(resource=>({resource,search:[resource.title,resource.subject,resource.publisher,resource.level,resource.description].join(' ').toLowerCase()})),[allResources])
+  const saved=useMemo(()=>new Set(desk.saved),[desk.saved])
+  const resources=useMemo(()=>{
+    const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+    return indexed.filter(({resource:r,search})=>(!bookmarks||!savedOnly||saved.has('book:'+r.id))&&(level==='All'||r.level===level)&&(subject==='All'||r.subject===subject)&&terms.every(t=>search.includes(t))).map(r=>r.resource)
+  },[indexed,query,subject,level,savedOnly,bookmarks,saved])
   const clear = () => { setQuery(''); setSubject('All');setSavedOnly(false);setLevel('All');setLimit(12) }
 
   return (
@@ -57,7 +61,7 @@ export default function EbookLibrary() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {resources.slice(0,limit).map(resource => (
             <article key={resource.id} className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
-              {(resource.image||academicImage(resource.subject)).startsWith('/images/academic/')?<Image src={resource.image||academicImage(resource.subject)} alt="" width={800} height={450} sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 320px" className="mb-4 h-36 w-full rounded-xl object-cover"/>:<img src={resource.image||academicImage(resource.subject)} alt="" width={800} height={450} loading="lazy" decoding="async" className="mb-4 h-36 w-full rounded-xl object-cover"/>}<div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+              <AcademicCardImage src={resource.image||academicImage(resource.subject)} className="mb-4 h-36 w-full rounded-xl object-cover"/><div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-[#B8212E]"><BookOpen className="h-5 w-5" aria-hidden="true" /></span>
                 <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">{resource.subject}</span>{bookmarks&&<button type="button" aria-label={(desk.saved.includes('book:'+resource.id)?'Unsave ':'Save ')+resource.title} aria-pressed={desk.saved.includes('book:'+resource.id)} disabled={!loaded} className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-300 px-3 text-sm font-semibold disabled:opacity-40" onClick={()=>update(d=>toggleBookmark(d,'book:'+resource.id))}><Bookmark className={'h-4 w-4 '+(desk.saved.includes('book:'+resource.id)?'fill-current':'')}/>{desk.saved.includes('book:'+resource.id)?'Saved':'Save'}</button>}
               </div>

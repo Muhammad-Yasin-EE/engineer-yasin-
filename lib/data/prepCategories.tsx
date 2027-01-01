@@ -50,7 +50,7 @@ export const categoryData: Record<string, any> = {
     ]
   },
   'army': {
-    title: 'Pakistan Army Official Test Hub',
+    title: 'Pakistan Army Preparation Hub',
     description: 'Complete computerized test batteries for PMA Long Course, TCC, LCC, AFNS, Soldier & AMC entries.',
     icon: <Shield className="w-8 h-8 text-emerald-600" />,
     color: 'emerald',
@@ -72,7 +72,7 @@ export const categoryData: Record<string, any> = {
     ]
   },
   'navy': {
-    title: 'Pakistan Navy Official Test Hub',
+    title: 'Pakistan Navy Preparation Hub',
     description: 'Online computerized initial screening tests for PN Cadet, SSC, Marines, and Sailor selections.',
     icon: <Shield className="w-8 h-8 text-indigo-600" />,
     color: 'emerald',
@@ -93,8 +93,8 @@ export const categoryData: Record<string, any> = {
     ]
   },
   'paf': {
-    title: 'Pakistan Air Force (PAF) Official Test Hub',
-    description: 'Official intelligence and academic initial mock tests for GD Pilot, CAE Engineering, Air Defence, and Airmen.',
+    title: 'Pakistan Air Force (PAF) Preparation Hub',
+    description: 'Independent intelligence and academic practice tests for GD Pilot, CAE Engineering, Air Defence, and Airmen.',
     icon: <Shield className="w-8 h-8 text-sky-600" />,
     color: 'emerald',
     headerImageUrl: '/images/exam-paf-bg.jpg',

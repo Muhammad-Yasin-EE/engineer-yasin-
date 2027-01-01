@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Army & Exam Prep Quizzes - Engineer Yasin',
-  description: 'Practice interactive MCQs for PMA Long Course, MDCAT, ECAT, NTS, and CSS. Check your score instantly with our free online preparation tests.',
+  title: 'Armed Forces Initial Test Preparation',
+  description: 'Practice verbal, non-verbal and academic reasoning for Pakistan Army, Navy and Air Force entrance tests. Independent timed mock tests and preparation.',
   openGraph: {
-    title: 'Army & Exam Prep Quizzes - Engineer Yasin',
-    description: 'Practice interactive MCQs for PMA Long Course, MDCAT, ECAT, NTS, and CSS. Check your score instantly with our free online preparation tests.',
+    title: 'Armed Forces Initial Test Preparation',
+    description: 'Practice verbal, non-verbal and academic reasoning for Pakistan Army, Navy and Air Force entrance tests. Independent timed mock tests and preparation.',
     type: 'website',
   }
 }

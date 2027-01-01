@@ -171,7 +171,7 @@ export default function TATPage() {
           </div>
           
           <div className="relative w-full aspect-video bg-black rounded-3xl overflow-hidden shadow-2xl border border-slate-800 animate-in zoom-in-95 duration-500">
-             <Image src={`/images/tat/scene-${imageNumber}.jpg`} alt="TAT Scene" fill className="object-contain" priority />
+             <Image src={`/images/tat/scene-${imageNumber}.jpg`} alt="TAT Scene" fill sizes="(max-width: 640px) 100vw, 720px" className="object-contain" priority />
           </div>
           
           <p className="text-center text-slate-400 font-bold uppercase tracking-widest text-sm animate-pulse">Focus on the image. Identify the hero, situation, and background.</p>
@@ -195,7 +195,7 @@ export default function TATPage() {
                 </div>
               </div>
               <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-gray-200 opacity-60 hover:opacity-100 transition-opacity bg-slate-900">
-                <Image src={`/images/tat/scene-${imageNumber}.jpg`} alt="TAT Scene Ref" fill className="object-contain" />
+                <Image src={`/images/tat/scene-${imageNumber}.jpg`} alt="TAT Scene Ref" fill sizes="(max-width: 640px) 100vw, 720px" className="object-contain" />
               </div>
             </div>
             
@@ -288,7 +288,7 @@ export default function TATPage() {
           <div className="p-6 sm:p-8 space-y-8">
             <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 shadow-sm relative">
                <div className="absolute top-4 right-4 w-16 h-12 rounded-lg overflow-hidden opacity-50 bg-slate-900">
-                  <Image src={`/images/tat/scene-${imageNumber}.jpg`} alt="ref" fill className="object-contain" />
+                  <Image src={`/images/tat/scene-${imageNumber}.jpg`} alt="ref" fill sizes="(max-width: 640px) 100vw, 720px" className="object-contain" />
                </div>
                <h3 className="text-xs font-black text-gray-500 uppercase tracking-widest mb-3">Your Story</h3>
                <p className="text-sm font-medium text-gray-800 italic leading-relaxed whitespace-pre-wrap pr-20">"{story}"</p>

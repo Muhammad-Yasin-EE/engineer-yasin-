@@ -3,7 +3,7 @@ import { Shield } from 'lucide-react'
 export const categoryData: Record<string, any> = {
   'armed-forces': {
     title: 'Pakistan Armed Forces Initial Preparation',
-    description: 'Official online computerized screening preparation for Pakistan Army, Pak Navy, and Pakistan Air Force.',
+    description: 'Independent online computerized screening preparation for Pakistan Army, Pak Navy, and Pakistan Air Force.',
     icon: <Shield className="w-8 h-8 text-emerald-600" />,
     color: 'emerald',
     headerImageUrl: '/images/hero-armed-forces.jpg',

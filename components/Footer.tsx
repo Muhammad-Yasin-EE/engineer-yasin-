@@ -50,6 +50,8 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link href="/pricing" className="hover:text-[#D4AF37] transition-colors">Pricing &amp; Passes</Link></li>
               <li><Link href="/leaderboard" className="hover:text-[#D4AF37] transition-colors">Leaderboard</Link></li>
+              <li><Link href="/blog" className="hover:text-[#D4AF37] transition-colors">Preparation Guides</Link></li>
+              <li><Link href="/practice" className="hover:text-[#D4AF37] transition-colors">Free Skills Practice</Link></li>
               <li><Link href="/about" className="hover:text-[#D4AF37] transition-colors">About &amp; Standards</Link></li>
               <li><Link href="/p/privacy" className="hover:text-[#D4AF37] transition-colors">Privacy Policy</Link></li>
               <li><Link href="/p/terms" className="hover:text-[#D4AF37] transition-colors">Terms of Use</Link></li>

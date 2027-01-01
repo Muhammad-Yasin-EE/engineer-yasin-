@@ -5,6 +5,12 @@ import { armedForcesData } from '@/lib/data/armedForcesData'
 
 export const dynamic = 'force-dynamic'
 
+export async function generateMetadata({ params }: { params: Promise<{ category: string, exam: string }> }) {
+  const { category, exam } = await params
+  const title = armedForcesData[exam]?.title || exam.replace(/-/g, ' ')
+  return { title: `${title} — Mock Tests`, description: `Independent mock test practice for ${title}.`, alternates: { canonical: `/quizzes/${category}/${exam}` } }
+}
+
 export default async function QuizExamListPage(props: { params: Promise<{ category: string, exam: string }> }) {
   const params = await props.params;
   const { category, exam } = params

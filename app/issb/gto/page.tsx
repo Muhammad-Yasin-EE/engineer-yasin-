@@ -63,6 +63,7 @@ export default function GTOHubPage() {
                         src={item.image}
                         alt={item.title}
                         fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
                         className="object-cover"
                       />
                     </div>

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import {
   ArrowRight,
+  BookOpen,
   Shield,
   Brain,
   Users,
@@ -21,6 +22,7 @@ import { readPublishedCms } from '@/lib/cms/store'
 import { defaultSettings } from '@/lib/cms/model'
 import { brand } from '@/lib/data/brand'
 import { Blocks } from '@/components/cms/Blocks'
+import { editorialGuides } from '@/lib/data/editorialGuides'
 
 export const revalidate = 60
 
@@ -370,6 +372,19 @@ export default async function Home() {
               <Blocks blocks={cms.homeBlocks} accent={cms.accent || brand.accent} />
             </div>
           )}
+
+          <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div><h2 className="text-2xl font-black text-[#0A192F]">Learn with original guides</h2><p className="mt-1 text-sm text-slate-600">Independent study methods, explanations and free practice.</p></div>
+              <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-bold text-[#B8212E] hover:underline">All guides <ArrowRight size={16}/></Link>
+            </div>
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              {editorialGuides.filter(g => ['Reasoning','Study planning','ISSB'].includes(g.category)).map(g => <Link key={g.slug} href={`/blog/${g.slug}`} prefetch={false} className="rounded-xl border border-slate-200 p-4 hover:border-emerald-500">
+                <BookOpen className="mb-3 h-5 w-5 text-emerald-700"/><h3 className="font-bold text-[#0A192F]">{g.title}</h3><p className="mt-2 text-sm text-slate-600">{g.summary}</p>
+              </Link>)}
+            </div>
+            <Link href="/practice" className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#0A192F] px-5 py-3 text-sm font-bold text-white">Free original skills practice <ArrowRight size={16}/></Link>
+          </section>
 
           {/* Bottom Pricing / Coaching CTA */}
           <div className="mt-10 rounded-3xl bg-[#0A192F] p-7 sm:p-10 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-slate-800 shadow-xl">

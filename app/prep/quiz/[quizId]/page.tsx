@@ -9,16 +9,16 @@ export async function generateMetadata(
   const { quizId } = await params
   const supabase = await createClient()
   
-  const { data } = await supabase.from('quizzes').select('*').eq('id', quizId).single()
+  const { data } = await supabase.from('quizzes').select('title,description,category').eq('id', quizId).single()
   
   if (!data) {
     return {
-      title: 'ONLINE MOCK PRACTICE TEST | ENGINEER YASIN PORTAL',
+      title: 'Online Mock Practice Test',
       description: 'Take timed interactive online selection mock tests with instant scoring and performance evaluation.',
     }
   }
 
-  const title = `${(data.title || 'Practice Test').toUpperCase()} - LIVE ONLINE MOCK TEST | ENGINEER YASIN`
+  const title = `${data.title || 'Practice Test'} — Online Mock Test`
   const description = data.description || `Attempt this timed interactive multiple-choice question challenge for ${data.category?.toUpperCase() || 'armed forces'} selection with real timer, instant scoring and anti-cheat protection.`
   const url = `https://www.engineeryasin.xyz/prep/quiz/${quizId}`
   
@@ -45,6 +45,7 @@ export async function generateMetadata(
     title,
     description,
     keywords,
+    alternates: { canonical: `/prep/quiz/${quizId}` },
     openGraph: {
       title,
       description,

@@ -1,8 +1,10 @@
 import type { MetadataRoute } from 'next'
 import { brand } from '@/lib/data/brand'
 import { armedForcesData } from '@/lib/data/armedForcesData'
+import { editorialGuides } from '@/lib/data/editorialGuides'
+import { getBlogIndex } from '@/lib/blog/publicPosts'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths = [
@@ -34,6 +36,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/centers/navy',
     '/centers/paf',
     '/about',
+    '/blog',
+    '/practice',
   ]
 
   const entries: MetadataRoute.Sitemap = staticPaths.map((p) => ({
@@ -46,5 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  return entries
+  for (const guide of editorialGuides) entries.push({ url: brand.site + '/blog/' + guide.slug, lastModified: guide.published })
+  for (const post of await getBlogIndex()) if (!editorialGuides.some(g => g.slug === post.slug)) entries.push({ url: brand.site + '/blog/' + encodeURIComponent(post.slug), lastModified: post.created_at })
+  return Array.from(new Map(entries.map(entry => [entry.url, entry])).values())
 }

@@ -3,7 +3,7 @@ import CategoryPage from '@/app/prep/[category]/page'
 export const revalidate = 3600
 
 export async function generateMetadata() {
-  const title = 'JOIN PAKISTAN AIR FORCE (PAF) - Official Test Prep & Career Cards | Engineer Yasin'
+  const title = 'Pakistan Air Force Test Preparation & Selection Guide'
   const description = 'Prepare for GD Pilot, Aeronautical Engineering, Air Defence, Admin & Special Duties, Logistics, IT, Education and Airmen examinations with live timed online mock tests & center selection data.'
   const url = 'https://www.engineeryasin.xyz/paf'
   const image = '/images/exam-paf-bg.jpg'
@@ -11,6 +11,7 @@ export async function generateMetadata() {
   return {
     title,
     description,
+    alternates: { canonical: '/paf' },
     openGraph: {
       title,
       description,

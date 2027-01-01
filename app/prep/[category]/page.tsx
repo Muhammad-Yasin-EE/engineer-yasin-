@@ -8,11 +8,22 @@ import {
 export const revalidate = 60
 
 import { categoryData } from '@/lib/data/prepCategories'
+import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
+
+export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
+  const { category } = await params
+  const data = categoryData[category]
+  if (!data) return { title: 'Preparation category not found', robots: { index: false, follow: false } }
+  const canonical = ['army', 'navy', 'paf'].includes(category) ? `/${category}` : `/prep/${category}`
+  return { title: data.title, description: data.description, alternates: { canonical }, openGraph: { title: data.title, description: data.description, url: canonical } }
+}
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params
   
-  const data = categoryData[category] || categoryData['armed-forces']
+  const data = categoryData[category]
+  if (!data) notFound()
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow flex flex-col gap-10 bg-white text-gray-800">
@@ -30,13 +41,14 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             src={data.headerImageUrl} 
             alt={data.title} 
             fill 
-            priority 
+            priority
+            sizes="(max-width: 768px) 100vw, 1200px"
             className="absolute inset-0 object-cover object-center" 
           />
         )}
         <div className="relative z-20 flex flex-col items-center text-center p-6 sm:p-12 text-white w-full space-y-3">
           <span className="text-[10px] font-black uppercase tracking-widest bg-amber-400/20 text-amber-300 px-4 py-1 rounded-full border border-amber-400/40 shadow-xs backdrop-blur-md">
-            🇵🇰 Official Selection Portal 2026
+            Independent Armed Forces Preparation
           </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white uppercase drop-shadow-lg">
             {data.title}
@@ -54,10 +66,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             ⚡ 3 Standard Test Modules
           </span>
           <h2 className="text-xl sm:text-2xl font-black text-slate-900 uppercase">
-            Official 3-Step Selection Engine
+            Three Core Practice Modules
           </h2>
           <p className="text-xs text-slate-500 font-medium">
-            Every candidate must clear Verbal, Non-Verbal, and Academic tests to pass the computerized initial test.
+            Practice verbal, non-verbal and academic skills. Actual selection requirements vary by course and intake.
           </p>
         </div>
 

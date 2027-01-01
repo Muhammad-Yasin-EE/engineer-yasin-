@@ -32,6 +32,7 @@ export default function HgtPage() {
             src="/images/gto/hgt.jpg"
             alt="Half Group Task (HGT) Teamwork Obstacle"
             fill
+            sizes="(max-width: 768px) 100vw, 1100px"
             className="object-cover hover:scale-[1.01] transition-transform duration-500"
             priority
           />

@@ -31,8 +31,8 @@ export async function generateMetadata({
   const info = armedForcesData[exam]
 
   if (info) {
-    const title = `${info.title.toUpperCase()} - Official Selection Tests & Syllabus | Engineer Yasin`
-    const description = `Prepare for ${info.title} with interactive online mock tests, verbal, non-verbal and academic syllabus, and official selection guidance.`
+    const title = `${info.title} — Selection Test Preparation & Syllabus`
+    const description = `Prepare for ${info.title} with interactive online mock tests, verbal, non-verbal and academic syllabus, and independent preparation guidance. Verify recruitment requirements through the official portal.`
     const image =
       info.branchSlug === 'paf'
         ? '/images/exam-paf-bg.jpg'
@@ -44,6 +44,7 @@ export async function generateMetadata({
     return {
       title,
       description,
+      alternates: { canonical: `/${info.branchSlug}/${exam}` },
       openGraph: {
         title,
         description,
@@ -55,7 +56,7 @@ export async function generateMetadata({
     }
   }
 
-  const displayTitle = `${formatTitle(exam).toUpperCase()} - Armed Forces Test Prep | Engineer Yasin`
+  const displayTitle = `${formatTitle(exam)} — Armed Forces Test Preparation`
   const description = `Access interactive mock tests and preparation guidance for ${formatTitle(exam).toUpperCase()}.`
   const image = '/images/hero-armed-forces.jpg'
   const url = `https://www.engineeryasin.xyz/prep/${category}/${exam}`
@@ -63,6 +64,7 @@ export async function generateMetadata({
   return {
     title: displayTitle,
     description,
+    alternates: { canonical: `/prep/${category}/${exam}` },
     openGraph: {
       title: displayTitle,
       description,
@@ -114,7 +116,7 @@ export default async function ExamPage({
         </Link>
         <div className="relative rounded-3xl overflow-hidden shadow-xl border border-gray-200 min-h-[240px] flex items-center p-8">
           <div className="absolute inset-0 bg-[#0A192F]/85 z-10" />
-          <Image src={headerBg} alt={displayTitle} fill priority className="absolute inset-0 object-cover object-center" />
+          <Image src={headerBg} alt={displayTitle} fill priority sizes="100vw" className="absolute inset-0 object-cover object-center" />
           <div className="relative z-20">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight uppercase drop-shadow-md">
               {displayTitle}
@@ -177,7 +179,7 @@ export default async function ExamPage({
   return (
     <div className="bg-white text-gray-800 pb-20">
       <section className="relative min-h-[300px] sm:min-h-[380px] flex flex-col overflow-hidden">
-        <Image src={headerBg} alt={info.title} fill priority className="object-cover object-center" />
+        <Image src={headerBg} alt={info.title} fill priority sizes="100vw" className="object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-[#0A192F]/65 to-black/30 z-10" />
 
         <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex items-center justify-between">
@@ -189,7 +191,7 @@ export default async function ExamPage({
           </Link>
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-white/10 text-amber-300 border border-amber-400/40 backdrop-blur-md">
             <div className="w-4 h-4 rounded-full overflow-hidden relative">
-              <Image src={branchEmblem} alt={info.branch} fill className="object-contain" />
+              <Image src={branchEmblem} alt={info.branch} fill sizes="16px" className="object-contain" />
             </div>
             {info.branch}
           </div>
@@ -197,7 +199,7 @@ export default async function ExamPage({
 
         <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 mt-auto space-y-2">
           <span className="text-[10px] font-black uppercase tracking-widest text-amber-300 bg-black/60 px-3 py-1 rounded-full border border-amber-400/30 inline-block backdrop-blur-xs">
-            Official Commission Course
+            Commission Course Preparation
           </span>
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight drop-shadow-xl uppercase">
             {info.title}

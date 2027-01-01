@@ -4,6 +4,7 @@ import { createPublicClient } from '@/lib/supabase/public'
 import { ArrowLeft, ArrowRight, Shield, Anchor, Plane, Brain } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
+export const metadata = { title: 'Armed Forces Mock Tests', description: 'Explore practice quizzes for Pakistan Army, Navy, PAF and ISSB.', alternates: { canonical: '/quizzes' } }
 
 export default async function QuizzesHubPage({
   searchParams,

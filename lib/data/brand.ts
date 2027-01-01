@@ -27,6 +27,8 @@ export const primaryLinks = [
 ] as const
 
 export const toolLinks = [
+  { href: '/practice', label: 'Free Skills Practice', desc: 'Original MCQs with answer explanations' },
+  { href: '/blog', label: 'Preparation Guides', desc: 'Independent study and preparation articles' },
   { href: '/prep', label: 'Initial Test Hub', desc: 'Verbal, Non-Verbal & Academic screening' },
   { href: '/flashcards', label: 'ISSB Flashcards', desc: 'Quick revision cards for Psych, GTO & Interview' },
   { href: '/study-planner', label: 'Study Planner', desc: 'Custom countdown plan for Army, Navy & PAF' },

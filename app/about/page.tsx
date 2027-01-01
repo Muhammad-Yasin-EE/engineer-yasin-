@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Shield, Target, CheckCircle2, ArrowRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'About Engineer Yasin | Pakistan Armed Forces Preparation Hub',
+  title: 'About Engineer Yasin',
   description:
     'Independent preparation platform dedicated to Pakistan Army, Pakistan Navy, Pakistan Air Force initial screening tests and ISSB.',
   alternates: { canonical: '/about' },
@@ -51,7 +51,7 @@ export default function AboutPage() {
         <h2 className="text-xl font-black text-[#0A192F]">Standards &amp; Disclaimer</h2>
         <ul className="space-y-2 text-sm text-slate-700">
           {[
-            'All practice questions and mock exams are independently prepared for training purposes.',
+            'Practice material is intended for training; original editorial guides and the free skills practice are not official or recalled examination papers.',
             'This platform is not officially affiliated with Pakistan Army, Pakistan Navy, Pakistan Air Force, or ISSB.',
             'Always verify official registration dates, eligibility criteria, and roll number slips on the respective official Armed Forces websites.',
           ].map((line) => (
@@ -63,6 +63,11 @@ export default function AboutPage() {
         </ul>
       </section>
 
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 space-y-3">
+        <h2 className="text-xl font-black text-[#0A192F]">Editorial standards</h2>
+        <p className="text-sm leading-relaxed text-slate-700">We publish original practice explanations, label simulations as practice rather than actual exams, and link to official recruitment sources for changing requirements. We do not guarantee selection or claim access to confidential test papers.</p>
+        <Link href="/blog" className="inline-flex text-sm font-bold text-[#B8212E] hover:underline">Read the preparation guides</Link>
+      </section>
       <div className="flex flex-wrap gap-3">
         <Link
           href="/prep"

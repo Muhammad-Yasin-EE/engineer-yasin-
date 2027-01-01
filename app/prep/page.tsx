@@ -3,6 +3,8 @@ import { ShieldCheck, FileText, ArrowRight, BookMarked, Brain, Award, Sparkles, 
 
 export const revalidate = 60
 
+export const metadata = { title: 'Armed Forces Initial Test Hub', description: 'Practice verbal, non-verbal and academic reasoning with independent timed preparation tools.', alternates: { canonical: '/prep' } }
+
 export default function PrepDashboard() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow flex flex-col gap-10 bg-white text-slate-800">

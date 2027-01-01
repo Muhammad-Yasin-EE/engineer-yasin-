@@ -2,6 +2,14 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function middleware(request: NextRequest) {
+  // Anonymous public visitors do not need a network request to refresh an absent session.
+  // Admin routes always keep the full auth + role check below.
+  const adminRoute = request.nextUrl.pathname === '/admin' || request.nextUrl.pathname.startsWith('/admin/')
+  const hasSessionCookie = request.cookies.getAll().some(({ name }) =>
+    /^sb-.+-auth-token(?:\.\d+)?$/.test(name)
+  )
+  if (!adminRoute && !hasSessionCookie) return NextResponse.next({ request })
+
   let supabaseResponse = NextResponse.next({
     request,
   })
@@ -38,7 +46,7 @@ export async function middleware(request: NextRequest) {
   }
 
   // Protect admin routes
-  if (request.nextUrl.pathname === '/admin' || request.nextUrl.pathname.startsWith('/admin/')) {
+  if (adminRoute) {
     if (!user) {
       const loginUrl = new URL('/login', request.url)
       loginUrl.searchParams.set('return_to', request.nextUrl.pathname + request.nextUrl.search)

@@ -1,117 +1,34 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import { createAdminClient } from '@/lib/supabase/admin'
-import { FileText, ArrowRight, Calendar, User, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpen } from 'lucide-react'
+import { editorialGuides } from '@/lib/data/editorialGuides'
+import { getBlogIndex } from '@/lib/blog/publicPosts'
 
-export const revalidate = 60
-
+export const revalidate = 300
+export const metadata: Metadata = {
+  title: 'Armed Forces Preparation Guides',
+  description: 'Independent, original study guides for Pakistan Army, Navy, PAF and ISSB. Learn reasoning, test preparation and practical study routines.',
+  alternates: { canonical: '/blog' },
+  openGraph: { title: 'Armed Forces Preparation Guides', description: 'Original practical preparation guides for Pakistani candidates.', url: '/blog' },
+}
 export default async function BlogDirectoryPage() {
-  let posts: any[] = []
-  let errorMsg = null
-
-  try {
-    const supabase = createAdminClient()
-    const { data, error } = await supabase
-      .from('blog_posts')
-      .select('*')
-      .order('created_at', { ascending: false })
-
-    if (error) throw error
-    posts = data || []
-  } catch (err: any) {
-    console.error('Fetch Blog Posts Error:', err)
-    errorMsg = 'Could not load blog posts. Database connection error.'
-  }
-
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow bg-white text-[#222222] space-y-8">
-      
-      {/* Header */}
-      <div className="border-b border-gray-150 pb-6">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#B8212E]/5 border border-[#B8212E]/10 text-[#B8212E] text-[10px] font-bold uppercase tracking-wider mb-2">
-          <Sparkles className="w-3.5 h-3.5" />
-          Armed Forces Updates & Guides
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0A192F] tracking-tight">
-          Latest Forces Guides &amp; Announcements
-        </h1>
-        <p className="text-xs sm:text-sm text-gray-500 mt-1">
-          Read preparation tips, selection guides, course announcements, and ISSB advice for Army, Navy &amp; PAF.
-        </p>
-      </div>
-
-      {errorMsg && (
-        <div className="p-4 bg-rose-50 border border-rose-100 text-rose-600 text-xs rounded-none">
-          {errorMsg}
-        </div>
-      )}
-
-      {posts.length === 0 ? (
-        <div className="py-20 bg-gray-50 border border-gray-200 border-dashed rounded-none flex flex-col items-center justify-center text-gray-400 text-center p-6">
-          <FileText className="w-12 h-12 mb-3 opacity-30 text-gray-500" />
-          <h3 className="text-base font-bold text-gray-700">No Blog Posts Yet</h3>
-          <p className="text-xs text-gray-400 mt-0.5 max-w-xs">We haven't published any guidelines yet. Career updates will follow soon.</p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {posts.map((post) => {
-            const hasCover = post.cover_url && !post.cover_url.includes('placeholder')
-            
-            return (
-              <div 
-                key={post.id} 
-                className="group bg-white border border-gray-200 rounded-none overflow-hidden hover:border-[#B8212E]/40 hover:shadow-[0_8px_20px_rgba(0,0,0,0.03)] hover:-translate-y-0.5 transition-all flex flex-col h-full"
-              >
-                {/* Cover visual */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-50 border-b border-gray-100">
-                  {hasCover ? (
-                    <img 
-                      src={post.cover_url} 
-                      alt={post.title} 
-                      className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-[#7f1d1d] to-[#450a0a] flex items-center justify-center p-6 text-center">
-                      <FileText className="w-8 h-8 text-red-200 opacity-40" />
-                    </div>
-                  )}
-                </div>
-
-                {/* Metadata details */}
-                <div className="p-5 flex flex-col flex-grow space-y-3">
-                  <div className="flex items-center gap-3 text-[10px] text-gray-405 font-bold uppercase tracking-wider">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-[#B8212E]" />
-                      {new Date(post.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
-                    </span>
-                    <span>&bull;</span>
-                    <span className="flex items-center gap-1">
-                      <User className="w-3.5 h-3.5 text-[#B8212E]" />
-                      By Admin
-                    </span>
-                  </div>
-
-                  <h3 className="font-bold text-gray-800 text-base group-hover:text-[#B8212E] transition-colors line-clamp-2 leading-snug">
-                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                  </h3>
-
-                  <p className="text-xs text-gray-400 line-clamp-3 font-semibold leading-relaxed">
-                    {post.summary}
-                  </p>
-
-                  <Link 
-                    href={`/blog/${post.slug}`} 
-                    className="mt-auto pt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#B8212E] hover:text-[#D62636] transition-colors w-fit"
-                  >
-                    Read Full Article
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                  </Link>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      )}
-
+  const saved = await getBlogIndex()
+  const posts = [...editorialGuides.map(g => ({ slug:g.slug,title:g.title,summary:g.summary,category:g.category,date:g.published })), ...saved.filter(p => !editorialGuides.some(g => g.slug === p.slug)).map(p => ({slug:p.slug,title:p.title,summary:p.summary,category:'Campus & preparation',date:p.created_at}))]
+  return <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <header className="mb-8 max-w-3xl">
+      <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0A192F]">Preparation guides</h1>
+      <p className="mt-3 text-base leading-relaxed text-slate-600">Original learning resources for Army, Navy, Air Force and ISSB candidates. Start with your chosen entry or build a study routine.</p>
+      <Link href="/practice" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#0A192F] px-5 py-3 font-bold text-white">Try free original practice <ArrowRight size={17}/></Link>
+    </header>
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map(post => <article key={post.slug} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-emerald-400">
+        <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-emerald-700"><BookOpen size={17}/>{post.category}</div>
+        <h2 className="text-lg font-black leading-snug text-[#0A192F]"><Link href={`/blog/${post.slug}`} prefetch={false}>{post.title}</Link></h2>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{post.summary}</p>
+        <time className="mt-4 text-xs text-slate-500" dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-PK',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Karachi'})}</time>
+        <Link href={`/blog/${post.slug}`} prefetch={false} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#B8212E] hover:underline">Read guide <ArrowRight size={16}/></Link>
+      </article>)}
     </div>
-  )
+    <p className="mt-8 text-sm text-slate-600">Independent training material. Verify current recruitment dates and eligibility with official sources. <Link href="/about" className="font-bold hover:underline">Our editorial standards.</Link></p>
+  </div>
 }

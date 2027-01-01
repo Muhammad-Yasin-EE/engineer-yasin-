@@ -33,6 +33,7 @@ export default function PgtPage() {
             src="/images/gto/pgt.jpg"
             alt="Progressive Group Task (PGT) Field Obstacles"
             fill
+            sizes="(max-width: 768px) 100vw, 1100px"
             className="object-cover hover:scale-[1.01] transition-transform duration-500"
             priority
           />

@@ -6,6 +6,13 @@ import { notFound } from 'next/navigation'
 
 export const dynamic = 'force-dynamic'
 
+export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
+  const { category } = await params
+  const data = categoryData[category]
+  if (!data) return { title: 'Quiz category not found', robots: { index: false, follow: false } }
+  return { title: `${data.title} — Practice Quizzes`, description: data.description, alternates: { canonical: `/quizzes/${category}` } }
+}
+
 export default async function QuizCategoryPage(props: { params: Promise<{ category: string }> }) {
   const params = await props.params;
   const { category } = params
@@ -13,14 +20,7 @@ export default async function QuizCategoryPage(props: { params: Promise<{ catego
   // Reuse the beautiful data from prep categories
   const data = categoryData[category]
   
-  if (!data) {
-    return (
-      <div className="py-20 text-center">
-        <h2 className="text-2xl font-bold">Quiz Category not found</h2>
-        <Link href="/quizzes" className="text-[#B8212E] hover:underline mt-4 inline-block">Return to Quizzes Hub</Link>
-      </div>
-    )
-  }
+  if (!data) notFound()
 
   const colorClass = data.color === 'emerald' ? 'bg-emerald-50 border-emerald-200' : 
                      data.color === 'blue' ? 'bg-blue-50 border-blue-200' : 
@@ -36,7 +36,7 @@ export default async function QuizCategoryPage(props: { params: Promise<{ catego
       {data.headerImageUrl ? (
         <div className="relative rounded-md overflow-hidden shadow-sm border border-gray-200 min-h-[250px] sm:min-h-[300px] flex items-center justify-center">
           <div className="absolute inset-0 bg-[#0A192F]/80 z-10 mix-blend-multiply"></div>
-          <Image src={data.headerImageUrl} alt={data.title} fill priority className="absolute inset-0 object-cover object-top" />
+          <Image src={data.headerImageUrl} alt={data.title} fill priority sizes="(max-width: 768px) 100vw, 1200px" className="absolute inset-0 object-cover object-top" />
           <div className="relative z-20 flex flex-col items-center text-center p-8 sm:p-14 text-white w-full">
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 drop-shadow-lg text-white">
               {data.title.replace('Career Cards', 'Quiz Hub').replace('Preparation', 'Quizzes')}
@@ -67,7 +67,7 @@ export default async function QuizCategoryPage(props: { params: Promise<{ catego
             <div className="flex items-center gap-3 mb-6 border-b border-gray-150 pb-3">
               {subgroup.iconUrl ? (
                 <div className="w-10 h-10 shrink-0 bg-white rounded-full flex items-center justify-center shadow-sm border border-gray-100 overflow-hidden p-1 relative">
-                  <img src={subgroup.iconUrl} alt={subgroup.name} className="w-full h-full object-contain p-1" />
+                  <img src={subgroup.iconUrl} alt={subgroup.name} loading="lazy" decoding="async" className="w-full h-full object-contain p-1" />
                 </div>
               ) : (
                 <Target className="w-6 h-6 text-[#B8212E]" />

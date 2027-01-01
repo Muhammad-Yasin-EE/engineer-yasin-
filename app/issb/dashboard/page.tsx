@@ -117,6 +117,7 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      <div className="max-w-7xl mx-auto px-4"><LocalPracticeHistory/></div>
       {totalTests === 0 ? (
         <div className="max-w-7xl mx-auto px-4 py-16 text-center">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-200 mb-4">
@@ -127,7 +128,7 @@ export default function DashboardPage() {
           <button onClick={() => router.push('/issb')} className="bg-[#B8212E] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#961a25] transition-colors">Start Practicing</button>
         </div>
       ) : (
-        <div className="max-w-7xl mx-auto px-4"><LocalPracticeHistory/></div><div className="max-w-7xl mx-auto px-4 py-8">
+        <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
             
             {/* Radar Chart: Officer Like Qualities */}
@@ -136,9 +137,9 @@ export default function DashboardPage() {
                 <div>
                   <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
                     <Target className="w-5 h-5 text-indigo-600" />
-                    OLQs Profile
+                    Legacy evaluation summary
                   </h3>
-                  <p className="text-xs text-slate-500">Estimated Officer Like Qualities based on tests</p>
+                  <p className="text-xs text-slate-500">Historical scores from the previous system; not validated personality measures.</p>
                 </div>
               </div>
               <div className="h-[300px] w-full">

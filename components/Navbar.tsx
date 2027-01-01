@@ -3,10 +3,11 @@
 import { useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { Menu, X, Shield, ChevronDown, LogOut, UserRound, ShoppingCart } from 'lucide-react'
+import { Menu, X, ChevronDown, LogOut, UserRound, ShoppingCart } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { useSiteCms } from './cms/SiteCmsProvider'
 import { useCart } from '@/lib/context/CartContext'
+import BrandMark from './BrandMark'
 import { brand, primaryLinks, toolLinks } from '@/lib/data/brand'
 
 export default function Navbar() {
@@ -88,18 +89,12 @@ export default function Navbar() {
         <div className="flex h-16 min-w-0 items-center justify-between gap-3">
           {/* Brand */}
           <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2.5 group">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#0A192F] text-[#D4AF37] border border-[#D4AF37]/30 shadow-sm">
-              {cms?.logo && cms.logo !== '/logo.jpg' ? (
-                <img src={cms.logo} alt="" width={36} height={36} className="h-full w-full object-cover" />
-              ) : (
-                <Shield className="h-5 w-5" />
-              )}
-            </div>
+            <BrandMark logo={cms?.logo} className="h-10 w-10" />
             <div className="min-w-0">
-              <p className="truncate text-sm sm:text-base font-black leading-tight text-[#0A192F] group-hover:text-[#B8212E] transition-colors">
+              <p className="truncate text-sm sm:text-base font-black uppercase tracking-tight leading-tight text-[#0A192F] group-hover:text-[#B8212E] transition-colors">
                 {cms?.brandName || brand.name}
               </p>
-              <p className="truncate text-[10px] font-semibold text-slate-500 leading-tight">
+              <p className="truncate text-[10px] font-semibold uppercase tracking-wide text-slate-600 leading-tight">
                 {cms?.tagline || 'Armed Forces Prep'}
               </p>
             </div>

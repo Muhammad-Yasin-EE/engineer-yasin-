@@ -66,6 +66,7 @@ export default function RootLayout({
         name: brand.name,
         url: brand.site,
         description: brand.description,
+        logo: brand.site + brand.logo,
       },
       {
         '@type': 'WebSite',

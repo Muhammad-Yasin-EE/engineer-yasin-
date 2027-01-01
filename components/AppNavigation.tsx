@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { Shield } from 'lucide-react'
+import BrandMark from './BrandMark'
 import { useSiteCms } from './cms/SiteCmsProvider'
 import { isAuthPage } from '@/lib/data/authFlow'
 import dynamic from 'next/dynamic'
@@ -23,10 +23,8 @@ export function AppHeader() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link href="/" className="flex min-w-0 items-center gap-2 font-black text-[#0A192F]">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0A192F] text-[#D4AF37]">
-              <Shield className="h-5 w-5" />
-            </span>
-            <span className="truncate">{cms?.brandName || 'Engineer Yasin'}</span>
+            <BrandMark logo={cms?.logo} className="h-10 w-10" />
+            <span className="truncate uppercase tracking-tight">{cms?.brandName || 'Engineer Yasin'}</span>
           </Link>
           <Link
             href="/"

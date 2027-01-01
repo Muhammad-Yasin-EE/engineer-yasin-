@@ -1,5 +1,6 @@
 export const brand = {
   name: 'Engineer Yasin',
+  logo: '/brand-mark.png',
   tagline: 'Pakistan Armed Forces Preparation Hub',
   title: 'Prepare for Pakistan Armed Forces',
   description:

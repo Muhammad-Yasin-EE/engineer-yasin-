@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Shield } from 'lucide-react'
+import BrandMark from './BrandMark'
 import { useSiteCms } from './cms/SiteCmsProvider'
 import { brand } from '@/lib/data/brand'
 
@@ -13,10 +13,11 @@ export default function Footer() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-2.5 text-lg font-black text-white">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-[#D4AF37] border border-[#D4AF37]/30">
-                <Shield className="h-4 w-4" />
+              <BrandMark logo={cms?.logo} className="h-11 w-11" />
+              <span className="flex min-w-0 flex-col">
+                <span className="font-black uppercase tracking-tight leading-tight">{cms?.brandName || brand.name}</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-300">Armed Forces Prep</span>
               </span>
-              {cms?.brandName || brand.name}
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
               {cms?.footerText || brand.footer}

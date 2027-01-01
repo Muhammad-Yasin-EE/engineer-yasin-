@@ -8,7 +8,7 @@ import { chatWithISSBPsychologist } from '@/app/actions/ai-interview'
 
 export default function AIInterviewPage() {
   const [messages, setMessages] = useState<{ role: 'user' | 'model', content: string }[]>([
-    { role: 'model', content: 'Welcome to the ISSB Psychological Assessment Assessment. I am the virtual psychologist. Please enter your name and a brief introduction to begin your interview.' }
+    { role: 'model', content: 'Welcome to the ISSB Psychological Assessment. I am the virtual psychologist. Please enter your name and a brief introduction to begin your interview.' }
   ])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -66,7 +66,7 @@ export default function AIInterviewPage() {
             <BrainCircuit className="w-5 h-5 text-white" />
           </div>
           <div className="flex flex-col justify-center">
-            <span className="font-black text-sm uppercase tracking-wider leading-none mb-1 text-[#0A192F]">Psychologist</span>
+            <h1 className="font-black text-sm uppercase tracking-wider leading-none mb-1 text-[#0A192F]">Psychologist</h1>
             <span className="text-[10px] text-emerald-500 font-bold uppercase tracking-widest leading-none flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Active
             </span>

@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'ISSB Word Association Test — Timed Practice',
   description: 'Practice independent ISSB-style Word Association exercises online with 10-second automatic timer, audio buzzers, and expert psychological assessment guidance for Pakistan Army, Navy & Air Force selection.',
+  alternates: { canonical: '/issb/wat' },
   openGraph: {
     title: 'ISSB Word Association Test — Timed Practice',
     description: 'Practice independent ISSB-style Word Association exercises online with 10-second automatic timer, audio buzzers, and expert psychological assessment guidance for Pakistan Army, Navy & Air Force selection.',

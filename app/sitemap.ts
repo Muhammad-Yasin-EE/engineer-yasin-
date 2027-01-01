@@ -19,6 +19,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/issb/mock-exam',
     '/issb/ranks',
     '/issb/coaching',
+    '/issb/wat',
+    '/issb/sct-eng',
+    '/issb/sct-urdu',
+    '/issb/tat',
+    '/issb/srt',
+    '/issb/sd',
+    '/issb/pointer-story',
+    '/issb/ct',
+    '/issb/dp-interview',
+    '/issb/fgt',
+    '/issb/gd-topics',
+    '/issb/gpe',
+    '/issb/hgt',
+    '/issb/obstacles',
+    '/issb/pgt',
+    '/issb/snake-race',
     '/prep',
     '/prep/armed-forces',
     '/quizzes',
@@ -45,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }))
 
   for (const [slug, info] of Object.entries(armedForcesData)) {
-    if (info.branchSlug) {
+    if (['army', 'navy', 'paf'].includes(info.branchSlug ?? '')) {
       entries.push({ url: `${brand.site}/${info.branchSlug}/${slug}` })
     }
   }

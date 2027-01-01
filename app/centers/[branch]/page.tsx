@@ -277,3 +277,12 @@ export default async function CentersBranchPage({ params }: { params: Promise<{ 
     </div>
   )
 }
+
+export async function generateMetadata({ params }: { params: Promise<{ branch: string }> }) {
+  const { branch } = await params
+  const info = centersDatabase[branch]
+  if (!info) return { robots: { index: false, follow: false } }
+  const title = info.shortTitle + ' Selection and Recruitment Centers'
+  const description = 'Find recruitment center directory information and confirm current details with the official recruitment portal.'
+  return { title, description, alternates: { canonical: `/centers/${branch}` }, openGraph: { title, description, url: `/centers/${branch}` } }
+}

@@ -9,6 +9,16 @@ const branches = {
   paf: { title: 'Pakistan Air Force', key: 'airForce' },
 } as const
 
+export async function generateMetadata({ params }: { params: Promise<{branch:string}> }) {
+  const { branch: requested } = await params
+  const branch = ({ 'pak-army': 'army', 'pak-navy': 'navy', 'pak-paf': 'paf' } as Record<string, string>)[requested] ?? requested
+  const info = branches[branch as keyof typeof branches]
+  if (!info) return { robots: { index: false, follow: false } }
+  const title = `${info.title} Officer Ranks`
+  const description = `Review ${info.title} commissioned officer ranks for general knowledge and independent selection preparation.`
+  return { title, description, alternates: { canonical: `/ranks/${branch}` }, openGraph: { title, description, url: `/ranks/${branch}` } }
+}
+
 export default async function BranchRanks({params}: {params: Promise<{branch:string}>}) {
   const {branch: requestedBranch} = await params
   const legacyBranches: Record<string, string> = { 'pak-army': 'army', 'pak-navy': 'navy', 'pak-paf': 'paf' }

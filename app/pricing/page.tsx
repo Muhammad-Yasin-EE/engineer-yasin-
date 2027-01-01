@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Check, MessageCircle, ArrowLeft } from 'lucide-react'
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = {title: 'Preparation plans'}
+export const metadata: Metadata = { title: 'Preparation Plans', description: 'Compare the free and premium independent preparation plans and evaluation access.', alternates: { canonical: '/pricing' }, openGraph: { title: 'Preparation Plans', url: '/pricing' } }
 const plans = [
   {name:'Free',amount:'0',period:'Basic access',features:['Timed mock practice','Study resources','Limited AI evaluations'], href:'/signup',cta:'Create account', featured:false},
   {name:'Weekly Pass',amount:'550',period:'7 days',features:['Unlimited plan evaluations','ISSB psychology and GTO practice','Interview preparation'],href:'https://wa.me/923116826552?text='+encodeURIComponent('Assalam o Alaikum! I would like details about the Weekly Pro Pass.'),cta:'Ask about weekly pass',featured:false},

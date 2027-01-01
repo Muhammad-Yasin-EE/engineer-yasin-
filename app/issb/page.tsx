@@ -1,9 +1,7 @@
 "use client";
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { createClient } from '@/lib/supabase/client';
 import AuthGateButton from '@/components/AuthGateButton';
 import IssbTimelineExplorer from '@/components/IssbTimelineExplorer';
 
@@ -290,25 +288,8 @@ const colorMap: Record<string, { bg: string; border: string; text: string; badge
 };
 
 export default function ISSBPage() {
-  const [user, setUser] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'info' | 'free' | 'coaching'>('info');
   const [selectedProgram, setSelectedProgram] = useState<CoachingProgram | null>(null);
-  const router = useRouter();
-
-  useEffect(() => {
-    async function checkUser() {
-      const supabase = createClient();
-      const { data: { user } } = await supabase.auth.getUser();
-      setUser(user);
-      setLoading(false);
-    }
-    checkUser();
-  }, []);
-
-  if (loading) {
-    return <div className="flex items-center justify-center min-h-screen bg-white text-gray-800 font-medium">Loading...</div>;
-  }
 
   return (
     <div className="bg-white text-gray-800 pb-24 font-sans">
@@ -319,6 +300,7 @@ export default function ISSBPage() {
           alt="ISSB Pakistan Inter Services Selection Board"
           fill
           priority
+          sizes="100vw"
           className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A192F]/85 via-[#0A192F]/75 to-[#0A192F]/95 z-10" />
@@ -337,9 +319,9 @@ export default function ISSBPage() {
       </section>
 
       {/* ── Tabs Navigation Bar ───────────────────────────────────────────── */}
-      <div className="sticky top-16 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+      <div className="sticky top-[89px] sm:top-[105px] z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center sm:justify-start gap-2 sm:gap-3 py-3 overflow-x-auto no-scrollbar">
+          <div className="flex items-center justify-start gap-2 sm:gap-3 py-3 overflow-x-auto no-scrollbar">
             
             <button
               onClick={() => setActiveTab('info')}

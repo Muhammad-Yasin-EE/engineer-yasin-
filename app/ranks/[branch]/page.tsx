@@ -4,14 +4,16 @@ import { ArrowLeft, Shield, ArrowRight } from 'lucide-react'
 import { militaryEquivalentRanks } from '@/lib/data/issbPrepData'
 
 const branches = {
-  'pak-army': { title: 'Pakistan Army', key: 'army' },
-  'pak-navy': { title: 'Pakistan Navy', key: 'navy' },
-  'pak-paf': { title: 'Pakistan Air Force', key: 'airForce' },
+  army: { title: 'Pakistan Army', key: 'army' },
+  navy: { title: 'Pakistan Navy', key: 'navy' },
+  paf: { title: 'Pakistan Air Force', key: 'airForce' },
 } as const
 
 export default async function BranchRanks({params}: {params: Promise<{branch:string}>}) {
-  const {branch} = await params
-  if (!(branch in branches)) notFound()
+  const {branch: requestedBranch} = await params
+  const legacyBranches: Record<string, string> = { 'pak-army': 'army', 'pak-navy': 'navy', 'pak-paf': 'paf' }
+  const branch = Object.prototype.hasOwnProperty.call(legacyBranches, requestedBranch) ? legacyBranches[requestedBranch] : requestedBranch
+  if (!Object.prototype.hasOwnProperty.call(branches, branch)) notFound()
   const selected = branches[branch as keyof typeof branches]
   return <main className="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-8">
     <Link href="/" className="inline-flex items-center gap-2 text-sm text-slate-600 font-semibold"><ArrowLeft size={16}/> Home</Link>

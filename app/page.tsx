@@ -233,7 +233,7 @@ export default async function Home() {
               className={`group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl ${branch.borderHover} flex flex-col`}
             >
               <div className={`h-1.5 w-full ${branch.topBar}`} />
-              <div className="relative h-44 w-full overflow-hidden bg-slate-100"><Image src={branch.cover} alt={`${branch.name} preparation illustration`} fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100"><Image src={branch.cover} alt={`${branch.name} preparation illustration`} fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover object-top group-hover:scale-105 transition-transform duration-500" /></div>
               <div className="p-6 flex flex-col flex-1 items-center text-center">
                 <div className="relative h-16 w-16 rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm mb-4">
                   <Image
@@ -284,7 +284,7 @@ export default async function Home() {
                 href={href}
                 className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-all hover:border-[#B8212E] hover:bg-white hover:shadow-md flex flex-col"
               >
-                <div className="relative h-36 w-full rounded-xl overflow-hidden bg-slate-100 mb-4"><Image src={image} alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 mb-4"><Image src={image} alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${accent}`}>
                     <Icon className="h-5 w-5" />

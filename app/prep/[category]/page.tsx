@@ -78,7 +78,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           {/* Section 1 Card */}
           <div className="p-5 rounded-2xl bg-white border-2 border-emerald-200 shadow-xs space-y-3 flex flex-col justify-between group">
             <div className="space-y-2">
-              <div className="relative h-28 w-full overflow-hidden rounded-xl bg-slate-100 mb-3"><Image src="/images/cards-v2/verbal.webp" alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+              <div className="relative aspect-[16/8] w-full overflow-hidden rounded-xl bg-slate-100 mb-3"><Image src="/images/cards-v2/verbal.webp" alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover object-top group-hover:scale-105 transition-transform duration-500" /></div>
               <div className="flex items-center justify-between">
                 <span className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-sm">🧠</span>
                 <span className="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 uppercase">84 MCQs | 30m</span>
@@ -92,7 +92,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           {/* Section 2 Card */}
           <div className="p-5 rounded-2xl bg-white border-2 border-[#B8212E]/40 shadow-xs space-y-3 flex flex-col justify-between group">
             <div className="space-y-2">
-              <div className="relative h-28 w-full overflow-hidden rounded-xl bg-slate-100 mb-3"><Image src="/images/cards-v2/nonverbal.webp" alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+              <div className="relative aspect-[16/8] w-full overflow-hidden rounded-xl bg-slate-100 mb-3"><Image src="/images/cards-v2/nonverbal.webp" alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
               <div className="flex items-center justify-between">
                 <span className="w-8 h-8 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center font-black text-sm">🧩</span>
                 <span className="text-[10px] font-black text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200 uppercase">64 Shapes | 30m</span>
@@ -106,7 +106,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           {/* Section 3 Card */}
           <div className="p-5 rounded-2xl bg-white border-2 border-indigo-200 shadow-xs space-y-3 flex flex-col justify-between group">
             <div className="space-y-2">
-              <div className="relative h-28 w-full overflow-hidden rounded-xl bg-slate-100 mb-3"><Image src="/images/cards-v2/academic.webp" alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
+              <div className="relative aspect-[16/8] w-full overflow-hidden rounded-xl bg-slate-100 mb-3"><Image src="/images/cards-v2/academic.webp" alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
               <div className="flex items-center justify-between">
                 <span className="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center font-black text-sm">📚</span>
                 <span className="text-[10px] font-black text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200 uppercase">50 MCQs | 25m</span>

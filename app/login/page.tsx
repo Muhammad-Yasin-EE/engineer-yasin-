@@ -90,7 +90,7 @@ export default function LoginPage() {
       <div className="flex justify-end"><Link href="/forgot-password" className={authLink+' py-2 text-sm'}>Forgot password?</Link></div>
       <button type="submit" disabled={loading} className={authButton}>{loading?'Signing in…':'Sign in'}</button>
     </form>
-    <button type="button" disabled={loading} onClick={handleGoogleLogin} className="min-h-12 w-full rounded-xl border border-slate-300 px-4 py-3 font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50">Continue with Google</button>
+    {process.env.NEXT_PUBLIC_ENABLE_GOOGLE_SIGN_IN === 'true' && <button type="button" disabled={loading} onClick={handleGoogleLogin} className="min-h-12 w-full rounded-xl border border-slate-300 px-4 py-3 font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50">Continue with Google</button>}
     <p className="text-sm text-slate-600">New here? <Link className={authLink} href={`/signup?return_to=${encodeURIComponent(returnTo)}`}>Create an account</Link></p>
   </AuthCard>
 }

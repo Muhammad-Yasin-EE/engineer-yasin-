@@ -51,7 +51,7 @@ export default function SignupPage() {
       } else {
         setMessage({
           type: 'success',
-          text: 'Check your email for verification instructions. If you already have an account, sign in or request a password reset.'
+          text: 'Check your inbox and spam folder for the verification email. Open the confirmation link in the same browser. If you already have an account, sign in or request a password reset.'
         })
         setName('')
         setEmail('')

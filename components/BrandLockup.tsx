@@ -10,17 +10,17 @@ type Props = {
 
 /** Full approved artwork; older default CMS paths also use the new lockup. */
 export default function BrandLockup({ logo, name, tagline, footer = false }: Props) {
-  const isDefault = !logo || ['/logo.jpg', brand.logo, brand.logoLockup].includes(logo)
+  const isDefault = !logo || ['/logo.jpg', '/brand-mark.png', '/brand-lockup.webp', brand.logo, brand.logoLockup].includes(logo)
   if (isDefault) {
     return (
       <img
         src={brand.logoLockup}
-        alt="Engineer Yasin — Armed Forces Prep"
-        width={768}
+        alt="Engineer Yasin — Education & Career Guidance"
+        width={512}
         height={512}
         className={footer
-          ? 'h-auto w-64 max-w-full rounded-lg bg-white object-contain'
-          : 'h-auto max-h-[84px] w-[126px] max-w-full object-contain sm:max-h-[100px] sm:w-[150px]'}
+          ? 'h-auto w-48 max-w-full rounded-lg bg-white object-contain sm:w-52'
+          : 'h-[80px] w-[80px] max-w-full shrink-0 object-contain sm:h-[96px] sm:w-[96px]'}
       />
     )
   }

@@ -272,3 +272,659 @@ export const dpInterviewQuestions = {
     { q: "In a team command task, if your senior supervisor gives an order that conflicts with field safety guidelines, how do you handle it?", focus: "Respectful assertive communication, military chain-of-command discipline, tactical caution." }
   ]
 }
+
+// Original independent practice prompts. Use genuine personal examples, not memorized claims.
+pointerStoryPrompts.push(...[
+  "On the morning of the science exhibition, Ayesha found that the model she had spent six weeks preparing no longer responded to its controls...",
+  "During a community health information session, Hamza discovered that many visitors could not read the printed instructions...",
+  "While returning from a college competition, the team's vehicle stopped on an unfamiliar road and the group had only one charged phone...",
+  "With twenty minutes left before a group presentation, Zain realized two teammates had prepared contradictory conclusions...",
+  "At the local library, Sara noticed that a younger student was returning books without understanding the material...",
+  "On the first day of his internship, Bilal found an inconsistency in a report his supervisor was about to submit...",
+  "After several days of heavy rain, a youth club arrived at its planned venue to find the ground unsuitable...",
+  "During a university debate, Fatima heard a convincing argument that challenged the position she had prepared...",
+  "An hour before distributing donated supplies, Hassan discovered that the inventory did not match the registration list...",
+  "While organizing a neighbourhood sports day, Mariam learned that one participant could not use the planned route...",
+  "The morning of his interview, Ali received two important messages requiring his attention at the same time...",
+  "At the end of a difficult team project, Nida noticed that a member who had contributed quietly was missing from the credits..."
+])
+selfDescriptionTemplates.push(...[
+  {
+    "category": "Parents — reliability",
+    "sample": "Recall a recent family responsibility. What did you do consistently, what feedback did you receive, and what would you improve?"
+  },
+  {
+    "category": "Parents — expectations",
+    "sample": "Describe a realistic expectation your family has of you, one point of disagreement, and how you discuss it respectfully."
+  },
+  {
+    "category": "Parents — independence",
+    "sample": "Give an example of an independent decision and how you balanced it with advice from home."
+  },
+  {
+    "category": "Teachers — feedback",
+    "sample": "Choose a specific teacher's feedback. Explain what prompted it, how you responded, and what changed."
+  },
+  {
+    "category": "Teachers — learning",
+    "sample": "Identify a subject that challenged you. Describe your study method, evidence of progress, and one remaining weakness."
+  },
+  {
+    "category": "Teachers — teamwork",
+    "sample": "Recall a class assignment where your role changed. How might the teacher describe your contribution and areas to improve?"
+  },
+  {
+    "category": "Friends — trust",
+    "sample": "Describe a time a friend depended on you. What did you deliver, and what could you handle better next time?"
+  },
+  {
+    "category": "Friends — disagreement",
+    "sample": "Recall a genuine disagreement. How did you listen, express your view, and repair the relationship if needed?"
+  },
+  {
+    "category": "Friends — inclusion",
+    "sample": "How do your friends describe your behavior with quieter group members? Provide a concrete example."
+  },
+  {
+    "category": "Rivals — fair competition",
+    "sample": "Describe a competitor's perspective on your conduct. What would they respect and what might they criticize?"
+  },
+  {
+    "category": "Rivals — setbacks",
+    "sample": "Recall losing fairly. What did you learn, and how did you treat the winner afterward?"
+  },
+  {
+    "category": "Rivals — pressure",
+    "sample": "How might someone with an opposing opinion describe your behavior under pressure? Use an actual interaction."
+  },
+  {
+    "category": "Self — strengths and evidence",
+    "sample": "Choose two strengths supported by real examples. Identify where each strength can become a limitation."
+  },
+  {
+    "category": "Self — improvement plan",
+    "sample": "Identify a genuine weakness, describe its impact, and state a measurable step you can take over the next month."
+  },
+  {
+    "category": "Self — future direction",
+    "sample": "Explain your current aspiration, an alternative path, and the specific skills you still need to develop."
+  }
+])
+dpInterviewQuestions.personalAndFamily.push(...[
+  {
+    "q": "Describe a responsibility you accepted before you felt ready.",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "Tell us about an occasion when you disagreed with a family decision respectfully.",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "What habit has improved your academic performance, and how do you measure it?",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "What do your friends criticize about you?",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "Describe a time you asked for help instead of acting alone.",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "What is one achievement that mattered more than its certificate?",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "How do you organize a week when study and family duties overlap?",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "Which aspect of service life may challenge you most, and why?",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "What have you learned from a person whose views differ from yours?",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "Give an example of an unsuccessful plan and the adjustment you made.",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "How did you handle a responsibility when nobody was supervising?",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "Describe a moment when you admitted an error to a senior.",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "What would your teachers say about your consistency?",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "What alternatives have you considered if your preferred entry course is unavailable?",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  },
+  {
+    "q": "Which of your interests has taught you patience or cooperation?",
+    "focus": "Use a specific truthful example, explain your role and what you learned."
+  }
+])
+dpInterviewQuestions.militaryAndDefenseGK.push(...[
+  {
+    "q": "Explain the broad difference between commissioned and non-commissioned responsibilities.",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "Why do military organizations emphasize a clear chain of accountability?",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "What are the civilian disaster-relief roles that armed forces may support?",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "Distinguish leadership at a small-team level from leadership in a large organization.",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "What does interoperability mean in a joint-service context?",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "Why are logistics and maintenance important in organizational readiness?",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "Explain why lawful orders and ethical judgment both matter.",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "What are the general roles of the Army, Navy and Air Force?",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "How does a professional organization learn from near misses?",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "What is the difference between a rank and an appointment?",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "Why is accurate communication especially important in a hierarchical organization?",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "What is the purpose of professional training after commissioning?",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "How can discipline and initiative complement one another?",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "What broad responsibilities does maritime safety involve?",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  },
+  {
+    "q": "Why is physical fitness only one part of professional readiness?",
+    "focus": "Explain the principle clearly; distinguish verified knowledge from assumptions."
+  }
+])
+dpInterviewQuestions.currentAffairsAndGeoStrategy.push(...[
+  {
+    "q": "Explain a major national issue you have followed recently, separating facts from opinion.",
+    "focus": "Present a balanced argument, distinguish facts from opinions and acknowledge trade-offs."
+  },
+  {
+    "q": "What are the trade-offs of investing in urban transport rather than roads?",
+    "focus": "Present a balanced argument, distinguish facts from opinions and acknowledge trade-offs."
+  },
+  {
+    "q": "How can Pakistan improve resilience to drought and floods?",
+    "focus": "Present a balanced argument, distinguish facts from opinions and acknowledge trade-offs."
+  },
+  {
+    "q": "Explain how inflation affects households and small businesses differently.",
+    "focus": "Present a balanced argument, distinguish facts from opinions and acknowledge trade-offs."
+  },
+  {
+    "q": "What role do provincial and local institutions play in public services?",
+    "focus": "Present a balanced argument, distinguish facts from opinions and acknowledge trade-offs."
+  },
+  {
+    "q": "Why do countries diversify their sources of energy?",
+    "focus": "Present a balanced argument, distinguish facts from opinions and acknowledge trade-offs."
+  },
+  {
+    "q": "What are the benefits and risks of relying on a narrow export base?",
+    "focus": "Present a balanced argument, distinguish facts from opinions and acknowledge trade-offs."
+  },
+  {
+    "q": "How can regional trade support economic stability?",
+    "focus": "Present a balanced argument, distinguish facts from opinions and acknowledge trade-offs."
+  },
+  {
+    "q": "Explain why climate adaptation requires both infrastructure and community planning.",
+    "focus": "Present a balanced argument, distinguish facts from opinions and acknowledge trade-offs."
+  },
+  {
+    "q": "How can an individual evaluate conflicting news reports?",
+    "focus": "Present a balanced argument, distinguish facts from opinions and acknowledge trade-offs."
+  },
+  {
+    "q": "What does accountability mean in the context of public procurement?",
+    "focus": "Present a balanced argument, distinguish facts from opinions and acknowledge trade-offs."
+  },
+  {
+    "q": "Describe the importance of maritime trade routes without discussing operational security details.",
+    "focus": "Present a balanced argument, distinguish facts from opinions and acknowledge trade-offs."
+  }
+])
+dpInterviewQuestions.stressAndRapidFireMath.push(...[
+  {
+    "q": "A bus covers 96 km in 1 hour 36 minutes. What is its average speed?",
+    "focus": "60 km/h (1 h 36 min = 1.6 h)."
+  },
+  {
+    "q": "A class of 48 has 37.5% girls. How many girls are there?",
+    "focus": "18 (48 × 3/8)."
+  },
+  {
+    "q": "A price rises from 800 to 920. What is the percentage increase?",
+    "focus": "15% (120 ÷ 800 × 100)."
+  },
+  {
+    "q": "A 1200-rupee bill is split in the ratio 2:3:5. What is the largest share?",
+    "focus": "600 rupees (5/10 × 1200)."
+  },
+  {
+    "q": "A machine completes 18 items in 12 minutes. At the same rate, how many in 50 minutes?",
+    "focus": "75 items (18 ÷ 12 × 50)."
+  },
+  {
+    "q": "Two people complete a task in 30 and 60 minutes respectively. How long together at constant rates?",
+    "focus": "20 minutes (combined rate 1/30 + 1/60)."
+  },
+  {
+    "q": "You have 900 rupees and spend 35%. How much remains?",
+    "focus": "585 rupees (900 × 0.65)."
+  },
+  {
+    "q": "A meeting starts at 14:35 and lasts 1 hour 48 minutes. When does it end?",
+    "focus": "16:23."
+  },
+  {
+    "q": "A supervisor challenges your conclusion in front of your team. How do you respond?",
+    "focus": "Stay calm and show concise reasoning."
+  },
+  {
+    "q": "You are asked a factual question whose answer you do not know. What do you say?",
+    "focus": "Stay calm and show concise reasoning."
+  },
+  {
+    "q": "Your first explanation is rejected as incomplete. How would you improve it?",
+    "focus": "Stay calm and show concise reasoning."
+  },
+  {
+    "q": "If two urgent tasks conflict and you cannot complete both, explain how you would choose and communicate.",
+    "focus": "Stay calm and show concise reasoning."
+  }
+])
+
+tatScenarios.push(...[
+  {
+    "id": 10,
+    "title": "A student with an unopened envelope",
+    "theme": "Open-ended original practice",
+    "description": "A student with an unopened envelope. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-10.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 11,
+    "title": "Two people inspecting a damaged bicycle",
+    "theme": "Open-ended original practice",
+    "description": "Two people inspecting a damaged bicycle. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-11.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 12,
+    "title": "A clinic reception conversation",
+    "theme": "Open-ended original practice",
+    "description": "A clinic reception conversation. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-12.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 13,
+    "title": "Students beside a damaged garden",
+    "theme": "Open-ended original practice",
+    "description": "Students beside a damaged garden. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-13.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 14,
+    "title": "A technician and farmer at a water pump",
+    "theme": "Open-ended original practice",
+    "description": "A technician and farmer at a water pump. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-14.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 15,
+    "title": "Family discussing papers and expenses",
+    "theme": "Open-ended original practice",
+    "description": "Family discussing papers and expenses. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-15.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 16,
+    "title": "Two travellers beside a stopped bus",
+    "theme": "Open-ended original practice",
+    "description": "Two travellers beside a stopped bus. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-16.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 17,
+    "title": "A student looking into an empty classroom",
+    "theme": "Open-ended original practice",
+    "description": "A student looking into an empty classroom. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-17.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 18,
+    "title": "A runner observing teammates",
+    "theme": "Open-ended original practice",
+    "description": "A runner observing teammates. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-18.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 19,
+    "title": "Students around a lab prototype",
+    "theme": "Open-ended original practice",
+    "description": "Students around a lab prototype. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-19.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 20,
+    "title": "Neighbours gathered beside a well",
+    "theme": "Open-ended original practice",
+    "description": "Neighbours gathered beside a well. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-20.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 21,
+    "title": "A woman waiting at a closed office",
+    "theme": "Open-ended original practice",
+    "description": "A woman waiting at a closed office. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-21.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 22,
+    "title": "Two students sharing a library book",
+    "theme": "Open-ended original practice",
+    "description": "Two students sharing a library book. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-22.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 23,
+    "title": "Construction workers examining an obstructed path",
+    "theme": "Open-ended original practice",
+    "description": "Construction workers examining an obstructed path. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-23.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 24,
+    "title": "A traveller looking at a phone",
+    "theme": "Open-ended original practice",
+    "description": "A traveller looking at a phone. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-24.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 25,
+    "title": "A volunteer and a child in a classroom",
+    "theme": "Open-ended original practice",
+    "description": "A volunteer and a child in a classroom. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-25.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 26,
+    "title": "Volunteers arranging boxes",
+    "theme": "Open-ended original practice",
+    "description": "Volunteers arranging boxes. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-26.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 27,
+    "title": "A teacher speaking to a student near a noticeboard",
+    "theme": "Open-ended original practice",
+    "description": "A teacher speaking to a student near a noticeboard. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-27.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 28,
+    "title": "Friends beside a damaged footbridge",
+    "theme": "Open-ended original practice",
+    "description": "Friends beside a damaged footbridge. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-28.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 29,
+    "title": "A student studying by lamplight",
+    "theme": "Open-ended original practice",
+    "description": "A student studying by lamplight. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-29.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 30,
+    "title": "An athlete and a coach talking",
+    "theme": "Open-ended original practice",
+    "description": "An athlete and a coach talking. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-30.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 31,
+    "title": "Friends studying a map in a park",
+    "theme": "Open-ended original practice",
+    "description": "Friends studying a map in a park. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-31.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 32,
+    "title": "A customer holding a damaged package",
+    "theme": "Open-ended original practice",
+    "description": "A customer holding a damaged package. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-32.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 33,
+    "title": "A presenter showing a chart to colleagues",
+    "theme": "Open-ended original practice",
+    "description": "A presenter showing a chart to colleagues. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-33.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 34,
+    "title": "Passengers beside a vehicle in the rain",
+    "theme": "Open-ended original practice",
+    "description": "Passengers beside a vehicle in the rain. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-34.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 35,
+    "title": "Two neighbours beside a leaking water pipe",
+    "theme": "Open-ended original practice",
+    "description": "Two neighbours beside a leaking water pipe. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-35.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  },
+  {
+    "id": 36,
+    "title": "Two students outside an examination hall",
+    "theme": "Open-ended original practice",
+    "description": "Two students outside an examination hall. Interpret only the visible situation and write a plausible story.",
+    "imageUrl": "/images/tat/scene-36.jpg",
+    "idealOfficerQualities": [],
+    "sampleStory": {
+      "background": "What believable circumstances led to the scene?",
+      "currentAction": "What does a character reasonably do, and why?",
+      "positiveOutcome": "What plausible outcome follows from the actions?"
+    }
+  }
+])

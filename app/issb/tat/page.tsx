@@ -8,12 +8,14 @@ import AuthGateButton from '@/components/AuthGateButton'
 import { FreemiumModal } from '@/components/FreemiumModal'
 import { deductCreditForTest } from '@/app/actions/deduct-credit'
 import { evaluateTATStory } from '@/app/actions/ai-tat'
+import { TAT_PICTURE_COUNT } from '@/lib/data/issbPracticeExpansion'
 
 type TestState = 'INTRO' | 'VIEWING' | 'WRITING' | 'EVALUATING' | 'RESULT'
 
 export default function TATPage() {
   const [testState, setTestState] = useState<TestState>('INTRO')
   const [imageNumber, setImageNumber] = useState<number>(1)
+  const [pictureChoice, setPictureChoice] = useState(0)
   const [timeLeft, setTimeLeft] = useState<number>(0)
   const [story, setStory] = useState('')
   const [evaluation, setEvaluation] = useState<any>(null)
@@ -40,8 +42,8 @@ export default function TATPage() {
       return
     }
 
-    // Pick random image 1-9
-    const randomImg = Math.floor(Math.random() * 9) + 1
+    // Select a specific scene or choose a random unseen prompt.
+    const randomImg = pictureChoice || Math.floor(Math.random() * TAT_PICTURE_COUNT) + 1
     setImageNumber(randomImg)
     setTestState('VIEWING')
     setTimeLeft(30) // 30 seconds
@@ -132,17 +134,19 @@ export default function TATPage() {
 
           <div className="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-xl mb-8">
             <h3 className="font-black text-amber-900 flex items-center gap-2 mb-3 uppercase text-sm">
-              <AlertTriangle className="w-4 h-4" /> Official Testing Rules
+              <AlertTriangle className="w-4 h-4" /> Timed Practice Rules
             </h3>
             <ul className="space-y-3 text-sm font-medium text-amber-800">
-              <li>1. A random ambiguous picture will be shown for exactly <strong>30 seconds</strong>.</li>
+              <li>1. An ambiguous picture will be shown for exactly <strong>30 seconds</strong>.</li>
               <li>2. Observe the characters, setting, and mood carefully.</li>
               <li>3. The picture will shrink, and you get <strong>3.5 minutes</strong> to write a story.</li>
               <li>4. Your story MUST answer: What led to this? What is happening? What is the outcome?</li>
-              <li>5. The Psychologist will evaluate your Hero and projected OLQs instantly.</li>
+              <li>5. Receive automated writing feedback; this is not an official psychological diagnosis or selection result.</li>
             </ul>
           </div>
 
+          <label className="block text-sm font-bold text-slate-700 mb-2" htmlFor="tat-picture">Choose from {TAT_PICTURE_COUNT} picture prompts</label>
+          <select id="tat-picture" value={pictureChoice} onChange={ev => setPictureChoice(Number(ev.target.value))} className="w-full border border-gray-300 rounded-xl p-3 mb-5 text-slate-900 bg-white"><option value={0}>Random picture</option>{Array.from({length:TAT_PICTURE_COUNT},(_,i)=><option key={i+1} value={i+1}>Picture {i+1}{i>=9?' — Original practice':''}</option>)}</select>
           <AuthGateButton 
             onClick={handleStart}
             disabled={starting}

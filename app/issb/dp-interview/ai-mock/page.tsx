@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react'
 import { ArrowLeft, Send, BrainCircuit, UserRound, CheckCircle2, ShieldAlert } from 'lucide-react'
 import Link from 'next/link'
 import { chatWithDpInterview } from '@/app/actions/ai-dp-interview'
+import { interviewTracks } from '@/lib/data/issbPracticeExpansion'
 
 export default function DPMockInterviewPage() {
   const [isClient, setIsClient] = useState(false)
@@ -11,6 +12,7 @@ export default function DPMockInterviewPage() {
   
   // Chat State
   const [interviewStarted, setInterviewStarted] = useState(false)
+  const [track,setTrack] = useState(0)
   const [messages, setMessages] = useState<{ role: 'user' | 'model', content: string }[]>([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -61,7 +63,7 @@ export default function DPMockInterviewPage() {
     setLoading(true)
 
     // Ensure we are sending the massive PIF data to the AI action
-    const res = await chatWithDpInterview(messages, userMessage, pifData, questionCount)
+    const res = await chatWithDpInterview(messages, userMessage, pifData, questionCount, track)
     
     if (res.error) {
       setError(res.error)
@@ -114,7 +116,7 @@ export default function DPMockInterviewPage() {
           <div>
             <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Ready for Interview</h2>
             <p className="text-sm text-gray-600 font-medium mt-2 leading-relaxed">
-              Your official PIF has been submitted to the Deputy President. He has reviewed your family background, academics, and hobbies.
+              Your locally saved PIF will be used by the virtual practice interviewer. This is an independent simulation, not an official interview.
             </p>
           </div>
           
@@ -124,6 +126,7 @@ export default function DPMockInterviewPage() {
              <div className="text-xs text-slate-500 font-medium mt-0.5">{pifData.age} • {pifData.domicile} • {pifData.choiceOfService}</div>
           </div>
 
+          <label htmlFor="dp-track" className="text-sm font-bold text-slate-700 block text-left">Interview practice track</label><select id="dp-track" value={track} onChange={ev=>setTrack(Number(ev.target.value))} className="w-full rounded-xl border border-slate-300 p-3 text-slate-900 bg-white">{interviewTracks.map((t,i)=><option key={t} value={i}>{t}</option>)}</select>
           <button onClick={handleStartInterview} className="w-full py-4 bg-[#0A192F] hover:bg-[#112644] text-white rounded-xl font-black uppercase text-sm tracking-widest shadow-md hover:shadow-lg transition-all animate-pulse">
             Enter DP Room ➔
           </button>

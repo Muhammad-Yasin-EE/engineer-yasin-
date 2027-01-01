@@ -5,11 +5,13 @@ import { ArrowLeft, Send, BrainCircuit, UserRound, ShieldAlert } from 'lucide-re
 import Link from 'next/link'
 import { FreemiumModal } from '@/components/FreemiumModal'
 import { chatWithISSBPsychologist } from '@/app/actions/ai-interview'
+import { interviewTracks } from '@/lib/data/issbPracticeExpansion'
 
 export default function AIInterviewPage() {
   const [messages, setMessages] = useState<{ role: 'user' | 'model', content: string }[]>([
     { role: 'model', content: 'Welcome to the ISSB Psychological Assessment. I am the virtual psychologist. Please enter your name and a brief introduction to begin your interview.' }
   ])
+  const [track,setTrack] = useState(0)
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -35,7 +37,7 @@ export default function AIInterviewPage() {
     setMessages(newMessages)
     setLoading(true)
 
-    const res = await chatWithISSBPsychologist(messages, userMessage)
+    const res = await chatWithISSBPsychologist(messages, userMessage, track)
     
     if ('error' in res && res.error) {
       if (res.error === 'insufficient_credits') {
@@ -73,6 +75,7 @@ export default function AIInterviewPage() {
           </div>
         </div>
 
+        {messages.length === 1 && <div className="bg-white p-3 border-b border-slate-200"><label htmlFor="psych-track" className="block text-xs font-bold text-slate-700 mb-1">Choose an interview practice track</label><select id="psych-track" disabled={loading} value={track} onChange={ev=>setTrack(Number(ev.target.value))} className="w-full p-2 border border-slate-300 rounded-lg text-sm bg-white">{interviewTracks.map((t,i)=><option key={t} value={i}>{t}</option>)}</select></div>}
         {/* Chat Area - Light Brand Mode */}
         <div className="flex-1 bg-slate-50 sm:bg-white sm:border sm:border-gray-200 sm:border-t-0 sm:rounded-b-2xl sm:shadow-sm overflow-hidden flex flex-col relative">
           

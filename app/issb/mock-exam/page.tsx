@@ -6,21 +6,17 @@ import { useRouter } from 'next/navigation';
 import { Play, Square, Clock, ShieldAlert, CheckCircle2, ChevronRight, AlertCircle } from 'lucide-react';
 import { checkIsAuthenticated } from '@/app/actions/check-auth'
 import { evaluateTATStory } from '@/app/actions/ai-tat';
+import { mockPictureSets } from '@/lib/data/issbPracticeExpansion';
 
 const TEST_DURATION_MS = 4 * 60 * 1000; // 4 minutes per story
 const TOTAL_PICTURES = 5; // A short mock test with 5 TAT pictures for now
 
-// We can reuse some pictures from the existing TAT data or use placeholders
-const MOCK_PICTURES = [
-  '/images/tat/scene-1.jpg', // Make sure these exist or will fallback to generic
-  '/images/tat/scene-2.jpg',
-  '/images/tat/scene-3.jpg',
-  '/images/tat/scene-4.jpg',
-  '/images/tat/scene-5.jpg'
-];
+// Five pictures per independent mock form.
 
 export default function MockExamPage() {
   const [hasStarted, setHasStarted] = useState(false);
+  const [mockSet, setMockSet] = useState(0);
+  const selectedPictures = mockPictureSets[mockSet];
   const [isFinished, setIsFinished] = useState(false);
   const [currentPicIndex, setCurrentPicIndex] = useState(0);
   const [timeLeft, setTimeLeft] = useState(TEST_DURATION_MS);
@@ -98,7 +94,7 @@ export default function MockExamPage() {
       const s = currentStories[i];
       const timeTaken = currentTimes[i] || TEST_DURATION_MS;
       if (s.trim().length > 10) {
-        const res = await evaluateTATStory(s, i + 1, timeTaken).catch(() => ({success:false, error:'Evaluation unavailable', data:undefined}));
+        const res = await evaluateTATStory(s, selectedPictures[i], timeTaken).catch(() => ({success:false, error:'Evaluation unavailable', data:undefined}));
         if (res.success) {
           evalResults.push(res.data);
         } else {
@@ -135,13 +131,15 @@ export default function MockExamPage() {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-rose-100 text-rose-600 mb-6">
             <ShieldAlert className="w-8 h-8" />
           </div>
-          <h1 className="text-3xl font-black text-slate-900 mb-4 uppercase tracking-tight">Real ISSB Mock Test</h1>
+          <h1 className="text-3xl font-black text-slate-900 mb-4 uppercase tracking-tight">ISSB TAT Practice Mock Test</h1>
           <div className="text-slate-600 space-y-3 mb-8 text-sm font-medium text-left">
             <p className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500"/> Fullscreen mode will be activated.</p>
             <p className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500"/> You will see {TOTAL_PICTURES} TAT pictures.</p>
             <p className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500"/> 4 minutes per picture. Each evaluated story uses one AI credit for free accounts.</p>
             <p className="flex items-center gap-2 text-rose-600"><AlertCircle className="w-4 h-4"/> Do not refresh or exit. You cannot pause.</p>
           </div>
+          <label htmlFor="mock-set" className="block text-sm font-bold text-slate-800 mb-2 text-left">Choose a five-picture mock test</label>
+          <select id="mock-set" value={mockSet} onChange={e=>setMockSet(Number(e.target.value))} className="w-full rounded-xl border border-slate-300 bg-white p-3 mb-5 text-slate-900">{mockPictureSets.map((_,i)=><option key={i} value={i}>Mock test {i+1}</option>)}</select>
           <button 
             onClick={handleStart}
             className="w-full bg-[#B8212E] hover:bg-[#961a25] text-white font-black text-lg py-4 rounded-2xl flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-95"
@@ -163,7 +161,7 @@ export default function MockExamPage() {
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h1 className="text-3xl font-black text-slate-900">Mock Exam Completed</h1>
-            <p className="text-slate-500 font-medium">Your results have been automatically evaluated by the Advanced AI.</p>
+            <p className="text-slate-500 font-medium">Review automated practice feedback. It is not an official selection result.</p>
           </div>
 
           {isEvaluating ? (
@@ -220,7 +218,7 @@ export default function MockExamPage() {
           <div className="bg-slate-900 rounded-2xl border border-white/10 flex-1 relative overflow-hidden min-h-[300px] lg:min-h-0 flex items-center justify-center">
             {/* Fallback to generic image if mock picture doesn't exist */}
             <Image 
-              src={`/images/issb-psychology.jpg`} 
+              src={`/images/tat/scene-${selectedPictures[currentPicIndex]}.jpg`} 
               alt="TAT Mock Picture"
               fill
               className="object-contain"

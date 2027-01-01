@@ -1,4 +1,5 @@
 "use client";
+import { pifPracticeReviews } from '@/lib/data/issbPracticeExpansion'
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -133,6 +134,7 @@ export default function PifFormPage() {
           </p>
         </div>
 
+        <section className="bg-white rounded-2xl border border-slate-200 p-5"><h2 className="font-bold text-slate-900 mb-3">Four bio-data review exercises</h2><ol className="list-decimal pl-5 text-sm text-slate-600 space-y-2">{pifPracticeReviews.map(item=><li key={item}>{item}</li>)}</ol></section>
         {/* Progress Bar */}
         <div className="bg-white p-4 rounded-3xl shadow-sm border border-gray-200">
           <div className="flex justify-between items-center relative">

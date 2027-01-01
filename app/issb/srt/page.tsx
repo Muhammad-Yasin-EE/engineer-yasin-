@@ -6,7 +6,7 @@ import { srtSituations, srtGuidelines, SrtItem } from '@/lib/data/issbPrepData'
 import { ArrowLeft, MessageCircle, Shield, AlertTriangle, CheckCircle2, HelpCircle, BookOpen, UserCheck, Flame } from 'lucide-react'
 
 export default function SrtHubPage() {
-  const [activeTab, setActiveTab] = useState<'all' | 'solved' | 'past-experience' | 'female'>('solved')
+  const [activeTab, setActiveTab] = useState<'all' | 'solved' | 'past-experience' | 'female' | 'practice'>('practice')
   const [selectedSituation, setSelectedSituation] = useState<number | null>(null)
 
   const filteredSituations = activeTab === 'all' 
@@ -23,7 +23,7 @@ export default function SrtHubPage() {
             <ArrowLeft className="w-4 h-4" /> Return to ISSB Portal
           </Link>
           <span className="text-xs sm:text-sm font-black uppercase tracking-widest text-[#D4AF37] block">
-            Official ISSB Psychology Assessment Module
+            Independent ISSB Psychology Practice
           </span>
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight uppercase">
             Situation Reaction <span className="text-emerald-400">Test (SRT Hub)</span>
@@ -55,10 +55,11 @@ export default function SrtHubPage() {
         {/* Category Navigation Tabs */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-4 border-b border-slate-800 pb-4">
           {[
-            { id: 'solved', label: '✅ Solved SRTs (Official Answers)', icon: CheckCircle2 },
-            { id: 'past-experience', label: '🔥 Past ISSB Experiences (55+ Items)', icon: Flame },
+            { id: 'practice', label: 'Original Practice (102)', icon: Flame },
+            { id: 'solved', label: '✅ Worked SRT Examples', icon: CheckCircle2 },
+            { id: 'past-experience', label: '🔥 Past Experience Practice', icon: Flame },
             { id: 'female', label: '👩‍✈️ Female Officer Special SRTs', icon: UserCheck },
-            { id: 'all', label: '📚 View Complete Repository', icon: BookOpen },
+            { id: 'all', label: '📚 View Complete Repository (136)', icon: BookOpen },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -96,10 +97,10 @@ export default function SrtHubPage() {
                 </p>
               </div>
 
-              {item.solvedAnswer ? (
+              {item.solvedAnswer && (item.category !== 'practice' || selectedSituation === item.id) ? (
                 <div className="bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 space-y-2">
                   <span className="text-[11px] font-black uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4" /> Recommended Officer Response:
+                    <CheckCircle2 className="w-4 h-4" /> Suggested response guidance:
                   </span>
                   <p className="text-xs sm:text-sm text-gray-200 font-medium leading-relaxed">
                     {item.solvedAnswer}
@@ -108,7 +109,7 @@ export default function SrtHubPage() {
               ) : (
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between text-xs font-bold text-gray-400">
                   <span>💡 Write a concise 2-line practical solution without panicking.</span>
-                  <span className="text-amber-400 font-black">Time: 2 Min</span>
+                  {item.category === 'practice' ? <button type="button" onClick={()=>setSelectedSituation(item.id)} className="rounded-lg border border-emerald-500/50 px-3 py-2 text-emerald-300">Reveal guidance</button> : <span className="text-amber-400 font-black">Time: 2 Min</span>}
                 </div>
               )}
             </div>

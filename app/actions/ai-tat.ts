@@ -1,5 +1,6 @@
 'use server'
 
+import { TAT_PICTURE_COUNT } from '@/lib/data/issbPracticeExpansion'
 import { checkAndDeductAICredits } from '@/lib/ai/credits'
 import { advancedNLPCheck } from '@/lib/ai/nlp-rules'
 import { saveTestResult, getPsychometricConsistency } from '@/lib/ai/logger'
@@ -44,7 +45,7 @@ function getRandomItem(arr: string[]) {
 }
 
 export async function evaluateTATStory(story: string, imageNumber: number, timeTakenMs?: number) {
-  if (typeof story !== 'string' || !story.trim() || story.length > 10000 || !Number.isInteger(imageNumber) || imageNumber < 1 || imageNumber > 9) {
+  if (typeof story !== 'string' || !story.trim() || story.length > 10000 || !Number.isInteger(imageNumber) || imageNumber < 1 || imageNumber > TAT_PICTURE_COUNT) {
     return { error: 'Write a story for a valid picture before submitting.' }
   }
   const creditCheck = await checkAndDeductAICredits('submit')

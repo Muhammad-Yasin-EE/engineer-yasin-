@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { additionalGpeScenarios } from '@/lib/data/issbPracticeExpansion'
 import { BrainCircuit, MapPin, ShieldAlert, Sparkles } from 'lucide-react'
 import { FreemiumModal } from '@/components/FreemiumModal'
 
@@ -13,8 +14,8 @@ const fallbackGPEScenarios = [
 ];
 
 export default function GpeAiSimulator() {
-  const [scenarios] = useState(fallbackGPEScenarios)
-  const [currentIdx] = useState(0)
+  const [scenarios] = useState([...fallbackGPEScenarios, ...additionalGpeScenarios])
+  const [currentIdx, setCurrentIdx] = useState(0)
   const [priorities, setPriorities] = useState('')
   const [plan, setPlan] = useState('')
   const [loading, setLoading] = useState(false)
@@ -72,6 +73,8 @@ export default function GpeAiSimulator() {
               <ShieldAlert className="w-5 h-5" /> Scenario Briefing
             </h3>
             <p className="text-sm font-bold text-gray-300 mb-4">{scenarios[currentIdx].narrative}</p>
+            <label className="block text-sm font-bold text-white mb-2" htmlFor="scenario-select">Practice scenario ({currentIdx + 1}/{scenarios.length})</label>
+            <select id="scenario-select" value={currentIdx} disabled={loading} onChange={e=>{setCurrentIdx(Number(e.target.value));setPriorities('');setPlan('');setResult(null);setError('')}} className="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-white">{scenarios.map((s,i)=><option key={s.id} value={i}>Scenario {i+1}{i>0?' — Original practice':''}</option>)}</select>
           </div>
         </div>
 

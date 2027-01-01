@@ -21,7 +21,7 @@ export default function SelfDescriptionPage() {
             Self-Description <span className="text-emerald-400">(SD) &amp; Peer Rating</span>
           </h1>
           <p className="text-xs sm:text-sm md:text-base text-gray-300 font-medium leading-relaxed max-w-3xl">
-            Master the five golden paragraphs required in the official Self-Description test. Understand how to reflect consistent modesty, discipline, filial respect, and peer collaboration.
+            Practice five perspectives using genuine experiences. The expanded bank includes three new reflection exercises per perspective. Write your own honest answer rather than memorizing examples.
           </p>
         </div>
 
@@ -43,7 +43,7 @@ export default function SelfDescriptionPage() {
           <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
             <BookOpen className="w-6 h-6 text-emerald-400" />
             <h2 className="text-xl sm:text-2xl font-black text-white uppercase tracking-wide">
-              Official Self-Description Paragraph Drafts
+              Self-Description Examples & Original Reflection Exercises
             </h2>
           </div>
           

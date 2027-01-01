@@ -52,7 +52,7 @@ export default function PointerStoryPage() {
                   </p>
                 </div>
                 <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-xs text-gray-300 font-medium">
-                  <strong className="text-emerald-400 uppercase">💡 Assessor Tip:</strong> Ensure your hero immediately investigates the crisis calmly, delegates roles, notifies authorities, and achieves complete containment without panic.
+                  <strong className="text-emerald-400 uppercase">💡 Assessor Tip:</strong> Develop a plausible beginning, response and outcome. Show realistic judgment and respect for the people involved.
                 </div>
               </div>
             ))}

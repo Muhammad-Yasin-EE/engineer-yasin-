@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { additionalGtoScenarios } from '@/lib/data/issbPracticeExpansion'
 import { ArrowLeft, BrainCircuit, Image as ImageIcon, Send, ShieldAlert, Sparkles, Flag } from 'lucide-react'
 import Link from 'next/link'
 import AuthGateButton from '@/components/AuthGateButton'
@@ -81,20 +82,16 @@ export default function GTOEvaluatorPage() {
 
   useEffect(() => {
     async function loadScenarios() {
+      const local = [...fallbackGTOScenarios, ...additionalGtoScenarios]
       try {
         const { data, error } = await supabase.from('gto_scenarios').select('*')
-        let finalData = data;
-
-        if (error || !data || data.length === 0) {
-          finalData = fallbackGTOScenarios;
-        }
-
-        if (finalData && finalData.length > 0) {
-          setScenarios(finalData.sort(() => 0.5 - Math.random()))
-        }
-      } catch (err) {
-        setScenarios(fallbackGTOScenarios.sort(() => 0.5 - Math.random()))
+        const remote = !error && data ? data.filter((s: GTOScenario) => s && typeof s.objective === 'string' && Array.isArray(s.constraints)) : []
+        const merged = [...local, ...remote]
+        setScenarios(Array.from(new Map(merged.map(s => [s.id, s])).values()))
+      } catch {
+        setScenarios(local)
       } finally {
+        setCurrentIdx(0)
         setFetching(false)
       }
     }
@@ -174,7 +171,7 @@ export default function GTOEvaluatorPage() {
                 {fetching ? (
                   <div className="absolute inset-0 flex items-center justify-center text-gray-400 font-bold">Loading GTO Task...</div>
                 ) : scenarios.length > 0 ? (
-                  <img src={scenarios[currentIdx].image_url} alt="GTO Scenario" className="w-full h-full object-cover" />
+                  scenarios[currentIdx].image_url ? <img src={scenarios[currentIdx].image_url} alt="GTO Scenario" className="w-full h-full object-cover" /> : <div className="absolute inset-0 flex items-center justify-center text-center p-5 bg-slate-100 text-slate-700 font-bold">Written planning case — read the objective and constraints below.</div>
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center text-gray-400 flex-col gap-2 bg-slate-100 p-4 text-center">
                     <Flag className="w-12 h-12 text-slate-300" />
@@ -185,10 +182,10 @@ export default function GTOEvaluatorPage() {
               
               <button 
                 onClick={nextScenario}
-                disabled={fetching || scenarios.length === 0}
+                disabled={loading || fetching || scenarios.length === 0}
                 className="px-6 py-2 bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-50 text-sm font-bold uppercase tracking-wider rounded-xl transition-colors"
               >
-                Next Task
+                Next Task ({currentIdx + 1}/{scenarios.length})
               </button>
             </div>
 

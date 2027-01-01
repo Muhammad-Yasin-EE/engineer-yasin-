@@ -223,7 +223,7 @@ export default function SctEnglishPage() {
                     {set.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-300 font-medium leading-relaxed">
-                    Contains 26 official sentence starters including interpersonal leadership, stress reflexes, familial bonds, and national duty.
+                    Contains 26 practice sentence starters including interpersonal leadership, stress reflexes, familial bonds, and national duty.
                   </p>
                 </div>
 

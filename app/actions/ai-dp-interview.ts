@@ -1,5 +1,6 @@
 'use server'
 
+import { interviewTracks } from '@/lib/data/issbPracticeExpansion'
 import { GoogleGenerativeAI } from '@google/generative-ai'
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '')
@@ -8,7 +9,8 @@ export async function chatWithDpInterview(
   messageHistory: { role: 'user' | 'model', content: string }[], 
   newMessage: string, 
   pifData: any,
-  questionCount: number
+  questionCount: number,
+  track = 0
 ) {
   if (!process.env.GEMINI_API_KEY) {
     return { error: 'GEMINI_API_KEY is not configured in the server environment.' }
@@ -20,15 +22,16 @@ export async function chatWithDpInterview(
     // Extract PIF data to a readable string for the prompt
     const pifString = JSON.stringify(pifData, null, 2)
 
-    let systemPrompt = `You are the Deputy President (DP) of ISSB, conducting a high-pressure, strict psychological interview for a candidate aiming to join the Armed Forces.
+    let systemPrompt = `You are the Deputy President (DP) of ISSB, conducting a challenging independent practice interview for a candidate aiming to join the Armed Forces.
     
 Candidate's Bio-Data (PIF) Form:
 ${pifString}
 
+Practice focus: ${interviewTracks[track] || interviewTracks[0]}. Adapt the questions to this focus and ask for real examples where applicable. This is a practice simulation, not an official selection outcome.
 Interview Rules:
-1. You must cross-question the candidate aggressively based on their PIF data and their previous answers. (e.g. if their father has a low income but they study in an expensive school, ask why).
+1. You must cross-question the candidate professionally based on their PIF data and their previous answers. (e.g. if their father has a low income but they study in an expensive school, ask why).
 2. Keep your questions very short and direct (1-3 sentences max).
-3. Do NOT be polite or friendly. Act strictly.
+3. Remain direct, respectful and demanding without insults.
 4. Respond naturally but strictly to what the candidate just said, and then immediately ask your next question.
 5. You are currently on question ${questionCount} out of 15.
 `

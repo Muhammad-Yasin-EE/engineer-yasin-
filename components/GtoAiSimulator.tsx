@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { additionalGtoScenarios } from '@/lib/data/issbPracticeExpansion'
 import { BrainCircuit, Flag, ShieldAlert, Sparkles } from 'lucide-react'
 import { createClient } from '@supabase/supabase-js'
 
@@ -85,29 +86,17 @@ export default function GtoAiSimulator({ taskType }: { taskType?: string }) {
 
   useEffect(() => {
     async function loadScenarios() {
+      const local = [...fallbackGTOScenarios, ...additionalGtoScenarios]
+      const matches = (scenario: GTOScenario) => !taskType || scenario.type === taskType || scenario.objective.includes(taskType)
       try {
         const { data, error } = await supabase.from('gto_scenarios').select('*')
-        let finalData = data;
-
-        if (error || !data || data.length === 0) {
-          finalData = fallbackGTOScenarios;
-        }
-
-        if (finalData && finalData.length > 0) {
-          if (taskType) {
-             finalData = finalData.filter((s: GTOScenario) => s.type === taskType || s.objective.includes(taskType))
-             if (finalData.length === 0) finalData = fallbackGTOScenarios;
-          }
-          setScenarios(finalData.sort(() => 0.5 - Math.random()))
-        }
-      } catch (err) {
-        let fData = fallbackGTOScenarios;
-        if (taskType) {
-           fData = fData.filter(s => s.type === taskType)
-           if (fData.length === 0) fData = fallbackGTOScenarios;
-        }
-        setScenarios(fData.sort(() => 0.5 - Math.random()))
+        const remote = !error && data ? data.filter((s: GTOScenario) => s && typeof s.objective === 'string' && Array.isArray(s.constraints)) : []
+        const merged = [...local, ...remote].filter(matches)
+        setScenarios(Array.from(new Map(merged.map(s => [s.id, s])).values()))
+      } catch {
+        setScenarios(local.filter(matches))
       } finally {
+        setCurrentIdx(0)
         setFetching(false)
       }
     }
@@ -170,7 +159,7 @@ export default function GtoAiSimulator({ taskType }: { taskType?: string }) {
               {fetching ? (
                 <div className="absolute inset-0 flex items-center justify-center text-slate-500 font-bold">Loading {taskType} Task...</div>
               ) : scenarios.length > 0 ? (
-                <img src={scenarios[currentIdx].image_url} alt="GTO Scenario" className="w-full h-full object-cover" />
+                scenarios[currentIdx].image_url ? <img src={scenarios[currentIdx].image_url} alt="GTO Scenario" className="w-full h-full object-cover" /> : <div className="absolute inset-0 flex items-center justify-center text-center p-5 bg-slate-100 text-slate-700 font-bold">Written planning case — read the objective and constraints below.</div>
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center text-slate-500 flex-col gap-2 p-4 text-center">
                   <Flag className="w-12 h-12 text-slate-700" />
@@ -181,10 +170,10 @@ export default function GtoAiSimulator({ taskType }: { taskType?: string }) {
             
             <button 
               onClick={nextScenario}
-              disabled={fetching || scenarios.length === 0}
+              disabled={loading || fetching || scenarios.length === 0}
               className="px-6 py-2 bg-slate-800 text-white hover:bg-slate-700 disabled:opacity-50 text-sm font-bold uppercase tracking-wider rounded-xl transition-colors"
             >
-              Load Alternative Scenario
+              Next scenario ({currentIdx + 1}/{scenarios.length})
             </button>
           </div>
 

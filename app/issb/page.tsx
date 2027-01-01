@@ -31,7 +31,7 @@ const dimensions = [
       },
       {
         name: 'Word Association Test (WAT)',
-        desc: 'You are shown 100 stimulus words (1 per minute) and must form a meaningful sentence for each. Your responses reveal your thought patterns, values, and subconscious outlook.',
+        desc: 'You are shown 100 stimulus words (10 seconds per word) and must form a meaningful sentence for each. Your responses reveal your thought patterns, values, and subconscious outlook.',
         tips: ['Write positive, action-oriented sentences.', 'Avoid negativity, violence, or pessimism.', 'First instinct is usually the best — do not over-think.'],
       },
       {

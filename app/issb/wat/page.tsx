@@ -37,19 +37,19 @@ export default function WatIndexPage() {
 
             <div className="flex items-center gap-3 bg-slate-900/90 border border-slate-800 py-2 px-4 rounded-full shadow-inner">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span className="text-xs font-black uppercase tracking-wider text-gray-300">Official Armed Forces Testing Hub</span>
+              <span className="text-xs font-black uppercase tracking-wider text-gray-300">Independent Practice Hub</span>
             </div>
           </div>
           
           <div className="space-y-2 pt-2 max-w-4xl">
             <span className="text-xs sm:text-sm font-black uppercase tracking-widest text-[#D4AF37] block">
-              Official ISSB Psychological Selection
+              ISSB Psychological Practice
             </span>
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight uppercase">
               Word Association <span className="text-emerald-400">Test (WAT) Hub</span>
             </h1>
             <p className="text-xs sm:text-sm md:text-base text-gray-300 font-medium leading-relaxed pt-2 max-w-3xl">
-              Welcome to the official testing repository. Attempt real-time psychological testing in authentic projector hall mode. Each test contains exactly <strong className="text-white font-black">100 official stimulus words</strong> with standard slide transition intervals.
+              Welcome to the independent practice repository. Attempt real-time psychological testing in authentic projector hall mode. Each test contains exactly <strong className="text-white font-black">100 stimulus words</strong> with standard slide transition intervals.
             </p>
           </div>
 
@@ -62,7 +62,7 @@ export default function WatIndexPage() {
               <Award className="w-4 h-4 text-[#D4AF37] shrink-0" /> 100 Words Complete Test
             </span>
             <span className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 flex items-center gap-1.5 shadow-sm">
-              <ShieldCheck className="w-4 h-4 text-slate-300 shrink-0" /> Official Military Selection Standard
+              <ShieldCheck className="w-4 h-4 text-slate-300 shrink-0" /> Timed Practice Format
             </span>
           </div>
 
@@ -86,14 +86,14 @@ export default function WatIndexPage() {
           </div>
 
           <div className="text-xs font-black text-gray-400 uppercase tracking-widest w-full sm:w-auto text-center sm:text-right">
-            Showing <span className="text-[#D4AF37] font-bold">{filteredSets.length}</span> of 15 Tests
+            Showing <span className="text-[#D4AF37] font-bold">{filteredSets.length}</span> of {watSets.length} Tests
           </div>
         </div>
 
         {/* ── RESPONSIVE OFFICIAL MILITARY CARD GRID ── */}
         {filteredSets.length === 0 ? (
           <div className="p-16 bg-slate-900/50 border border-slate-800 rounded-3xl text-center text-gray-400 text-base font-medium">
-            No test matches your search query. Try searching for a number from 01 to 15.
+            No test matches your search query. Try searching for a number from 01 to 60.
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -119,12 +119,12 @@ export default function WatIndexPage() {
                         WAT Test {testNumber}
                       </h3>
                       <span className="text-xs font-bold text-gray-400 block">
-                        Official Armed Forces Psychological Test
+                        {set.subtitle}
                       </span>
                     </div>
 
                     <p className="text-xs sm:text-sm text-gray-300 font-medium leading-relaxed">
-                      Standard ISSB Word Association Test containing 100 official stimulus words for regular candidate practice under official testing center conditions.
+                      {set.description}
                     </p>
 
                     {/* Simple Clean Indicators */}

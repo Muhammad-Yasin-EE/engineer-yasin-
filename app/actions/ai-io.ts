@@ -39,7 +39,7 @@ function getRandomItem(arr: string[]) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-export async function evaluateIOPlan(obstacleOrder: string, timeTakenMs?: number) {
+export async function evaluateIOPlan(obstacleOrder: string, timeTakenMs?: number, scenario?: string) {
   const creditCheck = await checkAndDeductAICredits()
   if (!creditCheck.allowed) {
     if (creditCheck.reason === 'not_logged_in') return { error: 'Please sign in to continue.' }
@@ -49,7 +49,7 @@ export async function evaluateIOPlan(obstacleOrder: string, timeTakenMs?: number
   try {
     await new Promise(resolve => setTimeout(resolve, 600 + Math.random() * 600));
 
-    const nlpCheck = advancedNLPCheck(obstacleOrder, false, undefined, timeTakenMs);
+    const nlpCheck = advancedNLPCheck(obstacleOrder, false, scenario, timeTakenMs);
     if (nlpCheck.fatalError || nlpCheck.isSpam) {
       return { 
         success: true, 

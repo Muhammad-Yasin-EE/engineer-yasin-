@@ -34,14 +34,14 @@ export default function GdTopicsPage() {
             Group Discussion & <span className="text-emerald-400">Lecturating Topics</span>
           </h1>
           <p className="text-xs sm:text-sm md:text-base text-gray-300 font-medium leading-relaxed max-w-3xl">
-            Complete official repository of 92 high-frequency GD and Lecturate topics tested during ISSB Day 2 and Day 3 GTO sessions. Prepare solid facts, polite conversational arguments, and assertive delivery.
+            Explore {gdAndLecturateTopics.length} discussion and lecturate practice topics, including original analytical prompts. Prepare solid facts, polite conversational arguments, and assertive delivery.
           </p>
         </div>
 
         {/* Top Feature Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
           <div className="bg-[#0A192F] border border-[#1A2E4C] rounded-2xl p-5">
-            <span className="text-2xl font-black text-white block">92 Topics</span>
+            <span className="text-2xl font-black text-white block">{gdAndLecturateTopics.length} Topics</span>
             <span className="text-xs text-gray-400 font-bold uppercase tracking-wider">Official Repository</span>
           </div>
           <div className="bg-[#0A192F] border border-[#1A2E4C] rounded-2xl p-5">
@@ -78,7 +78,7 @@ export default function GdTopicsPage() {
                     : 'bg-slate-900 text-gray-400 hover:bg-slate-800 border border-slate-800'
                 }`}
               >
-                {cat === 'all' ? '🌐 All Topics (92)' : cat}
+                {cat === 'all' ? `🌐 All Topics (${gdAndLecturateTopics.length})` : cat}
               </button>
             ))}
           </div>
@@ -87,7 +87,7 @@ export default function GdTopicsPage() {
         {/* Topics List */}
         <div className="space-y-3">
           <div className="text-xs font-black uppercase tracking-wider text-gray-400 px-2">
-            Showing {filteredTopics.length} of 92 Official Topics
+            Showing {filteredTopics.length} of {gdAndLecturateTopics.length} Practice Topics
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

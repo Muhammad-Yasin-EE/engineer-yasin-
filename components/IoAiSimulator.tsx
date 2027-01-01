@@ -1,11 +1,13 @@
 'use client'
 
 import { useState } from 'react'
+import { ioPracticeScenarios } from '@/lib/data/issbPracticeExpansion'
 import { BrainCircuit, Activity, ShieldAlert, Sparkles, Move } from 'lucide-react'
 import { FreemiumModal } from '@/components/FreemiumModal'
 
 export default function IoAiSimulator() {
   const [plan, setPlan] = useState('')
+  const [currentIdx,setCurrentIdx] = useState(0)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState<{ verdict: string, score: number, pros: string[], cons: string[], feedback: string } | null>(null)
@@ -23,7 +25,7 @@ export default function IoAiSimulator() {
 
     try {
       const { evaluateIOPlan } = await import('@/app/actions/ai-io')
-      const res = await evaluateIOPlan(plan)
+      const res = await evaluateIOPlan(plan, undefined, ioPracticeScenarios[currentIdx])
       
       if (res.error) {
         if (res.error === 'insufficient_credits') {
@@ -60,7 +62,7 @@ export default function IoAiSimulator() {
             <h3 className="font-black text-emerald-400 mb-2 flex items-center gap-2">
               <Move className="w-5 h-5" /> Strategy Tips
             </h3>
-            <ul className="text-sm text-gray-300 space-y-3 list-disc pl-5 font-medium leading-relaxed">
+            <label className="block text-sm text-white font-bold mb-2" htmlFor="io-case">Practice route ({currentIdx+1}/{ioPracticeScenarios.length})</label><select id="io-case" value={currentIdx} disabled={loading} onChange={e=>{setCurrentIdx(Number(e.target.value));setPlan('');setResult(null);setError('')}} className="w-full rounded-xl p-3 bg-slate-950 border border-slate-700 text-white mb-4">{ioPracticeScenarios.map((_,i)=><option key={i} value={i}>Route case {i+1}</option>)}</select><p className="text-sm text-gray-300 mb-4">{ioPracticeScenarios[currentIdx]}</p><ul className="text-sm text-gray-300 space-y-3 list-disc pl-5 font-medium leading-relaxed">
               <li>Do you start with high marks (Tarzan Swing, Tiger Leap) while fresh?</li>
               <li>Do you start with low marks (Long Jump) as a warmup?</li>
               <li>How do you group obstacles to minimize running distance between them?</li>

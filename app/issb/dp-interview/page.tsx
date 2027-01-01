@@ -1,8 +1,9 @@
 'use client'
 
+
+import PracticeEvaluation from '@/components/PracticeEvaluation'
 import { useState } from 'react'
 import Link from 'next/link'
-import AuthGateButton from '@/components/AuthGateButton'
 import { dpInterviewQuestions } from '@/lib/data/issbRemainingData'
 import { ArrowLeft, MessageCircle, Award, Shield, HelpCircle, Flame, CheckCircle, Brain, Sparkles, BrainCircuit } from 'lucide-react'
 
@@ -22,7 +23,8 @@ export default function DpInterviewPage() {
     <div className="min-h-screen bg-slate-950 text-white font-sans selection:bg-[#B8212E] selection:text-white pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 space-y-12">
         
-        {/* Header */}
+        <PracticeEvaluation kind="INTERVIEW" prompts={Object.values(dpInterviewQuestions).flat().map(x=>({prompt:x.q,reference:x.focus}))} title="Interview question practice — free review"/>
+{/* Header */}
         <div className="space-y-4 max-w-4xl">
           <Link href="/issb" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-wider">
             <ArrowLeft className="w-4 h-4" /> Return to ISSB Portal
@@ -50,12 +52,12 @@ export default function DpInterviewPage() {
                 Experience a realistic, high-pressure 15-question interview simulator. The Deputy President will dynamically cross-question you based on your live Bio-Data Form (PIF).
               </p>
             </div>
-          <AuthGateButton
+          <Link
             href="/issb/dp-interview/ai-mock"
             className="shrink-0 px-8 py-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black uppercase tracking-widest text-sm rounded-2xl shadow-xl hover:shadow-amber-500/20 transition-all flex items-center gap-2"
           >
             Start Interview ➔
-          </AuthGateButton>
+          </Link>
           </div>
         </div>
 

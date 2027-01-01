@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import AuthGateButton from '@/components/AuthGateButton';
 import IssbTimelineExplorer from '@/components/IssbTimelineExplorer';
 
 import {
@@ -316,7 +315,7 @@ export default function ISSBPage() {
             Complete preparation suite for the <span className="text-[#D4AF37] font-bold">Inter Services Selection Board</span>. Read general guides, practice free solved notes, or unlock elite personal coaching.
           </p>
         </div>
-      </section>
+      </section><section className="max-w-7xl mx-auto px-4 py-5"><div className="rounded-2xl border border-emerald-200 bg-emerald-50 text-slate-900 p-5 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-lg font-black">Free ISSB practice evaluation</h2><p className="text-sm text-slate-700">English, Urdu and Roman Urdu. No API credits. Optional device AI where supported.</p></div><Link href="/issb/dashboard" className="rounded-xl bg-emerald-700 text-white px-4 py-3 text-sm font-bold">My practice history →</Link></div></section>
 
       {/* ── Tabs Navigation Bar ───────────────────────────────────────────── */}
       <div className="sticky top-[89px] sm:top-[105px] z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
@@ -678,12 +677,12 @@ export default function ISSBPage() {
                   </div>
                   
                   {item.isReady ? (
-                    <AuthGateButton
+                    <Link
                       href={item.href || '#'}
                       className="w-full py-3 px-4 rounded-2xl bg-[#B8212E] hover:bg-[#961a25] active:scale-95 text-white font-black text-xs flex items-center justify-center gap-2 transition-all duration-150 uppercase tracking-wider shadow-md hover:shadow-rose-900/30 shrink-0"
                     >
                       🚀 Start Practice Now ➔
-                    </AuthGateButton>
+                    </Link>
                   ) : (
                     <div className="w-full py-3 px-4 rounded-2xl bg-slate-100 border border-slate-200 text-slate-400 font-extrabold text-[11px] flex items-center justify-center gap-1.5 uppercase tracking-wider cursor-not-allowed select-none shrink-0">
                       ⏳ Prep Module Coming Soon

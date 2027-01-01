@@ -1,5 +1,8 @@
 'use client'
 
+
+import { DeviceReview, ReportView } from '@/components/PracticeEvaluation'
+import type { Report } from '@/lib/ai/practice-engine'
 import { useState, useEffect } from 'react'
 import { additionalGtoScenarios } from '@/lib/data/issbPracticeExpansion'
 import { BrainCircuit, Flag, ShieldAlert, Sparkles } from 'lucide-react'
@@ -81,7 +84,7 @@ export default function GtoAiSimulator({ taskType }: { taskType?: string }) {
   const [plan, setPlan] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [result, setResult] = useState<{ verdict: string, score: number, pros: string[], cons: string[], feedback: string } | null>(null)
+  const [result, setResult] = useState<Report | null>(null)
   const [fetching, setFetching] = useState(true)
 
   useEffect(() => {
@@ -114,7 +117,7 @@ export default function GtoAiSimulator({ taskType }: { taskType?: string }) {
     setResult(null)
 
     try {
-      const { evaluateGTOPlan } = await import('@/app/actions/ai-gto')
+      const { evaluateGTOPlan } = await import('@/lib/ai/local-practice')
       const res = await evaluateGTOPlan(plan, scenarios[currentIdx].objective, scenarios[currentIdx].constraints)
       
       if (res.error) {
@@ -123,7 +126,7 @@ export default function GtoAiSimulator({ taskType }: { taskType?: string }) {
         setResult(res.data)
       }
     } catch(err) {
-      setError('AI Evaluation action is missing. Please create ai-gto.ts')
+      setError('Practice evaluation unavailable. Try again.')
     }
     
     setLoading(false)
@@ -146,7 +149,7 @@ export default function GtoAiSimulator({ taskType }: { taskType?: string }) {
           Interactive {taskType ? taskType : 'GTO Task'} AI Simulator
         </h2>
         <p className="text-gray-400 mt-2 font-medium max-w-2xl">
-          Analyze the obstacle course and write down your strategy. The AI GTO will evaluate your plan instantly.
+          Analyze the obstacle course and write down your strategy. Get free, device-side practice feedback.
         </p>
       </div>
 
@@ -223,48 +226,7 @@ export default function GtoAiSimulator({ taskType }: { taskType?: string }) {
           </div>
 
           {/* Results Panel */}
-          {result && (
-            <div className={`bg-slate-900 border-2 rounded-3xl p-6 shadow-xl relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 ${result.verdict.toLowerCase() === 'pass' ? 'border-emerald-500' : 'border-[#B8212E]'}`}>
-              <div className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl ${result.verdict.toLowerCase() === 'pass' ? 'bg-emerald-500/10' : 'bg-[#B8212E]/10'}`} />
-              
-              <h3 className="font-black text-white text-xl flex items-center gap-2 mb-6">
-                <ShieldAlert className={`w-6 h-6 ${result.verdict.toLowerCase() === 'pass' ? 'text-emerald-400' : 'text-[#B8212E]'}`} />
-                AI GTO Feedback
-              </h3>
-              
-              <div className="grid grid-cols-2 gap-4 mb-4">
-                <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 flex flex-col items-center justify-center text-center">
-                  <span className="text-xs font-black uppercase text-gray-500 mb-1">Verdict</span>
-                  <span className={`text-xl font-black uppercase ${result.verdict.toLowerCase() === 'pass' ? 'text-emerald-500' : 'text-[#B8212E]'}`}>{result.verdict}</span>
-                </div>
-                <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 flex flex-col items-center justify-center text-center">
-                  <span className="text-xs font-black uppercase text-gray-500 mb-1">Score</span>
-                  <span className="text-xl font-black text-white">{result.score}/10</span>
-                </div>
-              </div>
-
-              <div className="space-y-3 mb-4">
-                <div className="bg-emerald-950/30 p-4 rounded-2xl border border-emerald-900/50">
-                  <h4 className="text-xs font-black uppercase text-emerald-500 mb-2">Strengths (Pros)</h4>
-                  <ul className="list-disc pl-4 text-sm font-medium text-emerald-400 space-y-1">
-                    {result.pros?.map((pro, i) => <li key={i}>{pro}</li>)}
-                  </ul>
-                </div>
-                <div className="bg-red-950/30 p-4 rounded-2xl border border-red-900/50">
-                  <h4 className="text-xs font-black uppercase text-red-500 mb-2">Flaws (Cons)</h4>
-                  <ul className="list-disc pl-4 text-sm font-medium text-red-400 space-y-1">
-                    {result.cons?.map((con, i) => <li key={i}>{con}</li>)}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-slate-800">
-                <p className="text-sm font-medium text-gray-300 leading-relaxed italic">
-                  "{result.feedback}"
-                </p>
-              </div>
-            </div>
-          )}
+          {result && <div className="space-y-3"><ReportView report={result}/><DeviceReview prompt={scenarios[currentIdx].objective} answer={plan}/></div>}
         </div>
       </div>
     </div>

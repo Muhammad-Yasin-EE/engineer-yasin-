@@ -1,4 +1,6 @@
 "use client";
+
+import PracticeEvaluation from '@/components/PracticeEvaluation'
 import { pifPracticeReviews } from '@/lib/data/issbPracticeExpansion'
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -170,7 +172,8 @@ export default function PifFormPage() {
             </div>
           )}
           
-          <form onSubmit={handleSaveAndNext} className="p-6 sm:p-10">
+          <PracticeEvaluation kind="PIF" title="Bio-data preparation — reflection practice" prompts={pifPracticeReviews.map(prompt=>({prompt}))}/>
+<form onSubmit={handleSaveAndNext} className="p-6 sm:p-10">
             
             {/* Step 1: Personal Profile */}
             {step === 1 && (

@@ -1,5 +1,8 @@
 'use client';
 
+
+import { LocalPracticeHistory } from '@/components/PracticeEvaluation'
+import Link from 'next/link'
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
@@ -18,7 +21,7 @@ export default function DashboardPage() {
     async function loadData() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) {
-        router.replace('/login?return_to=%2Fissb%2Fdashboard');
+        setLoading(false);
         return;
       }
       setUser(user);
@@ -57,6 +60,8 @@ export default function DashboardPage() {
       </div>
     );
   }
+
+  if (!user) return <main className="max-w-5xl mx-auto p-5"><Link href="/issb" className="text-sm font-semibold text-emerald-700">← ISSB practice</Link><LocalPracticeHistory/><Link href="/login?return_to=%2Fissb%2Fdashboard" className="text-sm underline">Sign in to view previous account-based results</Link></main>
 
   // Calculate stats
   const totalTests = results.length;
@@ -98,11 +103,11 @@ export default function DashboardPage() {
               <div className="text-3xl font-black text-amber-500">
                 {profile?.is_admin || (profile?.premium_plan && profile.premium_plan !== 'free') ? '∞' : (profile?.ai_credits || 0)}
               </div>
-              <div className="text-[10px] uppercase tracking-wider font-bold text-slate-400 mt-1">Remaining Credits</div>
+              <div className="text-[10px] uppercase tracking-wider font-bold text-slate-400 mt-1">Legacy credits (not needed for free ISSB practice)</div>
             </div>
             <div className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center min-w-[100px]">
               <div className="text-3xl font-black text-emerald-400">{totalTests}</div>
-              <div className="text-[10px] uppercase tracking-wider font-bold text-slate-400 mt-1">Credits Used (Tests)</div>
+              <div className="text-[10px] uppercase tracking-wider font-bold text-slate-400 mt-1">Previous account evaluations</div>
             </div>
             <div className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center min-w-[100px]">
               <div className="text-3xl font-black text-blue-400">{avgScore}</div>
@@ -122,7 +127,7 @@ export default function DashboardPage() {
           <button onClick={() => router.push('/issb')} className="bg-[#B8212E] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#961a25] transition-colors">Start Practicing</button>
         </div>
       ) : (
-        <div className="max-w-7xl mx-auto px-4 py-8">
+        <div className="max-w-7xl mx-auto px-4"><LocalPracticeHistory/></div><div className="max-w-7xl mx-auto px-4 py-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
             
             {/* Radar Chart: Officer Like Qualities */}

@@ -1,13 +1,14 @@
 'use client'
 
+
+import { DeviceReview, ReportView } from '@/components/PracticeEvaluation'
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, Clock, BookOpen, BrainCircuit, CheckCircle2, AlertTriangle, PenTool } from 'lucide-react'
-import AuthGateButton from '@/components/AuthGateButton'
 import { FreemiumModal } from '@/components/FreemiumModal'
-import { deductCreditForTest } from '@/app/actions/deduct-credit'
-import { evaluateTATStory } from '@/app/actions/ai-tat'
+import { evaluateTATStory } from '@/lib/ai/local-practice'
+import { tatScenarios } from '@/lib/data/issbRemainingData'
 import { TAT_PICTURE_COUNT } from '@/lib/data/issbPracticeExpansion'
 
 type TestState = 'INTRO' | 'VIEWING' | 'WRITING' | 'EVALUATING' | 'RESULT'
@@ -32,16 +33,8 @@ export default function TATPage() {
     busyRef.current = true
     setStarting(true)
     setError('')
-    const res = await deductCreditForTest().catch(() => null)
     busyRef.current = false
     setStarting(false)
-    if (!res) { setError('Unable to check access. Try again.'); return }
-    if (!res.allowed) {
-      if (res.reason === 'not_logged_in') setError('Please sign in to start the test.')
-      else setShowFreemiumModal(true)
-      return
-    }
-
     // Select a specific scene or choose a random unseen prompt.
     const randomImg = pictureChoice || Math.floor(Math.random() * TAT_PICTURE_COUNT) + 1
     setImageNumber(randomImg)
@@ -147,13 +140,13 @@ export default function TATPage() {
 
           <label className="block text-sm font-bold text-slate-700 mb-2" htmlFor="tat-picture">Choose from {TAT_PICTURE_COUNT} picture prompts</label>
           <select id="tat-picture" value={pictureChoice} onChange={ev => setPictureChoice(Number(ev.target.value))} className="w-full border border-gray-300 rounded-xl p-3 mb-5 text-slate-900 bg-white"><option value={0}>Random picture</option>{Array.from({length:TAT_PICTURE_COUNT},(_,i)=><option key={i+1} value={i+1}>Picture {i+1}{i>=9?' — Original practice':''}</option>)}</select>
-          <AuthGateButton 
+          <button 
             onClick={handleStart}
             disabled={starting}
             className="w-full py-4 bg-[#0A192F] hover:bg-[#112644] text-white rounded-xl font-black uppercase text-sm tracking-widest shadow-md transition-all active:scale-95"
           >
-            {starting ? 'Checking access…' : 'Start Test ➔'}
-          </AuthGateButton>
+            {starting ? 'Starting…' : 'Start Test ➔'}
+          </button>
           {error && <p role="alert" className="mt-4 text-rose-700 font-semibold">{error}</p>}
           <FreemiumModal isOpen={showFreemiumModal} onClose={() => setShowFreemiumModal(false)} />
         </div>
@@ -264,7 +257,7 @@ export default function TATPage() {
   return (
     <div className="min-h-screen bg-slate-50 py-8 px-4 font-sans">
       <FreemiumModal isOpen={showFreemiumModal} onClose={() => setShowFreemiumModal(false)} />
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="max-w-4xl mx-auto space-y-6">{evaluation?.criteria&&<ReportView report={evaluation}/>}<DeviceReview prompt={tatScenarios.find(s=>s.id===imageNumber)?.description||"Picture story"} answer={story}/>
         <Link href="/issb/psychologist" className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-[#B8212E] transition-colors uppercase tracking-wider">
           <ArrowLeft className="w-4 h-4" /> Back to Psychologist Hub
         </Link>
@@ -273,11 +266,11 @@ export default function TATPage() {
           <div className="bg-slate-900 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center border border-white/20 shadow-inner">
-                <CheckCircle2 className={`w-8 h-8 ${evaluation?.verdict === 'Pass' ? 'text-emerald-400' : evaluation?.verdict === 'Borderline' ? 'text-amber-400' : 'text-rose-400'}`} />
+                <CheckCircle2 className={`w-8 h-8 ${'text-emerald-400'}`} />
               </div>
               <div>
-                <span className="text-xs font-black text-slate-400 uppercase tracking-widest block mb-1">Psychologist Verdict</span>
-                <h2 className={`text-3xl font-black uppercase tracking-tight ${evaluation?.verdict === 'Pass' ? 'text-emerald-400' : evaluation?.verdict === 'Borderline' ? 'text-amber-400' : 'text-rose-400'}`}>
+                <span className="text-xs font-black text-slate-400 uppercase tracking-widest block mb-1">Practice feedback</span>
+                <h2 className={`text-3xl font-black uppercase tracking-tight ${'text-emerald-400'}`}>
                   {evaluation?.verdict || 'Unknown'}
                 </h2>
               </div>
@@ -302,13 +295,13 @@ export default function TATPage() {
               <div className="space-y-6">
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
                   <h3 className="text-xs font-black text-[#B8212E] uppercase tracking-widest mb-3 flex items-center gap-2">
-                    Hero Analysis
+                    Character guidance
                   </h3>
                   <p className="text-sm font-bold text-gray-700 leading-relaxed">{evaluation?.heroAnalysis}</p>
                 </div>
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
                   <h3 className="text-xs font-black text-indigo-600 uppercase tracking-widest mb-3 flex items-center gap-2">
-                    Plot & Outcome
+                    Outcome guidance
                   </h3>
                   <p className="text-sm font-bold text-gray-700 leading-relaxed">{evaluation?.plotAnalysis}</p>
                 </div>
@@ -317,7 +310,7 @@ export default function TATPage() {
               <div className="space-y-6">
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
                   <h3 className="text-xs font-black text-emerald-600 uppercase tracking-widest mb-4 flex items-center gap-2">
-                    Projected OLQs
+                    Observed writing features
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {evaluation?.olqs?.map((olq: string, idx: number) => (
@@ -326,13 +319,13 @@ export default function TATPage() {
                       </span>
                     ))}
                     {(!evaluation?.olqs || evaluation.olqs.length === 0) && (
-                       <span className="text-sm text-gray-400 italic font-medium">No clear OLQs detected.</span>
+                       <span className="text-sm text-gray-400 italic font-medium">No criteria met yet.</span>
                     )}
                   </div>
                 </div>
                 <div className="bg-amber-50 rounded-2xl border border-amber-200 shadow-sm p-5">
                   <h3 className="text-xs font-black text-amber-700 uppercase tracking-widest mb-3 flex items-center gap-2">
-                    <BrainCircuit className="w-4 h-4" /> Psychologist Feedback
+                    <BrainCircuit className="w-4 h-4" /> Writing guidance
                   </h3>
                   <p className="text-sm font-bold text-amber-900 leading-relaxed">
                     {evaluation?.feedback}

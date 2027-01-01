@@ -1,10 +1,12 @@
 'use client'
 
+
+import { DeviceReview, ReportView } from '@/components/PracticeEvaluation'
+import type { Report } from '@/lib/ai/practice-engine'
 import { useState, useEffect } from 'react'
 import { additionalGtoScenarios } from '@/lib/data/issbPracticeExpansion'
 import { ArrowLeft, BrainCircuit, Image as ImageIcon, Send, ShieldAlert, Sparkles, Flag } from 'lucide-react'
 import Link from 'next/link'
-import AuthGateButton from '@/components/AuthGateButton'
 import { FreemiumModal } from '@/components/FreemiumModal'
 import { createClient } from '@/lib/supabase/client'
 
@@ -76,7 +78,7 @@ export default function GTOEvaluatorPage() {
   const [plan, setPlan] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [result, setResult] = useState<{ verdict: string, score: number, pros: string[], cons: string[], feedback: string } | null>(null)
+  const [result, setResult] = useState<Report | null>(null)
   const [fetching, setFetching] = useState(true)
   const [showFreemiumModal, setShowFreemiumModal] = useState(false)
 
@@ -113,7 +115,7 @@ export default function GTOEvaluatorPage() {
     // But since we are directly doing it, let's just show a placeholder error if action is missing, or we can write the action too!
     // Since we don't have it imported, let's just simulate for now or I will create ai-gto.ts next.
     try {
-      const { evaluateGTOPlan } = await import('@/app/actions/ai-gto')
+      const { evaluateGTOPlan } = await import('@/lib/ai/local-practice')
       const res = await evaluateGTOPlan(plan, scenarios[currentIdx].objective, scenarios[currentIdx].constraints)
       
       if (res.error) {
@@ -126,7 +128,7 @@ export default function GTOEvaluatorPage() {
         setResult(res.data)
       }
     } catch(err) {
-      setError('AI Evaluation action is missing. Please create ai-gto.ts')
+      setError('Practice evaluation unavailable. Try again.')
     }
     
     setLoading(false)
@@ -222,7 +224,7 @@ export default function GTOEvaluatorPage() {
               
               {error && <p className="text-xs font-bold text-[#B8212E] mt-3">⚠️ {error}</p>}
               
-              <AuthGateButton
+              <button
                 onClick={handleEvaluate}
                 disabled={loading || !plan.trim() || scenarios.length === 0}
                 className="mt-4 w-full py-4 bg-[#0A192F] hover:bg-[#B8212E] disabled:bg-slate-300 text-white font-black rounded-2xl text-sm uppercase tracking-widest shadow-md transition-all flex items-center justify-center gap-2"
@@ -232,52 +234,11 @@ export default function GTOEvaluatorPage() {
                 ) : (
                   <><Sparkles className="w-5 h-5" /> Evaluate My Plan</>
                 )}
-              </AuthGateButton>
+              </button>
             </div>
 
             {/* Results Panel */}
-            {result && (
-              <div className={`bg-white border-2 rounded-3xl p-6 shadow-xl relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 ${result.verdict.toLowerCase() === 'pass' ? 'border-emerald-500' : 'border-[#B8212E]'}`}>
-                <div className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl ${result.verdict.toLowerCase() === 'pass' ? 'bg-emerald-500/10' : 'bg-[#B8212E]/10'}`} />
-                
-                <h3 className="font-black text-gray-900 text-xl flex items-center gap-2 mb-6">
-                  <ShieldAlert className={`w-6 h-6 ${result.verdict.toLowerCase() === 'pass' ? 'text-emerald-600' : 'text-[#B8212E]'}`} />
-                  GTO Feedback
-                </h3>
-                
-                <div className="grid grid-cols-2 gap-4 mb-4">
-                  <div className="bg-slate-50 p-4 rounded-2xl border border-gray-100 flex flex-col items-center justify-center text-center">
-                    <span className="text-xs font-black uppercase text-gray-400 mb-1">Verdict</span>
-                    <span className={`text-xl font-black uppercase ${result.verdict.toLowerCase() === 'pass' ? 'text-emerald-600' : 'text-[#B8212E]'}`}>{result.verdict}</span>
-                  </div>
-                  <div className="bg-slate-50 p-4 rounded-2xl border border-gray-100 flex flex-col items-center justify-center text-center">
-                    <span className="text-xs font-black uppercase text-gray-400 mb-1">Score</span>
-                    <span className="text-xl font-black text-[#0A192F]">{result.score}/10</span>
-                  </div>
-                </div>
-
-                <div className="space-y-3 mb-4">
-                  <div className="bg-emerald-50 p-4 rounded-2xl border border-emerald-100">
-                    <h4 className="text-xs font-black uppercase text-emerald-800 mb-2">Strengths (Pros)</h4>
-                    <ul className="list-disc pl-4 text-sm font-medium text-emerald-700 space-y-1">
-                      {result.pros?.map((pro, i) => <li key={i}>{pro}</li>)}
-                    </ul>
-                  </div>
-                  <div className="bg-red-50 p-4 rounded-2xl border border-red-100">
-                    <h4 className="text-xs font-black uppercase text-red-800 mb-2">Flaws (Cons)</h4>
-                    <ul className="list-disc pl-4 text-sm font-medium text-red-700 space-y-1">
-                      {result.cons?.map((con, i) => <li key={i}>{con}</li>)}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-gray-100">
-                  <p className="text-sm font-medium text-gray-800 leading-relaxed italic">
-                    "{result.feedback}"
-                  </p>
-                </div>
-              </div>
-            )}
+            {result && <div className="space-y-3"><ReportView report={result}/><DeviceReview prompt={scenarios[currentIdx].objective} answer={plan}/></div>}
             
           </div>
         </div>

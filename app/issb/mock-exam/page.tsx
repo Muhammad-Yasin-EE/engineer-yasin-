@@ -1,11 +1,13 @@
 'use client';
 
+
+import { DeviceReview, ReportView } from '@/components/PracticeEvaluation'
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Play, Square, Clock, ShieldAlert, CheckCircle2, ChevronRight, AlertCircle } from 'lucide-react';
 import { checkIsAuthenticated } from '@/app/actions/check-auth'
-import { evaluateTATStory } from '@/app/actions/ai-tat';
+import { evaluateTATStory } from '@/lib/ai/local-practice';
 import { mockPictureSets } from '@/lib/data/issbPracticeExpansion';
 
 const TEST_DURATION_MS = 4 * 60 * 1000; // 4 minutes per story
@@ -38,7 +40,6 @@ export default function MockExamPage() {
 
   // Fullscreen management on start
   const handleStart = async () => {
-    if (!(await checkIsAuthenticated())) { router.push('/login?return_to=/issb/mock-exam'); return; }
     try {
       if (document.documentElement.requestFullscreen) {
         await document.documentElement.requestFullscreen();
@@ -101,7 +102,7 @@ export default function MockExamPage() {
           evalResults.push({ error: true, msg: res.error });
         }
       } else {
-        evalResults.push({ verdict: 'Fail', score: 0, feedback: 'Did not write enough.' });
+        evalResults.push({ verdict: 'Not attempted', score: 0, feedback: 'Did not write enough.' });
       }
     }
     
@@ -135,7 +136,7 @@ export default function MockExamPage() {
           <div className="text-slate-600 space-y-3 mb-8 text-sm font-medium text-left">
             <p className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500"/> Fullscreen mode will be activated.</p>
             <p className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500"/> You will see {TOTAL_PICTURES} TAT pictures.</p>
-            <p className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500"/> 4 minutes per picture. Each evaluated story uses one AI credit for free accounts.</p>
+            <p className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500"/> 4 minutes per picture. Each story receives free built-in practice feedback.</p>
             <p className="flex items-center gap-2 text-rose-600"><AlertCircle className="w-4 h-4"/> Do not refresh or exit. You cannot pause.</p>
           </div>
           <label htmlFor="mock-set" className="block text-sm font-bold text-slate-800 mb-2 text-left">Choose a five-picture mock test</label>
@@ -175,7 +176,7 @@ export default function MockExamPage() {
                 <div key={idx} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                   <div className="flex justify-between items-start mb-4">
                     <h3 className="text-xl font-bold text-slate-800">Picture {idx + 1}</h3>
-                    <span className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider ${res.verdict === 'Pass' ? 'bg-emerald-100 text-emerald-700' : res.verdict === 'Borderline' ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700'}`}>
+                    <span className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider ${'bg-emerald-100 text-emerald-700'}`}>
                       {res.verdict || 'Error'} ({res.score}/10)
                     </span>
                   </div>

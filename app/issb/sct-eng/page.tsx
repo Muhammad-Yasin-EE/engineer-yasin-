@@ -1,5 +1,7 @@
 'use client'
 
+
+import PracticeEvaluation from '@/components/PracticeEvaluation'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -9,6 +11,7 @@ import { ArrowLeft, MessageCircle, Play, RotateCcw, Shield, CheckCircle, Clock }
 export default function SctEnglishPage() {
   const [selectedSet, setSelectedSet] = useState<SctSet>(sctEnglishSets[0])
   const [testState, setTestState] = useState<'hub' | 'intro' | 'countdown' | 'active' | 'complete'>('hub')
+  const [typedAnswers,setTypedAnswers]=useState<Record<number,string>>({})
   const [countdownNum, setCountdownNum] = useState<number>(3)
   const [currentIndex, setCurrentIndex] = useState<number>(0)
   const [hasJoinedWhatsApp, setHasJoinedWhatsApp] = useState<boolean>(false)
@@ -167,6 +170,7 @@ export default function SctEnglishPage() {
     } catch (e) { console.log(e) }
 
     setCountdownNum(3)
+    setTypedAnswers({})
     setTestState('countdown')
   }
 
@@ -247,7 +251,7 @@ export default function SctEnglishPage() {
     return (
       <div className="min-h-screen bg-slate-950 text-white flex flex-col justify-between p-4 sm:p-8 font-sans">
         <audio ref={audioRef} src="/air-horn-issb.mpeg" preload="auto" />
-        <div className="max-w-3xl mx-auto w-full my-auto bg-[#0A192F] border border-[#1A2E4C] rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8">
+        <div className="max-w-3xl mx-auto w-full my-auto bg-[#0A192F] border border-[#1A2E4C] rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8"><details className="rounded-xl bg-slate-800 border border-slate-700 p-3"><summary className="cursor-pointer text-sm font-semibold text-white">Untimed practice and free evaluation (no WhatsApp needed)</summary><PracticeEvaluation kind="SCT" batch prompts={selectedSet.sentences.map(prompt=>({prompt}))} title="Untimed answer practice"/></details>
           <div className="flex items-center justify-between pb-6 border-b border-slate-800">
             <button onClick={() => setTestState('hub')} className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-white uppercase tracking-wider">
               <ArrowLeft className="w-4 h-4" /> Back to SCT Sets
@@ -299,6 +303,8 @@ export default function SctEnglishPage() {
     return (
       <div className="min-h-screen bg-slate-950 text-white p-4 sm:p-8 font-sans pb-24">
         <div className="max-w-4xl mx-auto space-y-8">
+<PracticeEvaluation kind="SCT" batch prompts={selectedSet.sentences.map(prompt=>({prompt}))} initialAnswers={selectedSet.sentences.map(prompt=>({prompt})).map((_,i)=>typedAnswers[i]||'')} title="Evaluate your completed answers — free"/>
+
           <div className="bg-[#0A192F] border border-[#1A2E4C] rounded-3xl p-8 sm:p-12 text-center space-y-5 shadow-2xl">
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-3xl font-extrabold mx-auto shadow">✓</div>
             <h1 className="text-2xl sm:text-4xl font-black uppercase text-white">Test Completed: <span className="text-emerald-400">{selectedSet.title}</span></h1>
@@ -352,10 +358,12 @@ export default function SctEnglishPage() {
         <div className="text-xs sm:text-sm font-black text-[#D4AF37] uppercase tracking-widest absolute top-6 left-6">
           Serial #{currentIndex + 1} of {selectedSet.sentences.length}
         </div>
-        <div className="w-full max-w-5xl px-4 flex items-center justify-center my-auto">
+        <div className="w-full max-w-5xl px-4 flex flex-col items-center justify-center my-auto">
           <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-white uppercase text-center leading-snug drop-shadow-md py-6">
             {currentSentence}
           </h1>
+<div className="mt-4 w-full max-w-lg text-center"><label className="text-xs text-slate-300 block" htmlFor="timed-answer">Optional typed response for instant feedback</label><input id="timed-answer" key={currentIndex} dir="auto" autoFocus maxLength={500} value={typedAnswers[currentIndex]||''} onChange={ev=>setTypedAnswers(a=>({...a,[currentIndex]:ev.target.value}))} className="w-full p-3 text-base bg-white text-slate-900 rounded-lg mt-2" placeholder="English / اردو / Roman Urdu"/></div>
+
         </div>
       </div>
     </div>

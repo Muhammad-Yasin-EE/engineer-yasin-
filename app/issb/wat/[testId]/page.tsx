@@ -1,5 +1,7 @@
 'use client'
 
+
+import PracticeEvaluation from '@/components/PracticeEvaluation'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
@@ -14,6 +16,7 @@ export default function WatTestExecutionPage() {
   const testSet = getWatSetById(testId) || watSets[0]
 
   const [testState, setTestState] = useState<'intro' | 'countdown' | 'active' | 'complete'>('intro')
+  const [typedAnswers,setTypedAnswers]=useState<Record<number,string>>({})
   const [countdownNum, setCountdownNum] = useState<number>(3)
   const [currentWordIndex, setCurrentWordIndex] = useState<number>(0)
   const [hasJoinedWhatsApp, setHasJoinedWhatsApp] = useState<boolean>(false)
@@ -187,6 +190,7 @@ export default function WatTestExecutionPage() {
     }
 
     setCountdownNum(3)
+    setTypedAnswers({})
     setTestState('countdown')
   }
 
@@ -207,7 +211,7 @@ export default function WatTestExecutionPage() {
         {/* Hidden Audio Element pointing to your uploaded MPEG file */}
         <audio ref={audioRef} src="/air-horn-issb.mpeg" preload="auto" />
 
-        <div className="max-w-3xl mx-auto w-full my-auto bg-[#0A192F] border border-[#1A2E4C] rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8 relative">
+        <div className="max-w-3xl mx-auto w-full my-auto bg-[#0A192F] border border-[#1A2E4C] rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8 relative"><details className="rounded-xl bg-slate-800 border border-slate-700 p-3"><summary className="cursor-pointer text-sm font-semibold text-white">Untimed practice and free evaluation (no WhatsApp needed)</summary><PracticeEvaluation kind="WAT" batch prompts={testSet.words.map(w=>({prompt:w.word}))} title="Untimed answer practice"/></details>
           
           {/* Top Bar - Simple & Official */}
           <div className="flex items-center justify-between pb-6 border-b border-slate-800">
@@ -299,6 +303,8 @@ export default function WatTestExecutionPage() {
       <div className="min-h-screen bg-slate-950 text-white p-4 sm:p-8 font-sans selection:bg-[#B8212E] selection:text-white pb-24">
         <audio ref={audioRef} src="/air-horn-issb.mpeg" preload="auto" />
         <div className="max-w-4xl mx-auto space-y-8">
+<PracticeEvaluation kind="WAT" batch prompts={testSet.words.map(w=>({prompt:w.word}))} initialAnswers={testSet.words.map(w=>({prompt:w.word})).map((_,i)=>typedAnswers[i]||'')} title="Evaluate your completed answers — free"/>
+
           
           <div className="bg-[#0A192F] border border-[#1A2E4C] rounded-3xl p-8 sm:p-12 text-center space-y-5 shadow-2xl">
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-3xl font-extrabold mx-auto shadow">
@@ -308,7 +314,7 @@ export default function WatTestExecutionPage() {
               Test Completed: <span className="text-emerald-400">{testSet.title}</span>
             </h1>
             <p className="text-xs sm:text-base text-gray-300 max-w-xl mx-auto font-medium">
-              You have attempted all 100 stimulus words under standard timed projection intervals. Review your written answer sheet against the word pool below.
+              Review your written or typed answers and use the free practice evaluator.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
@@ -425,10 +431,12 @@ export default function WatTestExecutionPage() {
         </div>
 
         {/* Giant Single Word Dead Center - Adaptive font sizing to prevent boundary overflow */}
-        <div className="w-full max-w-full px-4 sm:px-12 md:px-20 flex items-center justify-center my-auto overflow-hidden">
+        <div className="w-full max-w-full px-4 sm:px-12 md:px-20 flex flex-col items-center justify-center my-auto overflow-hidden">
           <h1 className={`${getAdaptiveFontSize(currentWord.word)} font-black tracking-normal text-white uppercase leading-none drop-shadow-md py-6 text-center break-words max-w-full`}>
             {currentWord.word}
           </h1>
+<div className="mt-4 w-full max-w-lg text-center"><label className="text-xs text-slate-300 block" htmlFor="timed-answer">Optional typed response for instant feedback</label><input id="timed-answer" key={currentWordIndex} dir="auto" autoFocus maxLength={500} value={typedAnswers[currentWordIndex]||''} onChange={ev=>setTypedAnswers(a=>({...a,[currentWordIndex]:ev.target.value}))} className="w-full p-3 text-base bg-white text-slate-900 rounded-lg mt-2" placeholder="English / اردو / Roman Urdu"/></div>
+
         </div>
 
       </div>

@@ -1,5 +1,7 @@
 'use client'
 
+
+import PracticeEvaluation from '@/components/PracticeEvaluation'
 import Link from 'next/link'
 import { selfDescriptionTemplates } from '@/lib/data/issbRemainingData'
 import { ArrowLeft, MessageCircle, UserCheck, Shield, BookOpen, Sparkles } from 'lucide-react'
@@ -9,7 +11,8 @@ export default function SelfDescriptionPage() {
     <div className="min-h-screen bg-slate-950 text-white font-sans selection:bg-[#B8212E] selection:text-white pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 space-y-12">
         
-        {/* Header */}
+        <PracticeEvaluation kind="SD" prompts={selfDescriptionTemplates.map(x=>({prompt:x.category}))}/>
+{/* Header */}
         <div className="space-y-4 max-w-4xl">
           <Link href="/issb" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-wider">
             <ArrowLeft className="w-4 h-4" /> Return to ISSB Portal

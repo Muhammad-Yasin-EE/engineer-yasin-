@@ -4,12 +4,13 @@ import { useState, useRef, useEffect } from 'react'
 import { ArrowLeft, Send, BrainCircuit, UserRound, ShieldAlert } from 'lucide-react'
 import Link from 'next/link'
 import { FreemiumModal } from '@/components/FreemiumModal'
-import { chatWithISSBPsychologist } from '@/app/actions/ai-interview'
+import { chatWithISSBPsychologist } from '@/lib/ai/local-practice'
+import { DeviceReview } from '@/components/PracticeEvaluation'
 import { interviewTracks } from '@/lib/data/issbPracticeExpansion'
 
 export default function AIInterviewPage() {
   const [messages, setMessages] = useState<{ role: 'user' | 'model', content: string }[]>([
-    { role: 'model', content: 'Welcome to the ISSB Psychological Assessment. I am the virtual psychologist. Please enter your name and a brief introduction to begin your interview.' }
+    { role: 'model', content: 'Welcome to free interview practice. Introduce your interests or study experience without sharing your name or identifying details. Type EVALUATE ME at any point for a practice review.' }
   ])
   const [track,setTrack] = useState(0)
   const [input, setInput] = useState('')
@@ -68,7 +69,7 @@ export default function AIInterviewPage() {
             <BrainCircuit className="w-5 h-5 text-white" />
           </div>
           <div className="flex flex-col justify-center">
-            <h1 className="font-black text-sm uppercase tracking-wider leading-none mb-1 text-[#0A192F]">Psychologist</h1>
+            <h1 className="font-black text-sm uppercase tracking-wider leading-none mb-1 text-[#0A192F]">Interview practice</h1>
             <span className="text-[10px] text-emerald-500 font-bold uppercase tracking-widest leading-none flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Active
             </span>
@@ -115,7 +116,7 @@ export default function AIInterviewPage() {
                 </div>
               </div>
             )}
-            <div ref={messagesEndRef} />
+            {messages.filter(m=>m.role==='user').length>0&&<DeviceReview prompt={messages.filter(m=>m.role==='model').slice(-2)[0]?.content||'Interview response'} answer={messages.filter(m=>m.role==='user').slice(-1)[0]?.content||''}/>}<div ref={messagesEndRef} />
           </div>
 
           {/* Input Area */}

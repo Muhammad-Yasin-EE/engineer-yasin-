@@ -3,12 +3,12 @@
 import { useState, useRef, useEffect } from 'react'
 import { ArrowLeft, Send, BrainCircuit, UserRound, CheckCircle2, ShieldAlert } from 'lucide-react'
 import Link from 'next/link'
-import { chatWithDpInterview } from '@/app/actions/ai-dp-interview'
+import { chatWithDpInterview } from '@/lib/ai/local-practice'
+import { DeviceReview } from '@/components/PracticeEvaluation'
 import { interviewTracks } from '@/lib/data/issbPracticeExpansion'
 
 export default function DPMockInterviewPage() {
   const [isClient, setIsClient] = useState(false)
-  const [pifData, setPifData] = useState<any>(null)
   
   // Chat State
   const [interviewStarted, setInterviewStarted] = useState(false)
@@ -28,14 +28,6 @@ export default function DPMockInterviewPage() {
 
   useEffect(() => {
     setIsClient(true)
-    const savedData = localStorage.getItem('issb_complete_pif')
-    if (savedData) {
-      try {
-        setPifData(JSON.parse(savedData))
-      } catch (e) {
-        console.error("Failed to parse PIF")
-      }
-    }
   }, [])
 
   useEffect(() => {
@@ -43,10 +35,9 @@ export default function DPMockInterviewPage() {
   }, [messages])
 
   const handleStartInterview = () => {
-    if (!pifData) return
     setInterviewStarted(true)
     setMessages([
-      { role: 'model', content: `Good morning, ${pifData.fullName || 'Candidate'}. I have reviewed your Personal Information Form extensively. Please take a seat, relax, and introduce yourself focusing on your family and academic background.` }
+      { role: 'model', content: 'Welcome to free interview practice. Introduce your academic interests and experience without identifying details.' }
     ])
     setQuestionCount(1)
   }
@@ -62,8 +53,8 @@ export default function DPMockInterviewPage() {
     setMessages(newMessages)
     setLoading(true)
 
-    // Ensure we are sending the massive PIF data to the AI action
-    const res = await chatWithDpInterview(messages, userMessage, pifData, questionCount, track)
+    // Practice text stays local; biodata is not passed to evaluation.
+    const res = await chatWithDpInterview(messages, userMessage, null, questionCount, track)
     
     if (res.error) {
       setError(res.error)
@@ -84,28 +75,6 @@ export default function DPMockInterviewPage() {
 
   if (!isClient) return null
 
-  if (!pifData) {
-    return (
-      <div className="min-h-screen bg-slate-50 py-10 px-4 font-sans flex items-center justify-center">
-        <div className="max-w-md w-full bg-white rounded-3xl p-8 shadow-xl border border-gray-200 text-center space-y-5 animate-in fade-in zoom-in-95">
-          <div className="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-2">
-            <ShieldAlert className="w-8 h-8" />
-          </div>
-          <h2 className="text-2xl font-black text-slate-900 uppercase">PIF Data Missing</h2>
-          <p className="text-sm text-gray-600 font-medium">
-            You must fill the complete official Personal Information Form (PIF) before entering the Deputy President's interview room.
-          </p>
-          <Link href="/issb/pif" className="block w-full py-4 bg-[#B8212E] hover:bg-[#961a25] text-white rounded-xl font-black uppercase text-sm tracking-widest shadow-md transition-all">
-            Fill Bio-Data Form ➔
-          </Link>
-          <Link href="/issb/deputy" className="block text-xs font-bold text-gray-400 hover:text-gray-800 uppercase tracking-widest pt-2">
-            ← Back to Hub
-          </Link>
-        </div>
-      </div>
-    )
-  }
-
   if (!interviewStarted) {
     return (
       <div className="min-h-screen bg-slate-50 py-10 px-4 font-sans flex items-center justify-center">
@@ -116,14 +85,14 @@ export default function DPMockInterviewPage() {
           <div>
             <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Ready for Interview</h2>
             <p className="text-sm text-gray-600 font-medium mt-2 leading-relaxed">
-              Your locally saved PIF will be used by the virtual practice interviewer. This is an independent simulation, not an official interview.
+              Practice questions are selected locally; no PIF or private data is sent. This is an independent simulation, not an official interview.
             </p>
           </div>
           
           <div className="bg-slate-50 p-4 rounded-2xl text-left border border-slate-100">
              <div className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Candidate Profile Loaded</div>
-             <div className="font-bold text-slate-800 uppercase truncate">{pifData.fullName || 'Unknown'}</div>
-             <div className="text-xs text-slate-500 font-medium mt-0.5">{pifData.age} • {pifData.domicile} • {pifData.choiceOfService}</div>
+             <div className="font-bold text-slate-800 uppercase truncate">Candidate</div>
+             <div className="text-xs text-slate-500 font-medium mt-0.5">Independent practice • No credits</div>
           </div>
 
           <label htmlFor="dp-track" className="text-sm font-bold text-slate-700 block text-left">Interview practice track</label><select id="dp-track" value={track} onChange={ev=>setTrack(Number(ev.target.value))} className="w-full rounded-xl border border-slate-300 p-3 text-slate-900 bg-white">{interviewTracks.map((t,i)=><option key={t} value={i}>{t}</option>)}</select>
@@ -223,7 +192,7 @@ export default function DPMockInterviewPage() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="bg-white p-4 rounded-2xl border border-emerald-200 flex flex-col items-center text-center">
                         <span className="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">Verdict</span>
-                        <span className={`text-2xl font-black uppercase ${evaluation.evaluation?.toLowerCase() === 'pass' ? 'text-emerald-600' : 'text-rose-600'}`}>
+                        <span className={`text-2xl font-black uppercase ${'text-emerald-600'}`}>
                           {evaluation.evaluation}
                         </span>
                       </div>
@@ -234,11 +203,11 @@ export default function DPMockInterviewPage() {
                     </div>
                     <div className="bg-white border border-emerald-200 rounded-2xl p-5 space-y-3">
                       <div>
-                        <span className="text-xs font-black text-emerald-600 uppercase block mb-1">Confidence</span>
+                        <span className="text-xs font-black text-emerald-600 uppercase block mb-1">Concrete examples</span>
                         <p className="text-sm text-gray-700 font-medium">{evaluation.confidence}</p>
                       </div>
                       <div>
-                        <span className="text-xs font-black text-emerald-600 uppercase block mb-1">Truthfulness</span>
+                        <span className="text-xs font-black text-emerald-600 uppercase block mb-1">Self-verification</span>
                         <p className="text-sm text-gray-700 font-medium">{evaluation.truthfulness}</p>
                       </div>
                       <div>
@@ -255,7 +224,7 @@ export default function DPMockInterviewPage() {
                 )}
               </div>
             )}
-            <div ref={messagesEndRef} />
+            {evaluation&&<DeviceReview prompt="Interview response: explain with a concrete example" answer={messages.filter(m=>m.role==='user').slice(-1)[0]?.content||''}/>}<div ref={messagesEndRef} />
           </div>
 
           {/* Input Area */}

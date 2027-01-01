@@ -1,33 +1,5 @@
-import { MetadataRoute } from 'next'
-
-export default function robots(): MetadataRoute.Robots {
-  const baseUrl = 'https://www.engineeryasin.xyz'
-
-  return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: [
-          '/admin',
-          '/admin/*',
-          '/api/*',
-          '/dashboard',
-          '/dashboard/*',
-          '/account',
-          '/account/*',
-        ],
-      },
-      {
-        userAgent: 'Googlebot',
-        allow: '/',
-        disallow: [
-          '/admin',
-          '/admin/*',
-          '/api/*',
-        ],
-      },
-    ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-  }
+import {MetadataRoute} from 'next'
+import {brand} from '@/lib/data/brand'
+export default function robots():MetadataRoute.Robots{
+ return {rules:{userAgent:'*',allow:'/',disallow:['/admin','/admin/','/api/','/dashboard','/dashboard/','/account','/account/','/cart','/checkout','/track','/reset-password','/forgot-password']},sitemap:brand.site+'/sitemap.xml'}
 }

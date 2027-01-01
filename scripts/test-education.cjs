@@ -8,7 +8,7 @@ const library = { exports: {} }
 new Function('exports', 'module', js)(library.exports, library)
 const { ebookResources, ebookSubjects, filterEbookResources } = library.exports
 
-assert.ok(ebookResources.length >= 8)
+assert.ok(ebookResources.length >= 12)
 assert.equal(new Set(ebookResources.map(item => item.id)).size, ebookResources.length)
 assert.equal(new Set(ebookResources.map(item => item.url)).size, ebookResources.length)
 for (const item of ebookResources) {
@@ -35,7 +35,7 @@ const { studySubjects, studyQuestions } = readData('generalStudyPractice')
 assert.equal(studySubjects.length, 4)
 const prompts = new Set()
 for (const subject of studySubjects) {
-  assert.equal(studyQuestions[subject].length, 15)
+  assert.equal(studyQuestions[subject].length, 25)
   for (const question of studyQuestions[subject]) {
     assert.ok(!prompts.has(question.prompt))
     prompts.add(question.prompt)
@@ -52,4 +52,4 @@ for (const item of [...pakistaniUniversities, ...pakistaniMinorityScholarships, 
   assert.equal(new URL(item.applyUrl).protocol, 'https:')
 }
 assert.match(hecSpecialSchemes.find(item => item.id === 'hec-csc').closingDate, /5 Jan 2027/)
-console.log('PASS: 60 unique original study questions, valid answers and explanations, national resources and verified China deadline')
+console.log('PASS: 100 unique original study questions, valid answers and explanations, national resources and verified China deadline')

@@ -29,13 +29,13 @@ export default async function BlogDirectoryPage() {
       <div className="border-b border-gray-150 pb-6">
         <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#B8212E]/5 border border-[#B8212E]/10 text-[#B8212E] text-[10px] font-bold uppercase tracking-wider mb-2">
           <Sparkles className="w-3.5 h-3.5" />
-          Academic & Careers Blog
+          Armed Forces Updates & Guides
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-800 tracking-tight">
-          Latest Guidelines & Updates
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0A192F] tracking-tight">
+          Latest Forces Guides &amp; Announcements
         </h1>
-        <p className="text-xs sm:text-sm text-gray-400 mt-1">
-          Read expert tips, exam guides, application instructions, and career advice.
+        <p className="text-xs sm:text-sm text-gray-500 mt-1">
+          Read preparation tips, selection guides, course announcements, and ISSB advice for Army, Navy &amp; PAF.
         </p>
       </div>
 

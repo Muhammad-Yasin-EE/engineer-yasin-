@@ -1,9 +1,9 @@
 'use client'
-import LearningAnalytics from './cms/LearningAnalytics'
-import {useAnalyticsPreference} from './cms/useAnalyticsPreference'
-// Send only the existing aggregate academic counters, with explicit browser consent.
-// No URL, account identifiers, third-party analytics scripts or recruitment metrics.
-export default function PrivacyAnalytics(){
- const {allowed}=useAnalyticsPreference()
- return allowed?<LearningAnalytics/>:null
+import { usePathname } from 'next/navigation'
+import { Analytics } from '@vercel/analytics/next'
+import { isAuthPage } from '@/lib/data/authFlow'
+
+export default function PrivacyAnalytics() {
+  const pathname = usePathname()
+  return isAuthPage(pathname) || pathname.startsWith('/admin') ? null : <Analytics />
 }

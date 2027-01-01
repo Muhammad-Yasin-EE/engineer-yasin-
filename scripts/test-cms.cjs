@@ -21,7 +21,7 @@ edit.pages.push({id:'lesson-1',slug:'test-lesson',title:'Test lesson',descriptio
 const draft=nextDocument(initial,'save',edit)
 assert.equal(draft.published,null)
 assert.equal(draft.version,1)
-assert.equal(draft.draft.pages[0].slug,'test-lesson')
+assert.equal(draft.draft.pages.at(-1).slug,'test-lesson')
 const live=nextDocument(draft,'publish',edit)
 assert.equal(live.published.brandName,'Test branding')
 assert.equal(live.version,2)
@@ -42,8 +42,8 @@ const invalid=structuredClone(edit);invalid.logo='javascript:alert(1)';assert.th
 const invalidPage=structuredClone(edit);invalidPage.pages.push({...invalidPage.pages[0],id:'lesson-2'});assert.throws(()=>validateSettings(invalidPage))
 const invalidQ=structuredClone(edit);invalidQ.questions.English[0].answer=4;assert.throws(()=>validateSettings(invalidQ))
 const invalidColor=structuredClone(edit);invalidColor.accent='red;display:none';assert.throws(()=>validateSettings(invalidColor))
-assert.equal(defaultSettings().ebooks.length,8)
-assert.equal(Object.values(defaultSettings().questions).reduce((s,q)=>s+q.length,0),60)
+assert.equal(defaultSettings().ebooks.length,12)
+assert.equal(Object.values(defaultSettings().questions).reduce((s,q)=>s+q.length,0),100)
 console.log('PASS: CMS default content, validation, safe links, draft/published separation, revision and rollback, question answers, and duplicate URL prevention')
 const old=structuredClone(defaultSettings());delete old.seo
 assert.equal(validateSettings(old).seo,undefined)
@@ -105,7 +105,20 @@ assert.equal(scholarshipImage('/images/uni-nust.jpg'),'/images/academic/classroo
 assert.equal(scholarshipImage('https://example.org/photo.jpg'),'https://example.org/photo.jpg')
 const oldSources=structuredClone(defaultSettings());delete oldSources.officialTests
 assert.equal(validateSettings(oldSources).officialTests,undefined)
-assert.equal(defaultSettings().officialTests.length,4)
+assert.equal(defaultSettings().officialTests.length,10)
 let badSource=structuredClone(defaultSettings());badSource.officialTests[0].url='javascript:alert(1)'
 assert.throws(()=>validateSettings(badSource))
 console.log('PASS: private-feedback validation, mixed mock scoring and uniqueness, educational images, safe and backward-compatible official sources')
+const brandModel=load('lib/data/brand.ts').brand
+const guides=load('lib/data/academicGuides.ts').academicGuides
+assert.equal(defaultSettings().brandName,brandModel.name)
+assert.equal(defaultSettings().pages.length,6)
+assert.equal(new Set(guides.map(p=>p.slug)).size,guides.length)
+for(const p of guides){assert.ok(p.blocks.length>=8);assert.ok(p.blocks.every(b=>b.kind!=='button'||safeUrl(b.url)))}
+let invalidKind=structuredClone(defaultSettings());invalidKind.officialTests[0].kind='unrecognized'
+assert.throws(()=>validateSettings(invalidKind))
+assert.equal(defaultSettings().officialTests.filter(s=>s.kind==='admissions').length,3)
+assert.equal(defaultSettings().officialTests.filter(s=>s.kind==='scholarship').length,2)
+assert.equal(defaultSettings().officialTests.filter(s=>!s.kind||s.kind==='practice').length,5)
+assert.deepEqual(validateSettings(defaultSettings()),defaultSettings())
+console.log('PASS: brand defaults, six original learning guides, categorized official links and CMS validation')

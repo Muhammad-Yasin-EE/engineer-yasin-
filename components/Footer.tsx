@@ -1,136 +1,68 @@
 'use client'
 
 import Link from 'next/link'
-import React, { useEffect, useState } from 'react'
-import { createClient } from '@/lib/supabase/client'
-import { GraduationCap, Mail, Phone, MessageCircle } from 'lucide-react'
-import NewsletterWidget from './NewsletterWidget'
-import {useSiteCms} from './cms/SiteCmsProvider'
+import { Shield } from 'lucide-react'
+import { useSiteCms } from './cms/SiteCmsProvider'
+import { brand } from '@/lib/data/brand'
 
 export default function Footer() {
-  const cms=useSiteCms()
-  const supabase = createClient()
-  const [customPages, setCustomPages] = useState<any[]>([])
-
-  useEffect(() => {
-    const fetchCustomPages = async () => {
-      const { data } = await supabase
-        .from('custom_pages')
-        .select('slug, title')
-        .order('title', { ascending: true })
-      if (data) {
-        setCustomPages(data)
-      }
-    }
-    fetchCustomPages()
-  }, [])
-
+  const cms = useSiteCms()
   return (
-    <footer className="bg-[#f8fafc] border-t border-gray-200 text-gray-500 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          
-          {/* Logo & Description */}
-          <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-2 group w-fit">
-              <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center border border-gray-255 bg-white">
-                <img src={cms?.logo||"/logo.jpg"} alt={`${cms?.brandName||"Engineer Yasin"} logo`} className="w-full h-full object-cover" />
-              </div>
-              <span className="font-bold text-lg tracking-tight text-gray-800">
-                {cms?.brandName||"Engineer Yasin"}
+    <footer className="mt-auto border-t border-slate-800 bg-[#0A192F] text-slate-300">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <Link href="/" className="inline-flex items-center gap-2.5 text-lg font-black text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-[#D4AF37] border border-[#D4AF37]/30">
+                <Shield className="h-4 w-4" />
               </span>
+              {cms?.brandName || brand.name}
             </Link>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              {cms?.footerText ?? "Explore independent academic resources, scholarships, and preparation information."}
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
+              {cms?.footerText || brand.footer}
+            </p>
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-3 py-1 text-[11px] font-bold text-[#D4AF37]">
+              Pakistan Army · Navy · Air Force · ISSB
             </p>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h3 className="text-xs font-bold text-gray-800 uppercase tracking-widest mb-4">Explore Portal</h3>
-            <ul className="space-y-2 text-sm font-semibold">
-              <li>
-                <Link href="/army" className="hover:text-[#B8212E] transition-colors">
-                  Join Pak Army
-                </Link>
-              </li>
-              <li>
-                <Link href="/navy" className="hover:text-[#B8212E] transition-colors">
-                  Join Pak Navy
-                </Link>
-              </li>
-              <li>
-                <Link href="/paf" className="hover:text-[#B8212E] transition-colors">
-                  Join Pak Air Force
-                </Link>
-              </li>
-              <li>
-                <Link href="/issb" className="hover:text-[#B8212E] transition-colors">
-                  ISSB Preparation
-                </Link>
-              </li>
-              <li>
-                <Link href="/scholarships" className="hover:text-[#B8212E] transition-colors">
-                  Scholarships
-                </Link>
-              </li>
-              <li>
-                <Link href="/ebooks" className="hover:text-[#B8212E] transition-colors">
-                  E-Books
-                </Link>
-              </li>
-              <li>
-                <Link href="/quizzes" className="hover:text-[#B8212E] transition-colors">
-                  Mock Quizzes
-                </Link>
-              </li>
+            <h2 className="text-xs font-black uppercase tracking-wider text-white">Armed Forces</h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li><Link href="/army" className="hover:text-[#D4AF37] transition-colors">Pakistan Army</Link></li>
+              <li><Link href="/navy" className="hover:text-[#D4AF37] transition-colors">Pakistan Navy</Link></li>
+              <li><Link href="/paf" className="hover:text-[#D4AF37] transition-colors">Pakistan Air Force</Link></li>
+              <li><Link href="/issb" className="hover:text-[#D4AF37] transition-colors">ISSB Master Suite</Link></li>
+              <li><Link href="/quizzes" className="hover:text-[#D4AF37] transition-colors">Mock Tests Vault</Link></li>
             </ul>
           </div>
 
-          {/* Support */}
-          <div className="space-y-4">
-            <h3 className="text-xs font-bold text-gray-800 uppercase tracking-widest">Portal Support</h3>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              We verify custom checkout claims (JazzCash, EasyPaisa, NayaPay, SadaPay, and ABL Bank) within 1-12 hours.
-            </p>
-            <div className="space-y-2.5 text-xs text-gray-500 font-semibold">
-              <a href="mailto:yasinofficial03116826552@gmail.com" className="flex items-center gap-2 hover:text-[#B8212E] transition-colors">
-                <Mail className="w-4 h-4 text-rose-500 shrink-0" />
-                <span className="truncate">yasinofficial03116826552@gmail.com</span>
-              </a>
-              <a href="https://wa.me/923116826552" target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-emerald-600 transition-colors">
-                <MessageCircle className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>WhatsApp: +92 311 6826552</span>
-              </a>
-              <a href="tel:+923116826552" className="flex items-center gap-2 hover:text-blue-600 transition-colors">
-                <Phone className="w-4 h-4 text-blue-500 shrink-0" />
-                <span>Call: +923116826552</span>
-              </a>
-            </div>
+          <div>
+            <h2 className="text-xs font-black uppercase tracking-wider text-white">Candidate Tools</h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li><Link href="/prep" className="hover:text-[#D4AF37] transition-colors">Initial Test Hub</Link></li>
+              <li><Link href="/flashcards" className="hover:text-[#D4AF37] transition-colors">ISSB Flashcards</Link></li>
+              <li><Link href="/study-planner" className="hover:text-[#D4AF37] transition-colors">Study Planner</Link></li>
+              <li><Link href="/ranks/army" className="hover:text-[#D4AF37] transition-colors">Ranks &amp; Insignia</Link></li>
+              <li><Link href="/centers/army" className="hover:text-[#D4AF37] transition-colors">Selection Centers</Link></li>
+            </ul>
           </div>
 
-          {/* Newsletter Column */}
-          <div className="space-y-4">
-            <NewsletterWidget />
+          <div>
+            <h2 className="text-xs font-black uppercase tracking-wider text-white">Platform</h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li><Link href="/pricing" className="hover:text-[#D4AF37] transition-colors">Pricing &amp; Passes</Link></li>
+              <li><Link href="/leaderboard" className="hover:text-[#D4AF37] transition-colors">Leaderboard</Link></li>
+              <li><Link href="/about" className="hover:text-[#D4AF37] transition-colors">About &amp; Standards</Link></li>
+              <li><Link href="/p/privacy" className="hover:text-[#D4AF37] transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/p/terms" className="hover:text-[#D4AF37] transition-colors">Terms of Use</Link></li>
+            </ul>
           </div>
-
         </div>
 
-        {/* Dynamic bottom links */}
-        <div className="border-t border-gray-200 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
-          <p>&copy; {new Date().getFullYear()} {cms?.brandName||"Engineer Yasin"}. All rights reserved.</p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            {cms && cms.pages.length>0 && <Link href="/learn" className="font-bold hover:underline">{cms.learnLabel}</Link>}
-            {customPages.map(page => (
-              <Link 
-                key={page.slug} 
-                href={`/p/${page.slug}`} 
-                className="hover:text-[#B8212E] font-bold"
-              >
-                {page.title}
-              </Link>
-            ))}
-          </div>
+        <div className="mt-10 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+          <p>© {new Date().getFullYear()} {cms?.brandName || brand.name}. All rights reserved.</p>
+          <p>Independent preparation platform — not officially affiliated with Pak Army, Navy, PAF, or ISSB.</p>
         </div>
       </div>
     </footer>

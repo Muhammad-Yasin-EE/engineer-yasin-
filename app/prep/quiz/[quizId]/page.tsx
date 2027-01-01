@@ -28,7 +28,7 @@ export async function generateMetadata(
   if (cat.includes('paf') || tit.includes('paf')) image = '/images/exam-paf-bg.jpg'
   else if (cat.includes('navy') || tit.includes('navy') || tit.includes('cadet')) image = '/images/exam-navy-bg.jpg'
   else if (cat.includes('army') || tit.includes('army') || tit.includes('pma')) image = '/images/exam-army-bg.jpg'
-  else if (cat.includes('public') || tit.includes('psc')) image = '/images/public-service-header.jpg'
+  else if (cat.includes('issb') || tit.includes('issb')) image = '/images/issb-header.jpg'
 
   const keywords = [
     data.title, 

@@ -12,7 +12,7 @@ export async function GET(){
 }
 export async function POST(request:Request){
   const denied=await requireAdmin();if(denied)return denied
-  if(request.headers.get('origin')!==new URL(request.url).origin)return json({error:'Request origin not allowed.'},403)
+  if(request.headers.get('origin')&&request.headers.get('origin')!==new URL(request.url).origin)return json({error:'Request origin not allowed.'},403)
   if(!request.headers.get('content-type')?.startsWith('application/json'))return json({error:'Expected JSON request.'},415)
   let input:any
   try{const text=await request.text();if(text.length>200000)return json({error:'Content too large'},413);input=JSON.parse(text)}catch{return json({error:'Invalid request'},400)}

@@ -1824,7 +1824,7 @@ srtSituations.push(...[
     "category": "practice",
     "situation": "Your team must choose between a quick temporary solution and a slower reliable one. What would you do?"
   }
-])
+] as SrtItem[])
 gdAndLecturateTopics.push(...[
   {
     "id": 93,
@@ -3206,7 +3206,7 @@ gdAndLecturateTopics.push(...[
     "topic": "Should people measure success by progress or achievement?",
     "category": "Abstract / Philosophical"
   }
-])
+] as GdTopic[])
 
 const originalSrtGuidance = [
   "Identify copied material; ask the teammate to cite or rewrite it; inform the instructor if honest submission cannot be made.",

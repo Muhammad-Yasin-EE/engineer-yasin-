@@ -20,7 +20,7 @@ export default function BrandLockup({ logo, name, tagline, footer = false }: Pro
         height={512}
         className={footer
           ? 'h-auto w-64 max-w-full rounded-lg bg-white object-contain'
-          : 'h-auto max-h-[104px] w-40 max-w-full object-contain sm:max-h-[136px] sm:w-[204px]'}
+          : 'h-auto max-h-[84px] w-[126px] max-w-full object-contain sm:max-h-[100px] sm:w-[150px]'}
       />
     )
   }

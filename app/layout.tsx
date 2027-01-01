@@ -90,7 +90,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 selection:bg-[#B8212E] selection:text-white antialiased">
         <CartProvider>
           <SiteCmsProvider>
-            <Suspense fallback={<div className="h-28 sm:h-36 bg-white border-b border-slate-200" />}>
+            <Suspense fallback={<div className="h-[88px] sm:h-[104px] bg-white border-b border-slate-200" />}>
               <AppHeader />
             </Suspense>
             <main className="min-w-0 flex-grow flex flex-col">{children}</main>

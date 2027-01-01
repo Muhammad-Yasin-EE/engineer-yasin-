@@ -86,7 +86,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-28 min-w-0 items-center justify-between gap-3 sm:h-36">
+        <div className="flex h-[88px] min-w-0 items-center justify-between gap-2 sm:h-[104px] sm:gap-3">
           {/* Brand */}
           <Link href="/" className="flex min-w-0 flex-1 items-center sm:flex-none" aria-label="Engineer Yasin home">
             <BrandLockup logo={cms?.logo} name={cms?.brandName} tagline={cms?.tagline} />
@@ -158,7 +158,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {cart.length > 0 && (
               <Link
                 href="/cart"
@@ -203,7 +203,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className="inline-flex h-9 items-center rounded-lg bg-[#B8212E] px-4 text-sm font-bold text-white shadow-sm hover:bg-[#961A25] transition-colors"
+                className="inline-flex h-9 items-center rounded-lg bg-[#B8212E] px-3 text-sm font-bold text-white shadow-sm sm:px-4 hover:bg-[#961A25] transition-colors"
               >
                 Sign In
               </Link>

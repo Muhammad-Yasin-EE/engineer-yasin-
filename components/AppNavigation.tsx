@@ -8,7 +8,7 @@ import { isAuthPage } from '@/lib/data/authFlow'
 import dynamic from 'next/dynamic'
 
 const Navbar = dynamic(() => import('./Navbar'), {
-  loading: () => <div className="h-28 sm:h-36 border-b border-slate-200 bg-white" />,
+  loading: () => <div className="h-[88px] sm:h-[104px] border-b border-slate-200 bg-white" />,
 })
 const Footer = dynamic(() => import('./Footer'))
 
@@ -21,7 +21,7 @@ export function AppHeader() {
   if (isAuthPage(pathname)) {
     return (
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-28 sm:h-36 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex h-[88px] sm:h-[104px] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link href="/" className="flex min-w-0 flex-1 items-center sm:flex-none" aria-label="Engineer Yasin home">
             <BrandLockup logo={cms?.logo} name={cms?.brandName} tagline={cms?.tagline} />
           </Link>

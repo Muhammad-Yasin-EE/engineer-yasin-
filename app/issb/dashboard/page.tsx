@@ -18,7 +18,7 @@ export default function DashboardPage() {
     async function loadData() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) {
-        router.push('/login');
+        router.replace('/login?return_to=%2Fissb%2Fdashboard');
         return;
       }
       setUser(user);

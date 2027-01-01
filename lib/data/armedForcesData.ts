@@ -1037,6 +1037,9 @@ export const armedForcesData: Record<string, ExamInfo> = {
 
 }
 
+// Public course slug retained for existing navigation; reuse the PNEC course details.
+armedForcesData['navy-pnec'] = { ...armedForcesData.pnec, quizSearchTerms: ['pnec'] }
+
 // Branch color maps
 export const branchColors: Record<string, { primary: string; bg: string; badge: string; border: string }> = {
   army: { primary: '#15803d', bg: 'bg-green-50', badge: 'bg-green-100 text-green-800', border: 'border-green-200' },

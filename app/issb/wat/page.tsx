@@ -97,8 +97,8 @@ export default function WatIndexPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredSets.map((set, i) => {
-              const testNumber = (i + 1).toString().padStart(2, '0')
+            {filteredSets.map((set) => {
+              const testNumber = set.id.replace('set-', '').padStart(2, '0')
               return (
                 <div
                   key={set.id}

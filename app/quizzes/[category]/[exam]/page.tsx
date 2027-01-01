@@ -34,6 +34,8 @@ export default async function QuizExamListPage(props: { params: Promise<{ catego
 
   let quizzes: any[] = []
   let errorMsg = ''
+  const course = armedForcesData[exam]
+  const hasCoursePractice = course && ['army', 'navy', 'paf'].includes(category) && course.branchSlug === category
 
   try {
     const seenIds = new Set<string>()
@@ -46,6 +48,7 @@ export default async function QuizExamListPage(props: { params: Promise<{ catego
 
       if (error) {
         console.error('Error fetching quiz for term:', term, error)
+        errorMsg = 'Some saved quizzes could not be loaded. Please try again.'
         continue
       }
       
@@ -94,10 +97,11 @@ export default async function QuizExamListPage(props: { params: Promise<{ catego
         {quizzes.length === 0 ? (
           <div className="py-20 bg-white border-2 border-dashed border-gray-200 rounded-3xl flex flex-col items-center justify-center text-center p-6 space-y-3">
             <BookOpen className="w-14 h-14 text-gray-300" />
-            <h3 className="text-lg font-black text-gray-700">No Practice Quizzes Found</h3>
-            <p className="text-xs text-gray-400 font-medium max-w-md">
-              We are currently preparing and uploading new automated mock quiz banks for {examTitle}. Please check back very soon!
+            <h3 className="text-lg font-black text-gray-700">{hasCoursePractice ? 'Practice Tests Available' : 'No Practice Quizzes Found'}</h3>
+            <p className="text-xs text-gray-500 font-medium max-w-md">
+              {hasCoursePractice ? 'No saved quizzes are listed here yet. Open the course preparation suite for timed practice tests.' : 'New mock quiz banks are being prepared. Please check back soon.'}
             </p>
+            {hasCoursePractice && <Link href={`/${category}/${exam}`} className="inline-flex items-center gap-2 rounded-xl bg-[#0A192F] px-5 py-3 text-white text-xs font-bold uppercase">Open Practice Tests <ArrowRight className="w-4 h-4" /></Link>}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">

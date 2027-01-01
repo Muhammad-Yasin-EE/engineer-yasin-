@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Calendar, ChevronRight, Target, Clock, BookOpen, BrainCircuit } from 'lucide-react'
 import Link from 'next/link'
 
@@ -40,15 +40,29 @@ export default function StudyPlannerPage() {
   const [examDate, setExamDate] = useState('')
   const [planGenerated, setPlanGenerated] = useState(false)
   const [daysLeft, setDaysLeft] = useState(0)
+  const [earliestDate, setEarliestDate] = useState('')
+  const [dateError, setDateError] = useState('')
+  useEffect(() => {
+    const tomorrow = new Date()
+    tomorrow.setDate(tomorrow.getDate() + 1)
+    setEarliestDate(`${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`)
+  }, [])
+  const foundationDays = Math.round(daysLeft * 0.4)
+  const coreDays = Math.round(daysLeft * 0.4)
+  const mockDays = daysLeft - foundationDays - coreDays
 
   const handleGenerate = () => {
     if (!selectedExam || !examDate) return
-    const targetDate = new Date(examDate)
     const today = new Date()
-    const diffTime = targetDate.getTime() - today.getTime()
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
-    
-    setDaysLeft(diffDays > 0 ? diffDays : 0)
+    const [year, month, day] = examDate.split('-').map(Number)
+    const diffDays = Math.round((Date.UTC(year, month - 1, day) - Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000)
+    if (!Number.isFinite(diffDays) || diffDays <= 0) {
+      setDateError('Choose an exam date after today.')
+      setPlanGenerated(false)
+      return
+    }
+    setDateError('')
+    setDaysLeft(diffDays)
     setPlanGenerated(true)
   }
 
@@ -63,12 +77,13 @@ export default function StudyPlannerPage() {
       </div>
 
       <div className="max-w-4xl mx-auto px-4 -mt-12 relative z-10">
-        <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-gray-100 flex flex-col sm:flex-row gap-6">
-          <div className="flex-1 space-y-2">
-            <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Select Target Exam</label>
+        <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-gray-100 flex flex-col lg:flex-row gap-6">
+          <div className="flex-1 min-w-0 space-y-2">
+            <label htmlFor="target-exam" className="text-xs font-bold uppercase tracking-widest text-gray-500">Select Target Exam</label>
             <select 
+              id="target-exam"
               value={selectedExam}
-              onChange={(e) => setSelectedExam(e.target.value)}
+              onChange={(e) => { setSelectedExam(e.target.value); setPlanGenerated(false) }}
               className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl p-4 focus:outline-none focus:border-[#B8212E] focus:ring-1 focus:ring-[#B8212E]"
             >
               <option value="">-- Choose Exam --</option>
@@ -76,12 +91,14 @@ export default function StudyPlannerPage() {
             </select>
           </div>
           
-          <div className="flex-1 space-y-2">
-            <label className="text-xs font-bold uppercase tracking-widest text-gray-500">Expected Exam Date</label>
+          <div className="flex-1 min-w-0 space-y-2">
+            <label htmlFor="exam-date" className="text-xs font-bold uppercase tracking-widest text-gray-500">Expected Exam Date</label>
             <input 
-              type="date" 
+              id="exam-date"
+              type="date"
+              min={earliestDate || undefined}
               value={examDate}
-              onChange={(e) => setExamDate(e.target.value)}
+              onChange={(e) => { setExamDate(e.target.value); setDateError(''); setPlanGenerated(false) }}
               className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl p-4 focus:outline-none focus:border-[#B8212E] focus:ring-1 focus:ring-[#B8212E]"
             />
           </div>
@@ -97,6 +114,8 @@ export default function StudyPlannerPage() {
           </div>
         </div>
 
+        {dateError && <p role="alert" className="mt-4 text-sm font-semibold text-rose-700">{dateError}</p>}
+
         {planGenerated && (
           <div className="mt-12 space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
             <div className="flex items-center justify-between">
@@ -109,7 +128,7 @@ export default function StudyPlannerPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-white p-6 rounded-3xl border-t-4 border-emerald-500 shadow-sm hover:shadow-md transition-shadow">
                 <Target className="w-8 h-8 text-emerald-500 mb-4" />
-                <h3 className="font-black text-gray-900 text-lg mb-2">Phase 1: Foundation ({(daysLeft * 0.4).toFixed(0)} Days)</h3>
+                <h3 className="font-black text-gray-900 text-lg mb-2">Phase 1: Foundation ({foundationDays} Days)</h3>
                 <p className="text-sm text-gray-500 mb-4 font-medium">Focus heavily on basic concepts. Clear your doubts in Physics, English, and basic Mathematics.</p>
                 <ul className="text-sm space-y-2 font-semibold text-gray-700">
                   <li>• Read Syllabus Books</li>
@@ -120,7 +139,7 @@ export default function StudyPlannerPage() {
 
               <div className="bg-white p-6 rounded-3xl border-t-4 border-amber-500 shadow-sm hover:shadow-md transition-shadow">
                 <BrainCircuit className="w-8 h-8 text-amber-500 mb-4" />
-                <h3 className="font-black text-gray-900 text-lg mb-2">Phase 2: Core Practice ({(daysLeft * 0.4).toFixed(0)} Days)</h3>
+                <h3 className="font-black text-gray-900 text-lg mb-2">Phase 2: Core Practice ({coreDays} Days)</h3>
                 <p className="text-sm text-gray-500 mb-4 font-medium">Shift focus from books to active recall. Start solving timed quizzes to build speed.</p>
                 <ul className="text-sm space-y-2 font-semibold text-gray-700">
                   <li>• Attempt 3 Quizzes daily</li>
@@ -131,7 +150,7 @@ export default function StudyPlannerPage() {
 
               <div className="bg-white p-6 rounded-3xl border-t-4 border-rose-500 shadow-sm hover:shadow-md transition-shadow">
                 <Clock className="w-8 h-8 text-rose-500 mb-4" />
-                <h3 className="font-black text-gray-900 text-lg mb-2">Phase 3: Final Mock ({(daysLeft * 0.2).toFixed(0)} Days)</h3>
+                <h3 className="font-black text-gray-900 text-lg mb-2">Phase 3: Final Mock ({mockDays} Days)</h3>
                 <p className="text-sm text-gray-500 mb-4 font-medium">Full simulation mode. Treat every practice session exactly like the real exam center.</p>
                 <ul className="text-sm space-y-2 font-semibold text-gray-700">
                   <li>• Full Length Mock Tests</li>

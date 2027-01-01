@@ -90,7 +90,7 @@ export default function FlashcardsPage() {
   }
 
   if (loading) {
-    return <div className="min-h-screen bg-slate-50 flex items-center justify-center font-bold text-gray-500">Loading AI Flashcards...</div>
+    return <div className="min-h-screen bg-slate-50 flex items-center justify-center font-bold text-gray-500"><div><h1 className="text-xl font-black text-slate-900 mb-2">Revision Flashcards</h1><p role="status">Loading flashcards…</p></div></div>
   }
 
   return (
@@ -111,8 +111,8 @@ export default function FlashcardsPage() {
       </div>
 
       {/* Main Board */}
-      <div className="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 relative">
-        <div className="w-full max-w-sm h-[400px] sm:h-[480px] relative">
+      <div className="flex-1 min-h-0 overflow-y-auto flex flex-col items-center justify-start p-4 sm:p-8 relative">
+        <div className="w-full max-w-sm h-[340px] sm:h-[460px] shrink-0 relative">
           
           <AnimatePresence>
             {cards.length > 0 ? (
@@ -141,12 +141,12 @@ export default function FlashcardsPage() {
                     <div className="w-full h-full preserve-3d transition-transform duration-500 relative" style={{ transform: flipped && isActive ? 'rotateY(180deg)' : 'rotateY(0deg)' }}>
                       
                       {/* FRONT OF CARD */}
-                      <div className="absolute inset-0 backface-hidden bg-white border-2 border-gray-200 rounded-[2rem] shadow-xl p-8 flex flex-col items-center justify-center text-center gap-4">
+                      <div className="absolute inset-0 backface-hidden bg-white border-2 border-gray-200 rounded-[2rem] shadow-xl p-5 sm:p-8 flex flex-col items-center justify-center text-center gap-4">
                         <span className="absolute top-6 left-1/2 -translate-x-1/2 text-[10px] font-black uppercase tracking-widest text-amber-500 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
                           {card.category}
                         </span>
                         
-                        <h2 className="text-3xl font-black text-gray-900 leading-tight">
+                        <h2 className="text-2xl sm:text-3xl font-black text-gray-900 leading-tight">
                           {card.front_text}
                         </h2>
                         
@@ -156,8 +156,8 @@ export default function FlashcardsPage() {
                       </div>
 
                       {/* BACK OF CARD */}
-                      <div className="absolute inset-0 backface-hidden bg-[#0A192F] border-2 border-[#0A192F] rounded-[2rem] shadow-xl p-8 flex flex-col items-center justify-center text-center gap-4" style={{ transform: 'rotateY(180deg)' }}>
-                        <h2 className="text-2xl font-bold text-white leading-relaxed">
+                      <div className="absolute inset-0 backface-hidden bg-[#0A192F] border-2 border-[#0A192F] rounded-[2rem] shadow-xl p-5 sm:p-8 flex flex-col items-center justify-center text-center gap-4" style={{ transform: 'rotateY(180deg)' }}>
+                        <h2 className="text-xl sm:text-2xl font-bold text-white leading-relaxed">
                           {card.back_text}
                         </h2>
                         <p className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[10px] font-bold text-gray-400 uppercase tracking-widest whitespace-nowrap">
@@ -191,14 +191,16 @@ export default function FlashcardsPage() {
 
         {/* Swipe Indicators */}
         {cards.length > 0 && (
-          <div className="flex w-full max-w-sm justify-between mt-10 px-4">
+          <div className="flex w-full max-w-sm shrink-0 justify-between mt-5 sm:mt-8 px-4 pb-3">
             <button 
+              aria-label="Needs review"
               onClick={() => handleSwipe('left')}
               className="w-16 h-16 rounded-full bg-white border-2 border-rose-200 text-rose-500 shadow-md flex items-center justify-center hover:bg-rose-50 transition-colors cursor-pointer"
             >
               <span className="font-black text-xl">✗</span>
             </button>
             <button 
+              aria-label="I know it"
               onClick={() => handleSwipe('right')}
               className="w-16 h-16 rounded-full bg-white border-2 border-emerald-200 text-emerald-500 shadow-md flex items-center justify-center hover:bg-emerald-50 transition-colors cursor-pointer"
             >

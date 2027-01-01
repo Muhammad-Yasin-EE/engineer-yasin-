@@ -94,7 +94,7 @@ export function defaultSettings(): CmsSettings {
   return {
     brandName: brand.name,
     tagline: brand.tagline,
-    logo: brand.logo,
+    logo: brand.logoLockup,
     accent: brand.accent,
     footerText: brand.footer,
     showAnnouncement: false,

@@ -7,8 +7,8 @@ import { Menu, X, ChevronDown, LogOut, UserRound, ShoppingCart } from 'lucide-re
 import { createClient } from '@/lib/supabase/client'
 import { useSiteCms } from './cms/SiteCmsProvider'
 import { useCart } from '@/lib/context/CartContext'
-import BrandMark from './BrandMark'
-import { brand, primaryLinks, toolLinks } from '@/lib/data/brand'
+import BrandLockup from './BrandLockup'
+import { primaryLinks, toolLinks } from '@/lib/data/brand'
 
 export default function Navbar() {
   const cms = useSiteCms()
@@ -86,22 +86,14 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 min-w-0 items-center justify-between gap-3">
+        <div className="flex h-28 min-w-0 items-center justify-between gap-3 sm:h-36">
           {/* Brand */}
-          <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2.5 group">
-            <BrandMark logo={cms?.logo} className="h-10 w-10" />
-            <div className="min-w-0">
-              <p className="truncate text-sm sm:text-base font-black uppercase tracking-tight leading-tight text-[#0A192F] group-hover:text-[#B8212E] transition-colors">
-                {cms?.brandName || brand.name}
-              </p>
-              <p className="truncate text-[10px] font-semibold uppercase tracking-wide text-slate-600 leading-tight">
-                {cms?.tagline || 'Armed Forces Prep'}
-              </p>
-            </div>
+          <Link href="/" className="flex min-w-0 flex-1 items-center sm:flex-none" aria-label="Engineer Yasin home">
+            <BrandLockup logo={cms?.logo} name={cms?.brandName} tagline={cms?.tagline} />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
+          <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1">
             {primaryLinks.slice(0, 6).map((l) => (
               <Link
                 key={l.href}
@@ -222,7 +214,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-label={open ? 'Close menu' : 'Open menu'}
               onClick={() => setOpen((v) => !v)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 xl:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -231,7 +223,7 @@ export default function Navbar() {
 
         {/* Mobile Drawer */}
         {open && (
-          <div className="max-h-[75vh] overflow-y-auto border-t border-slate-200 py-4 lg:hidden">
+          <div className="max-h-[75vh] overflow-y-auto border-t border-slate-200 py-4 xl:hidden">
             <nav aria-label="Mobile navigation" className="grid gap-1 sm:grid-cols-2">
               {primaryLinks.map((l) => (
                 <Link

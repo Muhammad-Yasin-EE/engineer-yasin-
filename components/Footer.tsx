@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import BrandMark from './BrandMark'
+import BrandLockup from './BrandLockup'
 import { useSiteCms } from './cms/SiteCmsProvider'
 import { brand } from '@/lib/data/brand'
 
@@ -12,12 +12,8 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Link href="/" className="inline-flex items-center gap-2.5 text-lg font-black text-white">
-              <BrandMark logo={cms?.logo} className="h-11 w-11" />
-              <span className="flex min-w-0 flex-col">
-                <span className="font-black uppercase tracking-tight leading-tight">{cms?.brandName || brand.name}</span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-300">Armed Forces Prep</span>
-              </span>
+            <Link href="/" className="inline-flex max-w-full items-center" aria-label="Engineer Yasin home">
+              <BrandLockup logo={cms?.logo} name={cms?.brandName} tagline={cms?.tagline} footer />
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
               {cms?.footerText || brand.footer}

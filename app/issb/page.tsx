@@ -107,7 +107,7 @@ const dimensions = [
     subtitle: 'Personal Interview',
     icon: UserCheck,
     color: 'amber',
-    bannerUrl: '/images/issb-deputy.jpg',
+    bannerUrl: '/images/cards-v2/interview.webp',
     tagline: 'Present your authentic self clearly and confidently.',
     overview:
       'The Deputy President is usually a senior serving or retired officer of Colonel/Brigadier rank (or equivalent in Navy/PAF) who conducts a formal 30–45 minute one-on-one personal interview. He assesses your general awareness, clarity of goals, moral integrity, handling of pressure, and overall suitability as a future commissioned officer.',
@@ -162,7 +162,7 @@ const overviewCards = [
     id: 'deputy',
     title: 'Deputy President',
     subtitle: 'Personal Interview',
-    cardBgUrl: '/images/issb-deputy.jpg',
+    cardBgUrl: '/images/cards-v2/interview.webp',
     tagline: 'Analyzes candidates\' intellect, emotional pattern and social behaviour through comprehensive interviews.',
     href: '#deputy',
     btnBg: 'bg-[#00afd1] hover:bg-[#009bb8]',
@@ -233,7 +233,7 @@ const COACHING_PROGRAMS: CoachingProgram[] = [
     subtitle: '1-on-1 Mock Interviews & Evaluation',
     price: 'Rs. 2,000',
     tagline: 'Simulate the actual ISSB interview with expert retired officers.',
-    image: '/images/issb-deputy.jpg',
+    image: '/images/cards-v2/interview.webp',
     icon: UserCheck,
     details: [
       'Two mock interviews simulating the actual Board environment',
@@ -399,7 +399,7 @@ export default function ISSBPage() {
                           <Image src="/images/issb-gto.jpg" alt="GTO" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                         </div>
                         <div className="relative w-1/3 h-full border-l-2 border-white">
-                          <Image src="/images/issb-deputy.jpg" alt="Deputy" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                          <Image src="/images/cards-v2/interview.webp" alt="Deputy" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                         </div>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10" />
                         <div className="absolute bottom-3 left-4 right-4 z-20">
@@ -631,7 +631,7 @@ export default function ISSBPage() {
             {[
               { title: "Psychologist Assessment", category: "Day 1 Tests", desc: "Access WAT, Sentence Completion, SRT, TAT, Pointer Stories, and Self-Description simulators.", icon: Brain, isReady: true, href: "/issb/psychologist", bg: "bg-purple-50/60 border-purple-200/80 hover:border-purple-500", tag: "bg-purple-100 text-purple-800", iconStyle: "bg-purple-100 text-purple-700 group-hover:bg-purple-600", image: "/images/issb-psychology.jpg" },
               { title: "Group Testing Officer (GTO)", category: "Day 2 & 3 Tasks", desc: "Access Group Discussions, Planning Exercises, Command Tasks, Obstacles, and Snake Race simulators.", icon: Users, isReady: true, href: "/issb/gto", bg: "bg-emerald-50/60 border-emerald-200/80 hover:border-emerald-500", tag: "bg-emerald-100 text-emerald-800", iconStyle: "bg-emerald-100 text-emerald-700 group-hover:bg-emerald-600", image: "/images/issb-gto.jpg" },
-              { title: "Deputy President Interview", category: "Day 3 & 4 Assessment", desc: "Fill your Bio-Data (PIF) and face a strict Deputy President in a high-pressure mock interview.", icon: Award, isReady: true, href: "/issb/deputy", bg: "bg-amber-50/60 border-amber-200/80 hover:border-amber-500", tag: "bg-amber-100 text-amber-900", iconStyle: "bg-amber-100 text-amber-700 group-hover:bg-amber-600", image: "/images/issb-deputy.jpg" }
+              { title: "Deputy President Interview", category: "Day 3 & 4 Assessment", desc: "Fill your Bio-Data (PIF) and face a strict Deputy President in a high-pressure mock interview.", icon: Award, isReady: true, href: "/issb/deputy", bg: "bg-amber-50/60 border-amber-200/80 hover:border-amber-500", tag: "bg-amber-100 text-amber-900", iconStyle: "bg-amber-100 text-amber-700 group-hover:bg-amber-600", image: "/images/cards-v2/interview.webp" }
             ].map((item, idx) => {
               const Icon = item.icon;
               return (

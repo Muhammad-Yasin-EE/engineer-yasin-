@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { ShieldCheck, FileText, ArrowRight, BookMarked, Brain, Award, Sparkles, Clock, Flame } from 'lucide-react'
 
 export const revalidate = 60
@@ -29,6 +30,7 @@ export default function PrepDashboard() {
         {/* Card 1: Armed Forces Initial Tests */}
         <div className="bg-slate-50 border-2 border-slate-200 p-6 sm:p-8 rounded-3xl flex flex-col items-center text-center hover:border-emerald-600 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
           <div className="absolute top-0 w-full h-1.5 bg-emerald-600" />
+          <div className="relative h-40 w-full overflow-hidden rounded-2xl bg-slate-100 mb-5"><Image src="/images/hero-armed-forces.jpg" alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
           <div className="w-16 h-16 bg-white border-2 border-slate-200 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-emerald-50 transition-all shadow-xs">
             <ShieldCheck className="w-8 h-8 text-emerald-600" />
           </div>
@@ -52,6 +54,7 @@ export default function PrepDashboard() {
         {/* Card 2: Non-Verbal Vector Intelligence Tests */}
         <div className="bg-slate-50 border-2 border-slate-200 p-6 sm:p-8 rounded-3xl flex flex-col items-center text-center hover:border-[#B8212E] hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
           <div className="absolute top-0 w-full h-1.5 bg-[#B8212E]" />
+          <div className="relative h-40 w-full overflow-hidden rounded-2xl bg-slate-100 mb-5"><Image src="/images/cards-v2/nonverbal.webp" alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
           <div className="w-16 h-16 bg-white border-2 border-slate-200 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-rose-50 transition-all shadow-xs">
             <Brain className="w-8 h-8 text-[#B8212E]" />
           </div>
@@ -75,6 +78,7 @@ export default function PrepDashboard() {
         {/* Card 3: ISSB 4-Day Board Exam Suite */}
         <div className="bg-slate-50 border-2 border-slate-200 p-6 sm:p-8 rounded-3xl flex flex-col items-center text-center hover:border-amber-600 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
           <div className="absolute top-0 w-full h-1.5 bg-amber-600" />
+          <div className="relative h-40 w-full overflow-hidden rounded-2xl bg-slate-100 mb-5"><Image src="/images/issb-header.jpg" alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
           <div className="w-16 h-16 bg-white border-2 border-slate-200 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-amber-50 transition-all shadow-xs">
             <Award className="w-8 h-8 text-amber-600" />
           </div>

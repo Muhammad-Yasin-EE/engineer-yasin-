@@ -36,7 +36,7 @@ export default async function QuizzesHubPage({
       textClass: 'text-emerald-700',
       borderClass: 'border-emerald-200 hover:border-emerald-400',
       href: '/quizzes/army',
-      imageUrl: '/images/pak_army_emblem.jpg',
+      imageUrl: '/images/cards-v2/branch-army.webp',
     },
     {
       id: 'navy',
@@ -47,7 +47,7 @@ export default async function QuizzesHubPage({
       textClass: 'text-indigo-700',
       borderClass: 'border-indigo-200 hover:border-indigo-400',
       href: '/quizzes/navy',
-      imageUrl: '/images/pak_navy_emblem.jpg',
+      imageUrl: '/images/cards-v2/branch-navy.webp',
     },
     {
       id: 'paf',
@@ -58,7 +58,7 @@ export default async function QuizzesHubPage({
       textClass: 'text-sky-700',
       borderClass: 'border-sky-200 hover:border-sky-400',
       href: '/quizzes/paf',
-      imageUrl: '/images/pak_paf_emblem.jpg',
+      imageUrl: '/images/cards-v2/branch-paf.webp',
     },
     {
       id: 'issb',
@@ -69,7 +69,7 @@ export default async function QuizzesHubPage({
       textClass: 'text-purple-700',
       borderClass: 'border-purple-200 hover:border-purple-400',
       href: '/issb',
-      imageUrl: '/images/issb-header.jpg',
+      imageUrl: '/images/issb-psychology.jpg',
     },
   ]
 
@@ -158,13 +158,13 @@ export default async function QuizzesHubPage({
                 href={cat.href}
                 className={`group rounded-3xl border-2 p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start sm:items-center transition-all shadow-sm hover:shadow-xl ${cat.bgClass} ${cat.borderClass}`}
               >
-                <div className="relative h-20 w-20 shrink-0 rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm">
+                <div className="relative h-40 w-full sm:h-28 sm:w-36 shrink-0 rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm">
                   <Image
                     src={cat.imageUrl}
                     alt={cat.title}
                     fill
-                    sizes="80px"
-                    className="object-cover"
+                    sizes="(max-width: 639px) 100vw, 144px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <div className="flex-1 min-w-0">

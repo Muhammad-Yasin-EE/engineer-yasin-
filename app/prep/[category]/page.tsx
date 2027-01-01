@@ -76,8 +76,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           
           {/* Section 1 Card */}
-          <div className="p-5 rounded-2xl bg-white border-2 border-emerald-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div className="p-5 rounded-2xl bg-white border-2 border-emerald-200 shadow-xs space-y-3 flex flex-col justify-between group">
             <div className="space-y-2">
+              <div className="relative h-28 w-full overflow-hidden rounded-xl bg-slate-100 mb-3"><Image src="/images/cards-v2/verbal.webp" alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
               <div className="flex items-center justify-between">
                 <span className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-sm">🧠</span>
                 <span className="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 uppercase">84 MCQs | 30m</span>
@@ -89,8 +90,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           </div>
 
           {/* Section 2 Card */}
-          <div className="p-5 rounded-2xl bg-white border-2 border-[#B8212E]/40 shadow-xs space-y-3 flex flex-col justify-between">
+          <div className="p-5 rounded-2xl bg-white border-2 border-[#B8212E]/40 shadow-xs space-y-3 flex flex-col justify-between group">
             <div className="space-y-2">
+              <div className="relative h-28 w-full overflow-hidden rounded-xl bg-slate-100 mb-3"><Image src="/images/cards-v2/nonverbal.webp" alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
               <div className="flex items-center justify-between">
                 <span className="w-8 h-8 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center font-black text-sm">🧩</span>
                 <span className="text-[10px] font-black text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200 uppercase">64 Shapes | 30m</span>
@@ -102,8 +104,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           </div>
 
           {/* Section 3 Card */}
-          <div className="p-5 rounded-2xl bg-white border-2 border-indigo-200 shadow-xs space-y-3 flex flex-col justify-between">
+          <div className="p-5 rounded-2xl bg-white border-2 border-indigo-200 shadow-xs space-y-3 flex flex-col justify-between group">
             <div className="space-y-2">
+              <div className="relative h-28 w-full overflow-hidden rounded-xl bg-slate-100 mb-3"><Image src="/images/cards-v2/academic.webp" alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
               <div className="flex items-center justify-between">
                 <span className="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center font-black text-sm">📚</span>
                 <span className="text-[10px] font-black text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200 uppercase">50 MCQs | 25m</span>
@@ -117,7 +120,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         </div>
       </div>
 
-      {/* Subgroups & Original Course Picture Cards */}
+      {/* Subgroups & Course Picture Cards */}
       <div className="space-y-12">
         {data.subgroups.map((subgroup: any) => (
           <div key={subgroup.name} className="space-y-6">
@@ -131,11 +134,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               )}
               <div>
                 <h2 className="text-xl sm:text-2xl font-black text-gray-900 uppercase tracking-tight">{subgroup.name}</h2>
-                <p className="text-xs text-gray-500 font-medium">Select your desired commission course below to access all 60+ tests.</p>
+                <p className="text-xs text-gray-500 font-medium">Select your desired commission course below to access all 60+ tests. Course imagery is illustrative.</p>
               </div>
             </div>
             
-            {/* Cards Grid with Official Verified Picture Mappings */}
+            {/* Course-specific illustrative picture cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {subgroup.exams.map((exam: any) => {
                 const targetCategory = ['army', 'navy', 'paf'].includes(category) 
@@ -152,7 +155,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                     href={`/${targetCategory}/${exam.id}`}
                     className="group border-2 border-slate-300 hover:border-[#B8212E] rounded-3xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between min-h-[230px] relative overflow-hidden group hover:-translate-y-1 bg-slate-900"
                   >
-                    {/* Authentic Background Picture */}
+                    {/* Course-specific illustrative picture */}
                     {exam.cardBgUrl && (
                       <>
                         <Image 
@@ -162,7 +165,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                           sizes="(max-width: 768px) 100vw, 300px" 
                           className="object-cover absolute inset-0 z-0 group-hover:scale-110 transition-transform duration-700" 
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-[#0A192F]/65 to-black/30 z-10 group-hover:via-[#0A192F]/40 transition-colors"></div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0A192F] via-[#0A192F]/30 to-transparent z-10 group-hover:via-[#0A192F]/20 transition-colors"></div>
                       </>
                     )}
 

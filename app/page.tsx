@@ -45,6 +45,7 @@ const forcesBranches = [
     subtitle: 'PMA Long Course, TCC, LCC, AFNS, Soldier & AMC',
     href: '/army',
     emblem: '/images/pak_army_emblem.jpg',
+    cover: '/images/cards-v2/branch-army.webp',
     topBar: 'bg-emerald-600',
     accentText: 'text-emerald-700',
     borderHover: 'hover:border-emerald-500',
@@ -56,6 +57,7 @@ const forcesBranches = [
     subtitle: 'PN Cadet, SSC, Marines, Sailor, PNEC & Civilian',
     href: '/navy',
     emblem: '/images/pak_navy_emblem.jpg',
+    cover: '/images/cards-v2/branch-navy.webp',
     topBar: 'bg-[#0A192F]',
     accentText: 'text-[#0A192F]',
     borderHover: 'hover:border-[#0A192F]',
@@ -67,6 +69,7 @@ const forcesBranches = [
     subtitle: 'GD Pilot, Aeronautical, Air Defence, Admin & Airmen',
     href: '/paf',
     emblem: '/images/pak_paf_emblem.jpg',
+    cover: '/images/cards-v2/branch-paf.webp',
     topBar: 'bg-sky-600',
     accentText: 'text-sky-700',
     borderHover: 'hover:border-sky-500',
@@ -78,6 +81,7 @@ const forcesBranches = [
 const initialTestModules = [
   {
     title: 'Verbal Intelligence',
+    image: '/images/cards-v2/verbal.webp',
     meta: '84 MCQs · 30 Mins',
     desc: 'Series, coding-decoding, analogies, synonyms, odd-one-out & quick reasoning batteries.',
     href: '/prep/armed-forces',
@@ -86,6 +90,7 @@ const initialTestModules = [
   },
   {
     title: 'Non-Verbal Diagrams',
+    image: '/images/cards-v2/nonverbal.webp',
     meta: '64 Diagrams · 30 Mins',
     desc: 'Interactive vector puzzles, rotations, mirror matrices & pattern completion drills.',
     href: '/prep/quiz/non-verbal-intelligence-test-1',
@@ -94,6 +99,7 @@ const initialTestModules = [
   },
   {
     title: 'Forces Academic Tests',
+    image: '/images/cards-v2/academic.webp',
     meta: '50 MCQs · 25 Mins',
     desc: 'Physics, Maths, English, Pak Studies & GK tests built specifically for PMA, Navy & PAF.',
     href: '/quizzes',
@@ -126,17 +132,17 @@ const issbDimensions = [
     title: 'Deputy President Interview',
     desc: 'Fill your Bio-Data (PIF) and practice realistic 1-on-1 AI mock interviews under board pressure.',
     href: '/issb/deputy',
-    image: '/images/issb-deputy.jpg',
+    image: '/images/cards-v2/interview.webp',
     badge: 'bg-amber-100 text-amber-900',
     icon: UserCheck,
   },
 ]
 
 const candidateTools = [
-  { title: 'ISSB Flashcards', desc: 'Quick swipe revision for Psych, GTO & Interview', href: '/flashcards', icon: Layers },
-  { title: 'Study Planner', desc: 'Custom countdown plan for Army, Navy & PAF', href: '/study-planner', icon: Calendar },
-  { title: 'Selection Centers', desc: 'AS&RC, PNRC & PAF I&SC info across Pakistan', href: '/centers/army', icon: MapPin },
-  { title: 'Ranks & Insignia', desc: 'Army, Navy & Air Force rank hierarchy guide', href: '/ranks/army', icon: Award },
+  { title: 'ISSB Flashcards', image: '/images/cards-v2/flashcards.webp', desc: 'Quick swipe revision for Psych, GTO & Interview', href: '/flashcards', icon: Layers },
+  { title: 'Study Planner', image: '/images/cards-v2/planner.webp', desc: 'Custom countdown plan for Army, Navy & PAF', href: '/study-planner', icon: Calendar },
+  { title: 'Selection Centers', image: '/images/issb-psychology.jpg', desc: 'AS&RC, PNRC & PAF I&SC info across Pakistan', href: '/centers/army', icon: MapPin },
+  { title: 'Ranks & Insignia', image: '/images/issb-header.jpg', desc: 'Army, Navy & Air Force rank hierarchy guide', href: '/ranks/army', icon: Award },
 ]
 
 export default async function Home() {
@@ -227,6 +233,7 @@ export default async function Home() {
               className={`group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl ${branch.borderHover} flex flex-col`}
             >
               <div className={`h-1.5 w-full ${branch.topBar}`} />
+              <div className="relative h-44 w-full overflow-hidden bg-slate-100"><Image src={branch.cover} alt={`${branch.name} preparation illustration`} fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
               <div className="p-6 flex flex-col flex-1 items-center text-center">
                 <div className="relative h-16 w-16 rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm mb-4">
                   <Image
@@ -271,12 +278,13 @@ export default async function Home() {
           </div>
 
           <div className="grid gap-5 md:grid-cols-3">
-            {initialTestModules.map(({ title, meta, desc, href, icon: Icon, accent }) => (
+            {initialTestModules.map(({ title, meta, desc, href, image, icon: Icon, accent }) => (
               <Link
                 key={title}
                 href={href}
                 className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-all hover:border-[#B8212E] hover:bg-white hover:shadow-md flex flex-col"
               >
+                <div className="relative h-36 w-full rounded-xl overflow-hidden bg-slate-100 mb-4"><Image src={image} alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${accent}`}>
                     <Icon className="h-5 w-5" />
@@ -354,12 +362,13 @@ export default async function Home() {
             Essential Candidate Tools
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {candidateTools.map(({ title, desc, href, icon: Icon }) => (
+            {candidateTools.map(({ title, desc, href, image, icon: Icon }) => (
               <Link
                 key={title}
                 href={href}
                 className="rounded-2xl border border-slate-200 bg-slate-50 p-5 hover:border-[#0A192F] hover:bg-white transition-all group"
               >
+                <div className="relative h-32 w-full rounded-xl overflow-hidden bg-slate-100 mb-4"><Image src={image} alt="" fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" /></div>
                 <Icon className="h-6 w-6 text-[#B8212E] mb-3 group-hover:scale-110 transition-transform" />
                 <h3 className="font-bold text-[#0A192F]">{title}</h3>
                 <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">{desc}</p>

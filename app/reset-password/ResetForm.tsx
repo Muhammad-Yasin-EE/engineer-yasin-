@@ -14,6 +14,6 @@ export default function ResetForm(){
       <PasswordField id="confirmation" label="Confirm new password" minLength={MIN_NEW_PASSWORD_LENGTH}/>
       <button type="submit" disabled={pending} className={authButton}>{pending?'Updating password…':'Update password'}</button>
     </form>
-    <Link href="/forgot-password" className={authLink}>Request a new link</Link>
+    <Link href="/forgot-password" className={authLink}>Request a new code</Link>
   </AuthCard>
 }

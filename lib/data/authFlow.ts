@@ -18,3 +18,13 @@ export function recoveryNotice(code?: string, status?: number): string | null {
   if (status === 429 || code === 'over_email_send_rate_limit') return 'Please wait a few minutes before requesting another link.'
   return 'Could not request a reset right now. Please try again later.'
 }
+
+export const OTP_RESEND_SECONDS = 60
+export function normalizeEmail(email: string) { return email.trim().toLowerCase() }
+export function otpError(token: string): string | null {
+  return /^\d{6,10}$/.test(token.trim()) ? null : 'Enter the numeric code exactly as shown in your email.'
+}
+export function otpNotice(code?: string, status?: number): string {
+  if (status === 429 || code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit') return 'Too many attempts. Please wait before trying again.'
+  return 'The code is incorrect or expired. Check it or request a new code.'
+}

@@ -8,3 +8,9 @@
 - Run node scripts/test-auth-flow.cjs, node scripts/test-cms.cjs, npm run test:education, npm run typecheck and npm run build. Local synthetic recovery tested with a mock Auth service: invalid link and mismatched recovery user denied, password mismatch rejected, password update succeeds and redirects to sign-in; CMS save/publish/restore regression passed. Real email delivery and device-specific measurements require live tests.
 
 - The live email/password provider is enabled and requires email verification. Google OAuth is currently disabled at the Auth provider; the sign-in button is shown only when NEXT_PUBLIC_ENABLE_GOOGLE_SIGN_IN=true is set after Google OAuth and callback redirects are configured and verified.
+
+## Email OTP rollout
+
+The signup confirmation form verifies the email OTP using Supabase's email verification API and sends the user to password sign-in. The forgot-password form verifies a recovery OTP on the server, sets the short-lived recovery marker and sends the user to the protected password reset form. Resend uses existing Supabase Auth rate limits, with a local 60-second countdown. The old link callback is retained during migration.
+
+In the live Supabase project authentication email templates, replace the Confirm signup and Reset password HTML with the code templates in lib/cms/emailTemplates.ts (also available in the CMS email template preview). Both MUST include the Go template variable {{ .Token }}. Keep Confirm email enabled and the existing Brevo SMTP provider. Do not change the Auth database, current passwords or credentials. Once templates are saved, test both using an inbox you control. Existing link-only templates will still send links until the template change is applied.

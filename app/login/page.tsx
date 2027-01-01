@@ -26,6 +26,7 @@ export default function LoginPage() {
       setMessage({type:'success',text:'Password updated. Sign in with your new password.'})
       return
     }
+    if (params.get('email_verified')) { setMessage({type:'success',text:'Email verified. Sign in with your password.'}); return }
     if (params.get('error')) setMessage({type: 'error', text: 'Could not complete authentication. Please try again.'})
     const checkUser = async () => {
       const { data: { user } } = await supabase.auth.getUser()
@@ -49,7 +50,7 @@ export default function LoginPage() {
       })
 
       if (error) {
-        setMessage({ type: 'error', text: error.code==='email_not_confirmed'?'Please verify your email before signing in.':error.status===429?'Too many attempts. Please try again later.':'Could not sign in. Check your credentials and try again.' })
+        setMessage({ type: 'error', text: error.code==='email_not_confirmed'?'Please verify your email before signing in. Use Create an account, then Already have a verification code?':error.status===429?'Too many attempts. Please try again later.':'Could not sign in. Check your credentials and try again.' })
       } else {
         setMessage({ type: 'success', text: 'Logged in successfully! Redirecting...' })
         router.replace(returnTo)

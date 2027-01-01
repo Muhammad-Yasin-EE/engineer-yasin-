@@ -13,7 +13,7 @@ export default async function ResetPasswordPage(){
     const {data:{user},error}=await (await createClient()).auth.getUser()
     if(!error&&user?.id===marker)return <ResetForm/>
   }
-  return <AuthCard title="Reset link required" description="Open your password reset email or request a fresh link.">
+  return <AuthCard title="Verification required" description="Verify your email reset code before choosing a new password.">
     <Link href="/forgot-password" className={authLink}>Request password reset</Link>
     <Link href="/login" className={'block '+authLink}>Back to sign in</Link>
   </AuthCard>

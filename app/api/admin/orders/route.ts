@@ -1,3 +1,4 @@
+import { getIssbPlan } from '@/lib/issb/plans'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -26,7 +27,7 @@ export async function POST(request: Request) {
     // 2. Parse request payload
     const { orderId, action, rejectionReason } = await request.json()
 
-    if (!orderId || !action || !['verify', 'reject', 'delete'].includes(action)) {
+    if (!orderId || !action || !['verify', 'reject', 'delete', 'revoke_issb'].includes(action)) {
       return NextResponse.json({ error: 'Invalid parameters' }, { status: 400 })
     }
 
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
     const buyerName = order.profiles?.name || 'Customer'
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.engineeryasin.xyz'
 
+    if(action==='revoke_issb'){const {data,error}=await adminSupabase.rpc('revoke_issb_order',{target_order:orderId});if(error)throw error;return NextResponse.json({success:true,message: data? 'ISSB access revoked; order retained.':'No active ISSB entitlement remains.'})}
     if (action === 'verify') {
       // A database transaction updates purchases and order together.
       const { data: verified, error: verifyError } = await adminSupabase.rpc('verify_portal_order', {target_order: orderId})
@@ -71,14 +73,14 @@ export async function POST(request: Request) {
         quizItems?.forEach(i => {titleMap[i.id] = i.title;quizIds.add(i.id)})
       }
       
-      const items = rawItems.map(i => ({ ...i, items: { title: titleMap[i.item_id] || 'Premium Resource' } }))
+      const items = rawItems.map(i => ({ ...i, items: { title: getIssbPlan(i.item_id)?.title || titleMap[i.item_id] || 'Premium Resource' } }))
 
       // 7. Generate email content and trigger Resend
       if (resend && buyerEmail) {
         const itemLinks = items
           .map((item: any) => {
             const title = Array.isArray(item.items) ? item.items[0]?.title : item.items?.title;
-            const accessPath=quizIds.has(item.item_id)?`/prep/quiz/${item.item_id}`:`/api/download?itemId=${item.item_id}`;
+            const accessPath=getIssbPlan(item.item_id)?'/issb/premium':quizIds.has(item.item_id)?`/prep/quiz/${item.item_id}`:`/api/download?itemId=${item.item_id}`;
             return `<li><strong>${title || 'Premium Resource'}</strong>: <a href="${appUrl}${accessPath}" style="color: #B8212E; font-weight: bold; text-decoration: underline;">Access / Download Link</a></li>`;
           })
           .join('')
@@ -93,7 +95,7 @@ export async function POST(request: Request) {
                 <h2 style="color: #B8212E; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-top: 0;">Engineer Yasin</h2>
                 <p>Dear ${buyerName},</p>
                 <p>We are pleased to inform you that your manual payment for order <strong>#${orderId.substring(0, 8)}</strong> has been verified successfully!</p>
-                <p>The premium resources listed below are now permanently available in your library dashboard. Click the links below to access/download them securely:</p>
+                <p>The premium resources listed below are now available according to your purchased access period. Click the links below to access/download them securely:</p>
                 <ul style="padding-left: 20px; line-height: 1.6;">
                   ${itemLinks}
                 </ul>
@@ -117,15 +119,16 @@ export async function POST(request: Request) {
       // 8. Update order status to rejected
       const reasonStr = rejectionReason || 'The transaction reference number or receipt screenshot could not be matched with our bank statements.'
       
-      const { error: updateErr } = await adminSupabase
+      const { data: rejected, error: updateErr } = await adminSupabase
         .from('orders')
         .update({ 
           status: 'rejected', 
           rejection_reason: reasonStr,
           updated_at: new Date().toISOString() 
         })
-        .eq('id', orderId)
+        .eq('id', orderId).eq('status','payment_submitted').select('id').maybeSingle()
 
+      if(!rejected&&!updateErr)return NextResponse.json({error:'Order status changed; refresh first.'},{status:409})
       if (updateErr) throw updateErr
 
       // 9. Send rejection email
@@ -162,11 +165,12 @@ export async function POST(request: Request) {
 
     if (action === 'delete') {
       if(order.status==='verified') return NextResponse.json({error:'Verified orders must be retained to preserve access and transaction history.'},{status:409})
-      const { error: deleteErr } = await adminSupabase
+      const { data: deleted, error: deleteErr } = await adminSupabase
         .from('orders')
         .delete()
-        .eq('id', orderId)
+        .eq('id', orderId).neq('status','verified').select('id').maybeSingle()
 
+      if(!deleted&&!deleteErr)return NextResponse.json({error:'Order status changed; refresh first.'},{status:409})
       if (deleteErr) throw deleteErr
 
       return NextResponse.json({ success: true, message: 'Order deleted successfully' })

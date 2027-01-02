@@ -95,7 +95,7 @@ export default function DashboardPage() {
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[#D4AF37] text-[10px] font-extrabold uppercase tracking-widest mb-3">
               <Shield className="w-3.5 h-3.5" /> Candidate Portal
             </span>
-            <h1 className="text-3xl md:text-4xl font-black mb-1">Performance Dashboard</h1>
+            <h1 className="text-3xl md:text-4xl font-black mb-1">Performance Dashboard</h1><a href="/issb/premium" className="inline-block text-sm underline font-bold mb-2">Premium practice and saved reports →</a>
             <p className="text-slate-400 text-sm font-medium">Welcome back, {user?.email?.split('@')[0]}</p>
           </div>
           <div className="flex flex-wrap justify-center gap-4">

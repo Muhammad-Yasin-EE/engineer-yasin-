@@ -1,24 +1,13 @@
 import Link from 'next/link'
-import { Check, MessageCircle, ArrowLeft } from 'lucide-react'
 import type { Metadata } from 'next'
-
-export const metadata: Metadata = { title: 'Preparation Plans', description: 'Compare the free and premium independent preparation plans and evaluation access.', alternates: { canonical: '/pricing' }, openGraph: { title: 'Preparation Plans', url: '/pricing' } }
-const plans = [
-  {name:'Free',amount:'0',period:'Basic access',features:['Timed mock practice','Study resources','Limited AI evaluations'], href:'/signup',cta:'Create account', featured:false},
-  {name:'Weekly Pass',amount:'550',period:'7 days',features:['Unlimited plan evaluations','ISSB psychology and GTO practice','Interview preparation'],href:'https://wa.me/923116826552?text='+encodeURIComponent('Assalam o Alaikum! I would like details about the Weekly Pro Pass.'),cta:'Ask about weekly pass',featured:false},
-  {name:'Monthly Pro',amount:'1,600',period:'30 days',features:['Unlimited plan evaluations','All weekly plan tools','Priority support'],href:'https://wa.me/923116826552?text='+encodeURIComponent('Assalam o Alaikum! I would like details about the Monthly Pro Pass.'),cta:'Ask about monthly pass',featured:true},
-]
+import { ISSB_PLANS } from '@/lib/issb/plans'
+import IssbPlanBuyButton from '@/components/IssbPlanBuyButton'
+export const metadata: Metadata={title:'ISSB Premium Plans and Passes',description:'Compare free practice, weekly and monthly ISSB passes, and specialist coaching packages.',alternates:{canonical:'/pricing'}}
 export default function PricingPage(){
-  return <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
-    <Link href="/prep" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600"><ArrowLeft size={16}/> Preparation hub</Link>
-    <div className="max-w-2xl space-y-3"><h1 className="text-4xl sm:text-5xl font-bold text-[#0A192F]">Choose your preparation plan</h1><p className="text-slate-600 text-base">Start with free practice. Contact the portal for premium evaluation access; activation is verified manually.</p></div>
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {plans.map(p=><section key={p.name} className={`flex flex-col rounded-3xl p-6 sm:p-7 border ${p.featured?'bg-[#0A192F] text-white border-[#0A192F]':'bg-white border-slate-200 text-[#0A192F]'} shadow-sm`}>
-        <h2 className="font-bold text-xl">{p.name}</h2>
-        <p className="text-3xl font-bold mt-5">PKR {p.amount}</p><p className={`text-sm mt-2 ${p.featured?'text-slate-300':'text-slate-500'}`}>{p.period}</p>
-        <ul className="space-y-4 my-7 flex-1">{p.features.map(f=><li className="flex items-center gap-2 text-sm" key={f}><Check size={18} className={p.featured?'text-[#D4AF37]':'text-emerald-600'}/>{f}</li>)}</ul>
-        {p.href.startsWith('/')?<Link href={p.href} className="text-center px-4 py-3 rounded-xl bg-slate-100 font-bold">{p.cta}</Link>:<a href={p.href} target="_blank" rel="noreferrer" className={`flex justify-center items-center gap-2 px-4 py-3 rounded-xl font-bold ${p.featured?'bg-[#D4AF37] text-[#0A192F]':'bg-[#B8212E] text-white'}`}><MessageCircle size={18}/>{p.cta}</a>}
-      </section>)}
-    </div>
-  </main>
+ return <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+ <div className="rounded-3xl bg-[#0A192F] text-white p-8 sm:p-12"><Link href="/issb" className="text-sm text-slate-300">← ISSB preparation</Link><h1 className="text-4xl font-black mt-4">An ISSB plan for your preparation</h1><p className="text-slate-200 max-w-2xl mt-4">Access structured practice, timed exercises, and private saved feedback. Pay by bank or mobile wallet and unlock your selected plan as soon as your transfer is verified.</p><Link href="/issb/premium" className="inline-block mt-6 bg-white text-[#0A192F] px-5 py-3 rounded-xl font-bold">My premium access →</Link></div>
+ <h2 className="text-2xl font-bold">Free practice and time passes</h2><div className="grid md:grid-cols-3 gap-5"><section className="rounded-2xl p-6 border bg-white flex flex-col"><h3 className="text-xl font-bold">Free</h3><p className="text-3xl font-black mt-4">PKR 0</p><p className="my-5 flex-1 text-slate-600">Existing free practice, mock exercises and device-based practice feedback remain free.</p><Link href="/issb" className="text-center rounded-xl bg-slate-100 py-3 font-bold">Start free practice</Link></section>{ISSB_PLANS.filter(p=>p.days!==null).map(p=><section key={p.id} className="rounded-2xl p-6 border bg-white flex flex-col"><h3 className="text-xl font-bold">{p.title}</h3><p className="text-3xl font-black mt-4">PKR {p.price.toLocaleString('en-PK')}</p><p className="text-sm text-slate-500">{p.days} days after verification · no auto-renewal</p><ul className="my-5 space-y-3 flex-1">{p.features.map(f=><li key={f} className="text-sm">✓ {f}</li>)}</ul><IssbPlanBuyButton code={p.code}/></section>)}</div>
+ <h2 className="text-2xl font-bold">Specialized coaching packages</h2><div className="grid md:grid-cols-2 gap-5">{ISSB_PLANS.filter(p=>p.days===null).map(p=><section key={p.id} className="rounded-2xl p-6 border bg-white flex flex-col"><h3 className="text-xl font-bold">{p.title}</h3><p className="text-3xl font-black mt-4">PKR {p.price.toLocaleString('en-PK')}</p><p className="text-sm text-slate-500">Lifetime digital access</p><ul className="my-5 space-y-3 flex-1">{p.features.map(f=><li key={f} className="text-sm">✓ {f}</li>)}</ul><IssbPlanBuyButton code={p.code}/></section>)}</div>
+ <section className="rounded-2xl bg-slate-50 border p-6 text-sm space-y-3"><h2 className="font-bold text-lg">How enrollment works</h2><p>1. Select a plan and sign in. 2. Transfer the displayed price and upload your receipt with the reference. 3. Administration matches the actual transfer; access activates automatically for your account. 4. Open My premium access. Timed passes expire automatically; renew before expiry to extend remaining time.</p><p>Practice reports are educational, not an official ISSB assessment or a selection prediction. Up to 30 saved evaluations per 24 hours. Coaching schedules are arranged separately with support; no live session is automatically booked.</p></section>
+ </main>
 }

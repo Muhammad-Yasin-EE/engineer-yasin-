@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { getIssbPlan } from '@/lib/issb/plans'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import OrderStatusBadge from '@/components/OrderStatusBadge'
@@ -54,7 +55,7 @@ export default async function AccountPage() {
           ...o,
           order_items: o.order_items?.map((oi: any) => ({
             ...oi,
-            items: { title: titleMap[oi.item_id] || 'Unknown Item' }
+            items: { title: getIssbPlan(oi.item_id)?.title || titleMap[oi.item_id] || 'Unknown Item' }
           }))
         }))
       }
@@ -169,6 +170,7 @@ export default async function AccountPage() {
         )}
       </div>
 
+      <div className="my-5 rounded-xl border border-slate-200 p-4 bg-white flex items-center justify-between gap-3"><span className="text-sm font-bold">ISSB passes &amp; premium practice</span><Link href="/issb/premium" className="text-sm font-bold text-[#B8212E]">View my access →</Link></div>
       {/* Grid: Saved Materials & My Orders */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         

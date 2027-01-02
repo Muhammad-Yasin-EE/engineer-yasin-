@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { submitManualPayment } from '@/app/actions/manual-payment'
+import { getIssbPlan } from '@/lib/issb/plans'
+import { submitManualPayment, validateIssbCart } from '@/app/actions/manual-payment'
 import { useCart } from '@/lib/context/CartContext'
 import { createClient } from '@/lib/supabase/client'
 import { Clipboard, Check, ShieldAlert, Upload, CreditCard, Sparkles, CheckCircle2, ChevronRight } from 'lucide-react'
@@ -34,6 +35,15 @@ export default function CheckoutPage() {
   const [orderConfirmed, setOrderConfirmed] = useState(false)
   const [confirmedOrderId, setConfirmedOrderId] = useState('')
 
+  const [planCheck,setPlanCheck]=useState({key:'',error:''})
+  const cartKey=cart.map(i=>i.id).join(',')
+  const hasPlan=cart.some(i=>getIssbPlan(i.id))
+  useEffect(()=>{
+    if(!hasPlan||!user)return
+    let active=true
+    validateIssbCart(cartKey.split(',')).then(r=>{if(active)setPlanCheck({key:cartKey,error:r.error||''})}).catch(()=>{if(active)setPlanCheck({key:cartKey,error:'Unable to confirm your plans. Please retry.'})})
+    return ()=>{active=false}
+  },[cartKey,hasPlan,user])
   const subtotal = cart.reduce((acc, item) => acc + item.price, 0)
 
   useEffect(() => {
@@ -125,7 +135,7 @@ export default function CheckoutPage() {
           
           <div className="space-y-4 text-sm text-gray-600 text-left bg-white p-5 rounded-none border border-gray-200 font-medium">
             <p className="text-gray-600 leading-relaxed">
-              Your order is under review. You'll receive an email once verified, usually within <span className="text-[#B8212E] font-bold">1 to 12 hours</span>.
+              Your receipt is under review. Once administration confirms the actual transfer, access unlocks automatically. Track status in My Orders; email delivery is not required.
             </p>
             <div className="border-t border-gray-150 pt-3 text-xs font-mono space-y-1">
               <div>Order ID: <span className="text-gray-800 font-semibold">{confirmedOrderId}</span></div>
@@ -140,6 +150,7 @@ export default function CheckoutPage() {
             >
               Go to My Orders
             </Link>
+            <Link href="/issb/premium" className="font-bold text-[#B8212E]">My ISSB premium access</Link>
             <Link 
               href="/"
               className="text-xs font-bold text-gray-400 hover:text-gray-600 transition-colors"
@@ -152,6 +163,7 @@ export default function CheckoutPage() {
     )
   }
 
+  if(hasPlan&&(!user||planCheck.key!==cartKey||planCheck.error))return <main className="max-w-xl mx-auto p-10 space-y-4"><h1 className="text-2xl font-bold">Checking ISSB enrollment</h1><p>{planCheck.key===cartKey&&planCheck.error?planCheck.error:'Confirming your account and current plan prices before payment…'}</p><Link href="/cart" className="font-bold text-[#B8212E]">Return to cart</Link> · <Link href="/issb/premium" className="font-bold">My premium access</Link></main>
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow bg-white text-[#222222]">
       
@@ -168,7 +180,7 @@ export default function CheckoutPage() {
 
       {cart.length === 0 ? (
         <div className="py-12 bg-gray-50 border border-gray-200 rounded-none flex flex-col items-center justify-center text-gray-400 text-sm">
-          No mock tests found in your checkout cart.
+          Your checkout cart is empty.
           <Link href="/quizzes" className="text-[#B8212E] underline font-semibold mt-2">Browse Mock Tests &rarr;</Link>
         </div>
       ) : (

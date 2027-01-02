@@ -1,4 +1,6 @@
 "use client";
+import IssbPlanBuyButton from "@/components/IssbPlanBuyButton"
+import { getIssbPlan, type PlanCode } from "@/lib/issb/plans"
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -311,6 +313,7 @@ export default function ISSBPage() {
           <h1 className="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight mb-4 drop-shadow-xl">
             ISSB Preparation Hub
           </h1>
+          <div className="flex flex-wrap justify-center gap-3 my-5"><Link href="/pricing" className="rounded-xl bg-white text-[#0A192F] px-4 py-2 text-sm font-bold">Compare premium plans</Link><Link href="/issb/premium" className="rounded-xl border border-white/60 text-white px-4 py-2 text-sm font-bold">My premium access</Link></div>
           <p className="text-sm sm:text-base text-gray-200 max-w-2xl mx-auto font-medium leading-relaxed">
             Complete preparation suite for the <span className="text-[#D4AF37] font-bold">Inter Services Selection Board</span>. Read general guides, practice free solved notes, or unlock elite personal coaching.
           </p>
@@ -732,6 +735,7 @@ export default function ISSBPage() {
             </p>
           </div>
 
+          <div className="mb-5 flex flex-wrap gap-4"><a className="font-bold text-[#B8212E]" href="/pricing">Compare passes &amp; packages →</a><a className="font-bold text-[#B8212E]" href="/issb/premium">My premium access →</a></div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {COACHING_PROGRAMS.map((program) => {
               const Icon = program.icon;
@@ -784,7 +788,7 @@ export default function ISSBPage() {
                   <div className="p-6 sm:p-7 flex flex-col justify-between flex-grow space-y-6 bg-white">
                     <div>
                       <p className="text-xs sm:text-sm text-gray-600 font-medium italic mb-5 border-l-4 border-[#B8212E] pl-3 bg-gray-50 py-2 rounded-r-lg">
-                        &ldquo;{program.tagline}&rdquo;
+                        Lifetime digital practice access; coaching arrangements through support.
                       </p>
                       
                       <div className="space-y-3">
@@ -793,7 +797,7 @@ export default function ISSBPage() {
                           What You Will Master:
                         </h4>
                         <ul className="space-y-2.5">
-                          {program.details.map((item, index) => (
+                          {(getIssbPlan(program.id)?.features||program.details).map((item, index) => (
                             <li key={index} className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-600 font-medium">
                               <span className="w-1.5 h-1.5 rounded-full bg-[#B8212E] shrink-0 mt-2"></span>
                               <span>{item}</span>
@@ -804,13 +808,7 @@ export default function ISSBPage() {
                     </div>
 
                     <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-3">
-                      <button
-                        onClick={() => setSelectedProgram(program)}
-                        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-[#B8212E] hover:bg-[#961a25] text-white font-extrabold text-xs sm:text-sm shadow-md hover:shadow-xl transition-all uppercase tracking-wider cursor-pointer active:scale-95"
-                      >
-                        <Lock className="w-4 h-4 shrink-0" />
-                        Enroll &amp; Unlock Access
-                      </button>
+                      <IssbPlanBuyButton code={program.id as PlanCode}/>
                     </div>
                   </div>
                 </div>

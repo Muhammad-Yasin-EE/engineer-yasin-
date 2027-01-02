@@ -1,4 +1,5 @@
 'use client'
+import { getIssbPlan } from '@/lib/issb/plans'
 
 import React, { useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
@@ -156,7 +157,7 @@ export default function AdminDashboard() {
             ...o,
             order_items: o.order_items?.map((oi: any) => ({
               ...oi,
-              items: { title: titleMap[oi.item_id] || 'Mock Test / ISSB Pass' },
+              items: { title: getIssbPlan(oi.item_id)?.title || titleMap[oi.item_id] || 'Mock Test / ISSB Pass' },
             })),
           }))
         }
@@ -366,7 +367,7 @@ export default function AdminDashboard() {
   }
 
   const handleVerifyOrder = async (orderId: string) => {
-    if (!confirm('Verify this payment? This unlocks the mock test / pass for the candidate.')) return
+    if (!confirm('Confirm only after matching the actual bank/wallet credit, reference and total. This immediately unlocks purchased access.')) return
     setActionLoading(orderId)
     try {
       const res = await fetch('/api/admin/orders', {
@@ -409,6 +410,11 @@ export default function AdminDashboard() {
     }
   }
 
+  const handleRevokeIssbOrder=async(orderId:string)=>{
+    if(!confirm('Revoke ISSB digital access for this order? This does not refund the payment.'))return
+    setActionLoading(orderId)
+    try{const r=await fetch('/api/admin/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderId,action:'revoke_issb'})});const d=await r.json();if(!r.ok)throw new Error(d.error);alert(d.message)}catch(e:any){alert(e.message)}finally{setActionLoading(null)}
+  }
   const handleDeleteOrder = async (orderId: string) => {
     if (!confirm('Permanently delete this order?')) return
     setActionLoading(orderId)
@@ -783,9 +789,10 @@ export default function AdminDashboard() {
                           </button>
                         </>
                       )}
-                      <button type="button" onClick={() => handleDeleteOrder(order.id)} disabled={actionLoading !== null} className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-600">
+                      {order.status==="verified"&&order.order_items?.some((i:any)=>getIssbPlan(i.item_id))&&<button type="button" onClick={()=>handleRevokeIssbOrder(order.id)} disabled={actionLoading!==null} className="rounded-xl border border-rose-200 px-3 py-2 text-xs font-bold text-rose-700">Revoke ISSB access</button>}
+                      {order.status!=="verified"&&<button type="button" onClick={() => handleDeleteOrder(order.id)} disabled={actionLoading !== null} className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-rose-50 hover:text-rose-600">
                         <Trash2 className="h-4 w-4" /> Delete
-                      </button>
+                      </button>}
                     </div>
                   </div>
                 </div>

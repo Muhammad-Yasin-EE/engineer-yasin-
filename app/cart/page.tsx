@@ -14,7 +14,7 @@ export default function CartPage() {
       <div className="border-b border-slate-200 pb-6 mb-8">
         <h1 className="text-2xl sm:text-3xl font-black text-[#0A192F] tracking-tight flex items-center gap-3">
           <ShoppingCart className="w-7 h-7 text-[#B8212E]" />
-          Mock Tests Cart
+          Preparation Cart
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-1">
           Review your selected premium Armed Forces mock tests and ISSB preparation passes.
@@ -99,7 +99,7 @@ export default function CartPage() {
             </Link>
             <p className="flex items-start gap-2 text-xs text-slate-300">
               <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" />
-              Manual transfer verified by Admin — unlocks your mock test access immediately after approval.
+              Manual transfer verified by Admin — unlocks purchased digital access immediately after approval.
             </p>
           </aside>
         </div>
